@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>小芽需要麦克风，好让宝宝跟读并回听自己的声音。录音只在本机临时使用，不会上传。</string>
 </dict>
 </plist>

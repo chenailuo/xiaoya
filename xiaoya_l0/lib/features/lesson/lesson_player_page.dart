@@ -149,7 +149,7 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                             step: s,
                             index: _readIndex,
                             onSpeak: _player.playAsset,
-                            onSimulateRead: () {
+                            onAdvance: () {
                               if (_readIndex < s.targets.length - 1) {
                                 setState(() => _readIndex++);
                               } else {

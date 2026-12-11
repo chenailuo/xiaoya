@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/shadow_recorder.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/theme/app_theme.dart';
@@ -191,18 +192,28 @@ class WordStageView extends StatelessWidget {
   }
 }
 
+enum _ShadowUi {
+  idle,
+  recording,
+  denied,
+  softRetry,
+  celebrating,
+}
+
 class ReadStageView extends StatefulWidget {
   const ReadStageView({
     super.key,
     required this.step,
     required this.index,
     required this.onSpeak,
-    required this.onSimulateRead,
+    required this.onAdvance,
+    this.recorder,
   });
   final ReadAloudStep step;
   final int index;
   final Future<void> Function(String? audio) onSpeak;
-  final VoidCallback onSimulateRead;
+  final VoidCallback onAdvance;
+  final ShadowRecorder? recorder;
 
   @override
   State<ReadStageView> createState() => _ReadStageViewState();
@@ -215,19 +226,106 @@ class _ReadStageViewState extends State<ReadStageView>
     duration: const Duration(milliseconds: 1100),
   )..repeat(reverse: true);
 
+  late final ShadowRecorder _recorder;
+  late final bool _ownsRecorder;
+
+  _ShadowUi _ui = _ShadowUi.idle;
+  int _softFails = 0;
+  bool _hasClip = false;
+  String _hint = '跟我说一说';
+
+  @override
+  void initState() {
+    super.initState();
+    final injected = widget.recorder;
+    _ownsRecorder = injected == null;
+    _recorder = injected ?? ShadowRecorder();
+  }
+
   @override
   void dispose() {
     _breath.dispose();
+    if (_ownsRecorder) {
+      _recorder.dispose();
+    }
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant ReadStageView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.index != widget.index) {
+      setState(() {
+        _ui = _ShadowUi.idle;
+        _softFails = 0;
+        _hasClip = false;
+        _hint = '跟我说一说';
+      });
+    }
+  }
+
+  Future<void> _onMic() async {
+    if (_ui == _ShadowUi.recording || _ui == _ShadowUi.celebrating) return;
+
+    final ok = await _recorder.ensureMicPermission();
+    if (!mounted) return;
+    if (!ok) {
+      setState(() {
+        _ui = _ShadowUi.denied;
+        _hint = '请让家长打开麦克风，也可以先跳过';
+      });
+      return;
+    }
+
+    setState(() {
+      _ui = _ShadowUi.recording;
+      _hint = '大声说～';
+    });
+
+    final take = await _recorder.recordTake();
+    if (!mounted) return;
+
+    if (take == null) {
+      setState(() {
+        _ui = _ShadowUi.denied;
+        _hasClip = false;
+        _hint = '这次没录上，没关系，再试或跳过';
+      });
+      return;
+    }
+
+    final passed = _recorder.isSoftPass(take);
+    _hasClip = true;
+
+    if (passed || _softFails >= 1) {
+      // First soft pass, or second try → always advance with praise.
+      setState(() {
+        _ui = _ShadowUi.celebrating;
+        _hint = passed ? '说得真棒！' : '很棒，我们继续！';
+        _softFails = 0;
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      if (mounted) widget.onAdvance();
+      return;
+    }
+
+    setState(() {
+      _softFails += 1;
+      _ui = _ShadowUi.softRetry;
+      _hint = '再轻轻说一次也可以';
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final targets = widget.step.targets;
     if (targets.isEmpty) {
-      return Center(child: BigCTA(onPressed: widget.onSimulateRead));
+      return Center(child: BigCTA(onPressed: widget.onAdvance));
     }
     final t = targets[widget.index.clamp(0, targets.length - 1)];
+    final recording = _ui == _ShadowUi.recording;
+    final denied = _ui == _ShadowUi.denied;
+
     return Column(
       children: [
         Expanded(
@@ -237,8 +335,8 @@ class _ReadStageViewState extends State<ReadStageView>
               ClipRRect(
                 borderRadius: BorderRadius.circular(AppRadii.xl),
                 child: SizedBox(
-                  height: 240,
-                  width: 240,
+                  height: 220,
+                  width: 220,
                   child: SafeAssetImage(path: t.image, label: t.en),
                 ),
               ),
@@ -248,6 +346,17 @@ class _ReadStageViewState extends State<ReadStageView>
                 style: AppFonts.display(
                   fontSize: 32,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 6),
+              VoiceWave(active: recording, size: 44),
+              const SizedBox(height: 4),
+              Text(
+                _hint,
+                textAlign: TextAlign.center,
+                style: AppFonts.kid(
+                  fontSize: 16,
+                  color: AppColors.ink700,
                 ),
               ),
               const SizedBox(height: 8),
@@ -273,31 +382,66 @@ class _ReadStageViewState extends State<ReadStageView>
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 28),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Column(
             children: [
-              CircleAction(
-                color: AppColors.sky500,
-                icon: Icons.volume_up_rounded,
-                onTap: () => widget.onSpeak(t.audio),
-              ),
-              const SizedBox(width: 24),
-              AnimatedBuilder(
-                animation: _breath,
-                builder: (context, _) {
-                  final scale = 1 + _breath.value * 0.08;
-                  return Transform.scale(
-                    scale: scale,
-                    child: CircleAction(
-                      color: AppColors.coral500,
-                      icon: Icons.mic_rounded,
-                      size: AppTouch.kidCta(context),
-                      glow: true,
-                      onTap: widget.onSimulateRead,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircleAction(
+                    color: AppColors.sky500,
+                    icon: Icons.volume_up_rounded,
+                    onTap: recording
+                        ? () {}
+                        : () => widget.onSpeak(t.audio),
+                  ),
+                  const SizedBox(width: 20),
+                  AnimatedBuilder(
+                    animation: _breath,
+                    builder: (context, _) {
+                      final scale = recording
+                          ? 1.05
+                          : 1 + _breath.value * 0.08;
+                      return Transform.scale(
+                        scale: scale,
+                        child: CircleAction(
+                          color: recording
+                              ? AppColors.coral600
+                              : AppColors.coral500,
+                          icon: recording
+                              ? Icons.graphic_eq_rounded
+                              : Icons.mic_rounded,
+                          size: AppTouch.kidCta(context),
+                          glow: true,
+                          onTap: recording ? () {} : _onMic,
+                        ),
+                      );
+                    },
+                  ),
+                  if (_hasClip) ...[
+                    const SizedBox(width: 20),
+                    CircleAction(
+                      color: AppColors.mint500,
+                      icon: Icons.play_arrow_rounded,
+                      onTap: recording
+                          ? () {}
+                          : () => _recorder.playLast(),
                     ),
-                  );
-                },
+                  ],
+                ],
               ),
+              if (denied || _ui == _ShadowUi.softRetry) ...[
+                const SizedBox(height: 14),
+                TextButton(
+                  onPressed: widget.onAdvance,
+                  child: Text(
+                    denied ? '先跳过' : '继续下一张',
+                    style: AppFonts.kid(
+                      fontSize: 16,
+                      color: AppColors.ink500,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

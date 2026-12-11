@@ -20,6 +20,12 @@ flutter build macos --release && open build/macos/Build/Products/Release/l0learn
 
 CocoaPods：本工程已去掉 `sqlite3_flutter_libs`，改用系统 SQLite（Apple）。若 `pod` 异常：`gem install --user-install cocoapods`。
 
+## 跟读 / 音频 / 插画
+
+- 跟读：`record` + 麦克风权限；可录约 2s、回听；无打分羞辱，小声可再试，第二次温柔放行；拒权可跳过。
+- 示范音：课包路径仍写 `.mp3`；`VoicePromptPlayer` 自动回退同名临时 `.wav`（`scripts/gen_interim_tts_say.sh`）。Azure 正式 TTS 后置。
+- 插画：扁平自产 WebP（`../scripts/gen_xiaoya_illustrations.py`）；`canPics` 仅结算彩蛋，不进词卡。
+
 ## 检查
 
 ```bash
