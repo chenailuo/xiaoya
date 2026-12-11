@@ -1,0 +1,431 @@
+{
+  "unitId": "u_farm",
+  "type": "vocabulary",
+  "title": "Farm Animals",
+  "titleZh": "农场动物",
+  "icon": "images/units/u_farm.webp",
+  "lessons": [
+    {
+      "lessonId": "u_farm_l1",
+      "order": 1,
+      "kind": "new_word",
+      "titleEn": "cat, dog",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_farm_l1_intro.mp3",
+          "image": "images/units/u_farm.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "cat",
+              "en": "cat",
+              "zh": "猫",
+              "image": "images/words/cat.webp",
+              "audio": "audio/words/cat.mp3"
+            },
+            {
+              "id": "dog",
+              "en": "dog",
+              "zh": "狗",
+              "image": "images/words/dog.webp",
+              "audio": "audio/words/dog.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "cat",
+              "image": "images/words/cat.webp",
+              "audio": "audio/words/cat.mp3"
+            },
+            {
+              "en": "dog",
+              "image": "images/words/dog.webp",
+              "audio": "audio/words/dog.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_farm.webp",
+            "promptAudio": "audio/prompts/find_cat.mp3",
+            "promptVoiceText": "Find the cat!",
+            "targets": [
+              {
+                "answer": "cat",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "cat",
+                "image": "images/words/cat.webp",
+                "audio": "audio/words/cat.mp3"
+              },
+              {
+                "id": "dog",
+                "image": "images/words/dog.webp",
+                "audio": "audio/words/dog.mp3"
+              },
+              {
+                "id": "cow",
+                "image": "images/words/cow.webp",
+                "audio": "audio/words/cow.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_farm_l2",
+      "order": 2,
+      "kind": "new_word",
+      "titleEn": "cow, duck",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_farm_l2_intro.mp3",
+          "image": "images/units/u_farm.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "cow",
+              "en": "cow",
+              "zh": "牛",
+              "image": "images/words/cow.webp",
+              "audio": "audio/words/cow.mp3"
+            },
+            {
+              "id": "duck",
+              "en": "duck",
+              "zh": "鸭子",
+              "image": "images/words/duck.webp",
+              "audio": "audio/words/duck.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "cow",
+              "image": "images/words/cow.webp",
+              "audio": "audio/words/cow.mp3"
+            },
+            {
+              "en": "duck",
+              "image": "images/words/duck.webp",
+              "audio": "audio/words/duck.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "cow",
+                "image": "images/words/cow.webp",
+                "audio": "audio/words/cow.mp3"
+              },
+              {
+                "id": "duck",
+                "image": "images/words/duck.webp",
+                "audio": "audio/words/duck.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_farm_l3",
+      "order": 3,
+      "kind": "new_word",
+      "titleEn": "pig, sheep",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_farm_l3_intro.mp3",
+          "image": "images/units/u_farm.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "pig",
+              "en": "pig",
+              "zh": "猪",
+              "image": "images/words/pig.webp",
+              "audio": "audio/words/pig.mp3"
+            },
+            {
+              "id": "sheep",
+              "en": "sheep",
+              "zh": "羊",
+              "image": "images/words/sheep.webp",
+              "audio": "audio/words/sheep.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "pig",
+              "image": "images/words/pig.webp",
+              "audio": "audio/words/pig.mp3"
+            },
+            {
+              "en": "sheep",
+              "image": "images/words/sheep.webp",
+              "audio": "audio/words/sheep.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "match_pairs",
+          "config": {
+            "left": [
+              {
+                "id": "pig",
+                "image": "images/words/pig.webp"
+              },
+              {
+                "id": "sheep",
+                "image": "images/words/sheep.webp"
+              }
+            ],
+            "right": [
+              {
+                "id": "pig",
+                "audio": "audio/words/pig.mp3"
+              },
+              {
+                "id": "sheep",
+                "audio": "audio/words/sheep.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/match_pairs.mp3",
+            "promptVoiceText": "Match the picture!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_farm_l4",
+      "order": 4,
+      "kind": "new_word",
+      "titleEn": "chicken, horse",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_farm_l4_intro.mp3",
+          "image": "images/units/u_farm.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "chicken",
+              "en": "chicken",
+              "zh": "鸡",
+              "image": "images/words/chicken.webp",
+              "audio": "audio/words/chicken.mp3"
+            },
+            {
+              "id": "horse",
+              "en": "horse",
+              "zh": "马",
+              "image": "images/words/horse.webp",
+              "audio": "audio/words/horse.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "chicken",
+              "image": "images/words/chicken.webp",
+              "audio": "audio/words/chicken.mp3"
+            },
+            {
+              "en": "horse",
+              "image": "images/words/horse.webp",
+              "audio": "audio/words/horse.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_farm.webp",
+            "promptAudio": "audio/prompts/find_chicken.mp3",
+            "promptVoiceText": "Find the chicken!",
+            "targets": [
+              {
+                "answer": "chicken",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "chicken",
+                "image": "images/words/chicken.webp",
+                "audio": "audio/words/chicken.mp3"
+              },
+              {
+                "id": "horse",
+                "image": "images/words/horse.webp",
+                "audio": "audio/words/horse.mp3"
+              },
+              {
+                "id": "cat",
+                "image": "images/words/cat.webp",
+                "audio": "audio/words/cat.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_farm_l5",
+      "order": 5,
+      "kind": "review",
+      "titleEn": "chicken, horse",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_farm_l5_intro.mp3",
+          "image": "images/units/u_farm.webp",
+          "voiceText": "Let's play again!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "chicken",
+              "en": "chicken",
+              "zh": "鸡",
+              "image": "images/words/chicken.webp",
+              "audio": "audio/words/chicken.mp3"
+            },
+            {
+              "id": "horse",
+              "en": "horse",
+              "zh": "马",
+              "image": "images/words/horse.webp",
+              "audio": "audio/words/horse.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "chicken",
+              "image": "images/words/chicken.webp",
+              "audio": "audio/words/chicken.mp3"
+            },
+            {
+              "en": "horse",
+              "image": "images/words/horse.webp",
+              "audio": "audio/words/horse.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "chicken",
+                "image": "images/words/chicken.webp",
+                "audio": "audio/words/chicken.mp3"
+              },
+              {
+                "id": "horse",
+                "image": "images/words/horse.webp",
+                "audio": "audio/words/horse.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_farm",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    }
+  ]
+}

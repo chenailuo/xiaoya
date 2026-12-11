@@ -1,0 +1,9 @@
+asset_id,rel_path,kind,lesson_ids,word_or_key,source_type,source_url_or_tool,license,attribution_required,attribution_text,commercial_ok,redistribute_in_app_ok,reviewed_by,reviewed_at,notes
+aud_word_eye,assets/audio/words/eye.mp3,audio,u_body_l1,eye,tts_azure,Azure Speech S0 en-US-JennyNeural,azure_tts_paid_output,no,,yes,yes,pending,,placeholder path; generate via tts_utterances.csv
+img_word_eye,assets/images/words/eye.webp,image,u_body_l1,eye,placeholder,pending_ai_or_draw,owned,no,,yes,yes,pending,,V1 target: self AI flat kids cartoon
+img_unit_body,assets/images/units/u_body.webp,image,u_body_l1;u_body_l2;u_body_l3;u_body_l4;u_body_l5,u_body,placeholder,pending,owned,no,,yes,yes,pending,,unit hero icon
+stk_body,assets/images/stickers/stk_body.webp,sticker,u_body_l5,stk_body,placeholder,pending,owned,no,,yes,yes,pending,,
+aud_reward_great,assets/audio/rewards/great_job.mp3,audio,*,great_job,tts_azure,Azure Speech S0 en-US-JennyNeural,azure_tts_paid_output,no,,yes,yes,pending,,
+img_mascot_wave,assets/images/mascot/chick_wave.webp,image,,chick,placeholder,pending,owned,no,,yes,yes,pending,,mascot chick
+photo_cancan_encourage,canPics/20261211183735_41_25.jpg,photo,u_body_l5,encourage,family_photo,local_canPics,family_private,no,,no,home_build_only,parent,2026-12-11,occasional reward only; exclude from store build by default
+vid_local_none,assets/video/local/.gitkeep,video,,,none,,n/a,no,,n/a,n/a,,,V1 default: 0 local videos; hide 小动画 tab until asset added

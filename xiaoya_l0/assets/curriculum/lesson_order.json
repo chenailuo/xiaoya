@@ -1,0 +1,97 @@
+{
+  "packId": "l0_base",
+  "version": 1,
+  "strategy": "fixed_sequence_alphabet_interleaved",
+  "sequence": [
+    {
+      "index": 1,
+      "lessonId": "u_body_l1",
+      "unitId": "u_body"
+    },
+    {
+      "index": 2,
+      "lessonId": "u_body_l2",
+      "unitId": "u_body"
+    },
+    {
+      "index": 3,
+      "lessonId": "u_body_l3",
+      "unitId": "u_body"
+    },
+    {
+      "index": 4,
+      "lessonId": "u_body_l4",
+      "unitId": "u_body"
+    },
+    {
+      "index": 5,
+      "lessonId": "u_body_l5",
+      "unitId": "u_body"
+    },
+    {
+      "index": 6,
+      "lessonId": "u_a1_l1",
+      "unitId": "u_a1"
+    },
+    {
+      "index": 7,
+      "lessonId": "u_a1_l2",
+      "unitId": "u_a1"
+    },
+    {
+      "index": 8,
+      "lessonId": "u_a1_l3",
+      "unitId": "u_a1"
+    },
+    {
+      "index": 9,
+      "lessonId": "u_colors_l1",
+      "unitId": "u_colors"
+    },
+    {
+      "index": 10,
+      "lessonId": "u_colors_l2",
+      "unitId": "u_colors"
+    },
+    {
+      "index": 11,
+      "lessonId": "u_colors_l3",
+      "unitId": "u_colors"
+    },
+    {
+      "index": 12,
+      "lessonId": "u_colors_l4",
+      "unitId": "u_colors"
+    },
+    {
+      "index": 13,
+      "lessonId": "u_colors_l5",
+      "unitId": "u_colors"
+    },
+    {
+      "index": 14,
+      "lessonId": "u_farm_l1",
+      "unitId": "u_farm"
+    },
+    {
+      "index": 15,
+      "lessonId": "u_farm_l2",
+      "unitId": "u_farm"
+    },
+    {
+      "index": 16,
+      "lessonId": "u_farm_l3",
+      "unitId": "u_farm"
+    },
+    {
+      "index": 17,
+      "lessonId": "u_farm_l4",
+      "unitId": "u_farm"
+    },
+    {
+      "index": 18,
+      "lessonId": "u_farm_l5",
+      "unitId": "u_farm"
+    }
+  ]
+}

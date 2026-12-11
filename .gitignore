@@ -1,0 +1,10 @@
+.DS_Store
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/Pods/
+**/.idea/
+**/*.iml
+canPics/

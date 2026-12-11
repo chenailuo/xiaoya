@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小芽 L0 · UI 原型（今日 / 课时 / 家长）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-brand">
+      <div class="lab-logo" aria-hidden="true">🌱</div>
+      <div>
+        <h1>小芽 · L0 启蒙 UI 原型</h1>
+        <p>展示名「小芽」· 吉祥物小鸡 🐥 · 2–6 岁无字友好 · iPad 横屏主稿 + iPhone 竖屏</p>
+      </div>
+    </div>
+    <div class="lab-controls" role="toolbar" aria-label="原型切换">
+      <button type="button" class="chip is-active" data-device-chip="ipad">iPad 横屏</button>
+      <button type="button" class="chip" data-device-chip="iphone">iPhone 竖屏</button>
+      <button type="button" class="chip is-active" data-screen-chip="today">① 今日学习</button>
+      <button type="button" class="chip" data-screen-chip="lesson">② 五段课时</button>
+      <button type="button" class="chip" data-screen-chip="parent">③ 家长节奏+提醒</button>
+    </div>
+  </header>
+  <p class="lab-note">儿童端默认无汉字标签（图标 + 语音示意）。英文词仅作氛围装饰。灿灿照片仅出现在结算鼓励彩蛋。</p>
+
+  <div class="stageboard">
+    <!-- ========== iPad ========== -->
+    <div class="device-wrap is-visible" data-device-wrap="ipad">
+      <div class="device-label">iPad · 1024×768 示意（4:3）</div>
+      <div class="device device--ipad">
+        <div class="device-screen">
+          <div class="app" id="app-ipad">
+            <!-- TODAY -->
+            <section class="screen is-active" data-screen="today">
+              <div class="status-bar"><span>9:41</span><span>Wi‑Fi · 100%</span></div>
+              <div class="today-top">
+                <div class="mascot-chip">
+                  <div class="mascot-face" title="吉祥物：小鸡">🐥</div>
+                  <div class="star-wallet"><span class="star">★</span> 12</div>
+                </div>
+                <button type="button" class="gear-btn" data-open-screen="parent" title="家长设置入口">⚙️</button>
+              </div>
+              <div class="today-body">
+                <article class="hero-card">
+                  <div class="hero-art">
+                    <div class="hero-scene" aria-label="主题大图 My Body">
+                      <div class="body-parts">
+                        <div class="part">👀</div>
+                        <div class="part">👃</div>
+                        <div class="part">👄</div>
+                        <div class="part">👂</div>
+                        <div class="part">✋</div>
+                        <div class="part">🦶</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hero-footer">
+                    <div class="voice-hint">
+                      <div class="voice-wave" title="语音：今天学身体哦">
+                        <div class="voice-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                      </div>
+                      <div class="kid-caption">My Body</div>
+                    </div>
+                  </div>
+                </article>
+                <aside class="side-panel">
+                  <div class="progress-soft">
+                    <div class="mini-label" aria-hidden="true">☀️ · · ·</div>
+                    <div class="progress-dots" aria-label="今日进度">
+                      <i class="done"></i><i class="now"></i><i></i>
+                    </div>
+                  </div>
+                  <button type="button" class="big-cta" data-open-screen="lesson" aria-label="开始">
+                    ▶︎
+                  </button>
+                  <div class="continue-pill" title="学完今日后可继续玩">
+                    <div class="icon-btn">🎮</div>
+                    <div class="icon-btn">🌼</div>
+                    <div class="icon-btn">📺</div>
+                  </div>
+                </aside>
+              </div>
+              <nav class="tabbar" aria-label="儿童底栏">
+                <button type="button" class="tab is-active"><span class="ico">🏠</span><span class="txt">今天</span></button>
+                <button type="button" class="tab"><span class="ico">🎮</span><span class="txt">玩玩</span></button>
+                <button type="button" class="tab"><span class="ico">🌼</span><span class="txt">花园</span></button>
+                <button type="button" class="tab"><span class="ico">📺</span><span class="txt">动画</span></button>
+              </nav>
+            </section>
+
+            <!-- LESSON -->
+            <section class="screen" data-screen="lesson">
+              <div class="status-bar"><span>9:41</span><span>Wi‑Fi · 100%</span></div>
+              <div class="lesson-top">
+                <button type="button" class="icon-round" data-open-screen="today" aria-label="返回">✕</button>
+                <div class="stage-dots" aria-label="五段进度">
+                  <span data-i="0" class="now"></span>
+                  <span data-i="1"></span>
+                  <span data-i="2"></span>
+                  <span data-i="3"></span>
+                  <span data-i="4"></span>
+                </div>
+                <button type="button" class="icon-round" aria-label="语音提示">🔊</button>
+              </div>
+
+              <div class="stage-switcher" aria-label="原型：切换课时阶段">
+                <button type="button" class="is-active" data-stage-btn="intro">1 开场</button>
+                <button type="button" data-stage-btn="learn">2 听词</button>
+                <button type="button" data-stage-btn="speak">3 跟读</button>
+                <button type="button" data-stage-btn="game">4 小游戏</button>
+                <button type="button" data-stage-btn="reward">5 发奖</button>
+              </div>
+
+              <div class="lesson-stage is-active" data-stage="intro">
+                <div class="stage-art">
+                  <div class="emoji-xl">🐥</div>
+                  <div class="word-deco">Hello!</div>
+                </div>
+                <div class="voice-hint">
+                  <div class="voice-wave"><div class="voice-bars"><span></span><span></span><span></span><span></span></div></div>
+                </div>
+                <div class="stage-actions">
+                  <button type="button" class="action-btn action-btn--next" data-stage-btn="learn">▶︎</button>
+                </div>
+              </div>
+
+              <div class="lesson-stage" data-stage="learn">
+                <div class="stage-art">
+                  <div class="emoji-xl">👀</div>
+                  <div class="word-deco">eye</div>
+                </div>
+                <div class="stage-actions">
+                  <button type="button" class="action-btn action-btn--speaker" aria-label="听发音">🔊</button>
+                  <button type="button" class="action-btn action-btn--next" data-stage-btn="speak">▶︎</button>
+                </div>
+              </div>
+
+              <div class="lesson-stage" data-stage="speak">
+                <div class="stage-art">
+                  <div class="emoji-xl">👀</div>
+                  <div class="word-deco">eye</div>
+                </div>
+                <div class="beat-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="stage-actions">
+                  <button type="button" class="action-btn action-btn--speaker" aria-label="示范音">🔊</button>
+                  <button type="button" class="action-btn action-btn--mic" aria-label="跟读" data-stage-btn="game">🎤</button>
+                </div>
+              </div>
+
+              <div class="lesson-stage" data-stage="game">
+                <div class="mini-label" style="opacity:.7">找一找 · 听音点图</div>
+                <div class="game-grid">
+                  <button type="button" class="game-tile" data-answer="0">👃</button>
+                  <button type="button" class="game-tile" data-answer="1">👀</button>
+                  <button type="button" class="game-tile" data-answer="0">👂</button>
+                  <button type="button" class="game-tile" data-answer="0">👄</button>
+                </div>
+              </div>
+
+              <div class="lesson-stage" data-stage="reward">
+                <div class="reward-panel" style="position:relative">
+                  <div class="confetti" aria-hidden="true"></div>
+                  <img class="encourage-photo" src="./assets/cancan-encourage.jpg" alt="鼓励彩蛋：灿灿（偶发）" />
+                  <div class="sticker-unlock">⭐</div>
+                  <div class="reward-stars"><span class="s">★</span><span class="s">★</span><span class="s">★</span></div>
+                  <button type="button" class="action-btn action-btn--next" data-open-screen="today">🏠</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- PARENT -->
+            <section class="screen parent" data-screen="parent">
+              <div class="status-bar"><span>9:41</span><span>Wi‑Fi · 100%</span></div>
+              <div class="parent-header">
+                <button type="button" class="icon-round" data-open-screen="today">←</button>
+                <h2>学习节奏与提醒</h2>
+                <span style="width:52px"></span>
+              </div>
+              <div class="parent-scroll">
+                <div class="parent-card">
+                  <h3>节奏档</h3>
+                  <p class="desc">App 当老师排课；家长只选节奏。出厂默认「适中」。每日建议时长：轻松 10 / 适中 15 / 勤奋 20 分钟。</p>
+                  <div class="pace-row">
+                    <button type="button" class="pace-opt">
+                      <strong>轻松</strong>
+                      <span>1 课 · 约 10 分</span>
+                    </button>
+                    <button type="button" class="pace-opt is-selected">
+                      <strong>适中</strong>
+                      <span>1–2 课 · 约 15 分</span>
+                    </button>
+                    <button type="button" class="pace-opt">
+                      <strong>勤奋</strong>
+                      <span>2 课 · 约 20 分</span>
+                    </button>
+                  </div>
+                  <p class="soft-cap">今日新课完成后可继续玩已解锁内容；全日学玩软上限约 2 小时，到点温和休息、不扣星。</p>
+                </div>
+                <div class="parent-card">
+                  <h3>按星期提醒</h3>
+                  <p class="desc">本地温和通知给家长锁屏，例：「该和宝宝玩英语啦～」。错过不惩罚。</p>
+                  <div class="week-row">
+                    <button type="button" class="week-day is-on">一</button>
+                    <button type="button" class="week-day is-on">二</button>
+                    <button type="button" class="week-day is-on">三</button>
+                    <button type="button" class="week-day is-on">四</button>
+                    <button type="button" class="week-day is-on">五</button>
+                    <button type="button" class="week-day">六</button>
+                    <button type="button" class="week-day">日</button>
+                  </div>
+                  <div class="time-row">
+                    <span class="mini-label">每日时刻</span>
+                    <div class="time-pill">19:30</div>
+                    <div class="toggle-row" style="margin-left:auto;padding:0">
+                      <span>开启提醒</span>
+                      <button type="button" class="toggle is-on" aria-label="开启提醒"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="parent-card">
+                  <div class="toggle-row"><span>儿童端显示文字标签</span><button type="button" class="toggle" aria-label="文字标签"></button></div>
+                  <div class="toggle-row"><span>外链视频（默认关）</span><button type="button" class="toggle" aria-label="外链视频"></button></div>
+                </div>
+              </div>
+              <div class="parent-actions">
+                <button type="button" class="btn-ghost" data-open-screen="today">关闭</button>
+                <button type="button" class="btn-primary" data-open-screen="today">保存</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== iPhone ========== -->
+    <div class="device-wrap" data-device-wrap="iphone">
+      <div class="device-label">iPhone · 竖屏适配</div>
+      <div class="device device--iphone">
+        <div class="device-notch" aria-hidden="true"></div>
+        <div class="device-screen">
+          <div class="app" id="app-iphone">
+            <section class="screen is-active" data-screen="today">
+              <div class="status-bar"><span>9:41</span><span>100%</span></div>
+              <div class="today-top">
+                <div class="mascot-chip">
+                  <div class="mascot-face" title="吉祥物：小鸡">🐥</div>
+                  <div class="star-wallet"><span class="star">★</span> 12</div>
+                </div>
+                <button type="button" class="gear-btn" data-open-screen="parent">⚙️</button>
+              </div>
+              <div class="today-body">
+                <article class="hero-card">
+                  <div class="hero-art">
+                    <div class="hero-scene">
+                      <div class="body-parts">
+                        <div class="part">👀</div>
+                        <div class="part">👃</div>
+                        <div class="part">👄</div>
+                        <div class="part">👂</div>
+                        <div class="part">✋</div>
+                        <div class="part">🦶</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hero-footer">
+                    <div class="voice-hint">
+                      <div class="voice-wave"><div class="voice-bars"><span></span><span></span><span></span><span></span></div></div>
+                      <div class="kid-caption">My Body</div>
+                    </div>
+                  </div>
+                </article>
+                <aside class="side-panel">
+                  <div class="progress-soft">
+                    <div class="mini-label" aria-hidden="true">☀️ · · ·</div>
+                    <div class="progress-dots"><i class="done"></i><i class="now"></i><i></i></div>
+                  </div>
+                  <button type="button" class="big-cta" data-open-screen="lesson">▶︎</button>
+                  <div class="continue-pill">
+                    <div class="icon-btn">🎮</div>
+                    <div class="icon-btn">🌼</div>
+                    <div class="icon-btn">📺</div>
+                  </div>
+                </aside>
+              </div>
+              <nav class="tabbar">
+                <button type="button" class="tab is-active"><span class="ico">🏠</span><span class="txt">今天</span></button>
+                <button type="button" class="tab"><span class="ico">🎮</span><span class="txt">玩玩</span></button>
+                <button type="button" class="tab"><span class="ico">🌼</span><span class="txt">花园</span></button>
+                <button type="button" class="tab"><span class="ico">📺</span><span class="txt">动画</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" data-screen="lesson">
+              <div class="status-bar"><span>9:41</span><span>100%</span></div>
+              <div class="lesson-top">
+                <button type="button" class="icon-round" data-open-screen="today">✕</button>
+                <div class="stage-dots">
+                  <span data-i="0" class="now"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span><span data-i="4"></span>
+                </div>
+                <button type="button" class="icon-round">🔊</button>
+              </div>
+              <div class="stage-switcher">
+                <button type="button" class="is-active" data-stage-btn="intro">1 开场</button>
+                <button type="button" data-stage-btn="learn">2 听词</button>
+                <button type="button" data-stage-btn="speak">3 跟读</button>
+                <button type="button" data-stage-btn="game">4 游戏</button>
+                <button type="button" data-stage-btn="reward">5 发奖</button>
+              </div>
+              <div class="lesson-stage is-active" data-stage="intro">
+                <div class="stage-art"><div class="emoji-xl">🐥</div><div class="word-deco">Hello!</div></div>
+                <div class="stage-actions"><button type="button" class="action-btn action-btn--next" data-stage-btn="learn">▶︎</button></div>
+              </div>
+              <div class="lesson-stage" data-stage="learn">
+                <div class="stage-art"><div class="emoji-xl">👀</div><div class="word-deco">eye</div></div>
+                <div class="stage-actions">
+                  <button type="button" class="action-btn action-btn--speaker">🔊</button>
+                  <button type="button" class="action-btn action-btn--next" data-stage-btn="speak">▶︎</button>
+                </div>
+              </div>
+              <div class="lesson-stage" data-stage="speak">
+                <div class="stage-art"><div class="emoji-xl">👀</div><div class="word-deco">eye</div></div>
+                <div class="beat-dots"><i></i><i></i><i></i></div>
+                <div class="stage-actions">
+                  <button type="button" class="action-btn action-btn--speaker">🔊</button>
+                  <button type="button" class="action-btn action-btn--mic" data-stage-btn="game">🎤</button>
+                </div>
+              </div>
+              <div class="lesson-stage" data-stage="game">
+                <div class="game-grid">
+                  <button type="button" class="game-tile" data-answer="0">👃</button>
+                  <button type="button" class="game-tile" data-answer="1">👀</button>
+                  <button type="button" class="game-tile" data-answer="0">👂</button>
+                  <button type="button" class="game-tile" data-answer="0">👄</button>
+                </div>
+              </div>
+              <div class="lesson-stage" data-stage="reward">
+                <div class="reward-panel" style="position:relative">
+                  <div class="confetti"></div>
+                  <img class="encourage-photo" src="./assets/cancan-encourage.jpg" alt="鼓励彩蛋" />
+                  <div class="sticker-unlock">⭐</div>
+                  <div class="reward-stars"><span class="s">★</span><span class="s">★</span><span class="s">★</span></div>
+                  <button type="button" class="action-btn action-btn--next" data-open-screen="today">🏠</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen parent" data-screen="parent">
+              <div class="status-bar"><span>9:41</span><span>100%</span></div>
+              <div class="parent-header">
+                <button type="button" class="icon-round" data-open-screen="today">←</button>
+                <h2>节奏与提醒</h2>
+                <span style="width:52px"></span>
+              </div>
+              <div class="parent-scroll">
+                <div class="parent-card">
+                  <h3>节奏档</h3>
+                  <p class="desc">默认适中 · 10/15/20 分钟</p>
+                  <div class="pace-row">
+                    <button type="button" class="pace-opt"><strong>轻松</strong><span>10 分</span></button>
+                    <button type="button" class="pace-opt is-selected"><strong>适中</strong><span>15 分</span></button>
+                    <button type="button" class="pace-opt"><strong>勤奋</strong><span>20 分</span></button>
+                  </div>
+                  <p class="soft-cap">学完可玩；日软上限约 2h，温和休息。</p>
+                </div>
+                <div class="parent-card">
+                  <h3>按星期提醒</h3>
+                  <div class="week-row">
+                    <button type="button" class="week-day is-on">一</button>
+                    <button type="button" class="week-day is-on">二</button>
+                    <button type="button" class="week-day is-on">三</button>
+                    <button type="button" class="week-day is-on">四</button>
+                    <button type="button" class="week-day is-on">五</button>
+                    <button type="button" class="week-day">六</button>
+                    <button type="button" class="week-day">日</button>
+                  </div>
+                  <div class="time-row">
+                    <div class="time-pill">19:30</div>
+                    <button type="button" class="toggle is-on" aria-label="提醒"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="parent-actions">
+                <button type="button" class="btn-ghost" data-open-screen="today">关闭</button>
+                <button type="button" class="btn-primary" data-open-screen="today">保存</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

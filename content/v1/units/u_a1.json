@@ -1,0 +1,306 @@
+{
+  "unitId": "u_a1",
+  "type": "alphabet",
+  "title": "Alphabet A1",
+  "titleZh": "字母 A–H",
+  "icon": "images/units/u_a1.webp",
+  "lessons": [
+    {
+      "lessonId": "u_a1_l1",
+      "order": 1,
+      "kind": "alphabet",
+      "titleEn": "A-B-C",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_a1_l1_intro.mp3",
+          "image": "images/units/u_a1.webp",
+          "voiceText": "Letters time!"
+        },
+        {
+          "type": "word",
+          "mode": "alphabet",
+          "letters": [
+            {
+              "letter": "A",
+              "nameAudio": "audio/words/letter_a.mp3",
+              "image": "images/words/letter_a.webp",
+              "example": {
+                "en": "apple",
+                "zh": "苹果",
+                "image": "images/words/apple.webp",
+                "audio": "audio/words/apple.mp3"
+              }
+            },
+            {
+              "letter": "B",
+              "nameAudio": "audio/words/letter_b.mp3",
+              "image": "images/words/letter_b.webp",
+              "example": {
+                "en": "ball",
+                "zh": "球",
+                "image": "images/words/ball.webp",
+                "audio": "audio/words/ball.mp3"
+              }
+            },
+            {
+              "letter": "C",
+              "nameAudio": "audio/words/letter_c.mp3",
+              "image": "images/words/letter_c.webp",
+              "example": {
+                "en": "cat",
+                "zh": "猫",
+                "image": "images/words/cat.webp",
+                "audio": "audio/words/cat.mp3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "A",
+              "image": "images/words/letter_a.webp",
+              "audio": "audio/words/letter_a.mp3"
+            },
+            {
+              "en": "B",
+              "image": "images/words/letter_b.webp",
+              "audio": "audio/words/letter_b.mp3"
+            },
+            {
+              "en": "C",
+              "image": "images/words/letter_c.webp",
+              "audio": "audio/words/letter_c.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "a",
+                "image": "images/words/letter_a.webp",
+                "audio": "audio/words/letter_a.mp3"
+              },
+              {
+                "id": "b",
+                "image": "images/words/letter_b.webp",
+                "audio": "audio/words/letter_b.mp3"
+              },
+              {
+                "id": "c",
+                "image": "images/words/letter_c.webp",
+                "audio": "audio/words/letter_c.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Find the letter!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_a1_l2",
+      "order": 2,
+      "kind": "alphabet",
+      "titleEn": "D-E-F",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_a1_l2_intro.mp3",
+          "image": "images/units/u_a1.webp",
+          "voiceText": "Letters time!"
+        },
+        {
+          "type": "word",
+          "mode": "alphabet",
+          "letters": [
+            {
+              "letter": "D",
+              "nameAudio": "audio/words/letter_d.mp3",
+              "image": "images/words/letter_d.webp",
+              "example": {
+                "en": "dog",
+                "zh": "狗",
+                "image": "images/words/dog.webp",
+                "audio": "audio/words/dog.mp3"
+              }
+            },
+            {
+              "letter": "E",
+              "nameAudio": "audio/words/letter_e.mp3",
+              "image": "images/words/letter_e.webp",
+              "example": {
+                "en": "egg",
+                "zh": "鸡蛋",
+                "image": "images/words/egg.webp",
+                "audio": "audio/words/egg.mp3"
+              }
+            },
+            {
+              "letter": "F",
+              "nameAudio": "audio/words/letter_f.mp3",
+              "image": "images/words/letter_f.webp",
+              "example": {
+                "en": "fish",
+                "zh": "鱼",
+                "image": "images/words/fish.webp",
+                "audio": "audio/words/fish.mp3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "D",
+              "image": "images/words/letter_d.webp",
+              "audio": "audio/words/letter_d.mp3"
+            },
+            {
+              "en": "E",
+              "image": "images/words/letter_e.webp",
+              "audio": "audio/words/letter_e.mp3"
+            },
+            {
+              "en": "F",
+              "image": "images/words/letter_f.webp",
+              "audio": "audio/words/letter_f.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "d",
+                "image": "images/words/letter_d.webp",
+                "audio": "audio/words/letter_d.mp3"
+              },
+              {
+                "id": "e",
+                "image": "images/words/letter_e.webp",
+                "audio": "audio/words/letter_e.mp3"
+              },
+              {
+                "id": "f",
+                "image": "images/words/letter_f.webp",
+                "audio": "audio/words/letter_f.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Find the letter!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_a1_l3",
+      "order": 3,
+      "kind": "alphabet",
+      "titleEn": "G-H",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_a1_l3_intro.mp3",
+          "image": "images/units/u_a1.webp",
+          "voiceText": "Letters time!"
+        },
+        {
+          "type": "word",
+          "mode": "alphabet",
+          "letters": [
+            {
+              "letter": "G",
+              "nameAudio": "audio/words/letter_g.mp3",
+              "image": "images/words/letter_g.webp",
+              "example": {
+                "en": "goat",
+                "zh": "山羊",
+                "image": "images/words/goat.webp",
+                "audio": "audio/words/goat.mp3"
+              }
+            },
+            {
+              "letter": "H",
+              "nameAudio": "audio/words/letter_h.mp3",
+              "image": "images/words/letter_h.webp",
+              "example": {
+                "en": "hand",
+                "zh": "手",
+                "image": "images/words/hand.webp",
+                "audio": "audio/words/hand.mp3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "G",
+              "image": "images/words/letter_g.webp",
+              "audio": "audio/words/letter_g.mp3"
+            },
+            {
+              "en": "H",
+              "image": "images/words/letter_h.webp",
+              "audio": "audio/words/letter_h.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "g",
+                "image": "images/words/letter_g.webp",
+                "audio": "audio/words/letter_g.mp3"
+              },
+              {
+                "id": "h",
+                "image": "images/words/letter_h.webp",
+                "audio": "audio/words/letter_h.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Find the letter!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_a1",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    }
+  ]
+}

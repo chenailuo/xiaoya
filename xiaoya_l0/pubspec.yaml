@@ -1,0 +1,46 @@
+name: l0learn
+description: 小芽 L0 英语启蒙 — 今日学习 / 五段课时 / 家长节奏
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  drift: ^2.26.0
+  drift_flutter: ^0.2.4
+  sqlite3_flutter_libs: ^0.5.30
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  just_audio: ^0.9.46
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  flutter_timezone: ^4.1.0
+  # google_fonts: ^6.2.1  # optional; UI uses AppFonts offline fallbacks
+  shared_preferences: ^2.5.3
+  collection: ^1.19.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.26.0
+  build_runner: ^2.4.15
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/curriculum/
+    - assets/audio/words/
+    - assets/audio/prompts/
+    - assets/audio/rewards/
+    - assets/images/words/
+    - assets/images/scenes/
+    - assets/images/units/
+    - assets/images/stickers/
+    - assets/images/mascot/

@@ -1,0 +1,1613 @@
+{
+  "packId": "l0_base",
+  "version": 1,
+  "displayName": "小芽 L0",
+  "localeDefault": "en-US",
+  "parentLocale": "zh-CN",
+  "mascot": "chick",
+  "defaults": {
+    "paceTier": "normal",
+    "dailyMinuteHints": {
+      "easy": 10,
+      "normal": 15,
+      "hard": 20
+    },
+    "dailySoftCapMinutes": 120,
+    "externalVideoEnabled": false,
+    "localVideoEnabled": true,
+    "childTextLabels": false
+  },
+  "videos": {
+    "local": [],
+    "external": []
+  },
+  "stickers": [
+    {
+      "id": "stk_body",
+      "image": "images/stickers/stk_body.webp",
+      "unlockAfterLesson": "u_body_l5"
+    },
+    {
+      "id": "stk_a1",
+      "image": "images/stickers/stk_a1.webp",
+      "unlockAfterLesson": "u_a1_l3"
+    },
+    {
+      "id": "stk_colors",
+      "image": "images/stickers/stk_colors.webp",
+      "unlockAfterLesson": "u_colors_l5"
+    },
+    {
+      "id": "stk_farm",
+      "image": "images/stickers/stk_farm.webp",
+      "unlockAfterLesson": "u_farm_l5"
+    }
+  ],
+  "units": [
+    {
+      "unitId": "u_body",
+      "type": "vocabulary",
+      "title": "My Body",
+      "titleZh": "身体",
+      "icon": "images/units/u_body.webp",
+      "lessons": [
+        {
+          "lessonId": "u_body_l1",
+          "order": 1,
+          "kind": "new_word",
+          "titleEn": "eye, nose",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_body_l1_intro.mp3",
+              "image": "images/units/u_body.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "eye",
+                  "en": "eye",
+                  "zh": "眼睛",
+                  "image": "images/words/eye.webp",
+                  "audio": "audio/words/eye.mp3"
+                },
+                {
+                  "id": "nose",
+                  "en": "nose",
+                  "zh": "鼻子",
+                  "image": "images/words/nose.webp",
+                  "audio": "audio/words/nose.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "eye",
+                  "image": "images/words/eye.webp",
+                  "audio": "audio/words/eye.mp3"
+                },
+                {
+                  "en": "nose",
+                  "image": "images/words/nose.webp",
+                  "audio": "audio/words/nose.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_body.webp",
+                "promptAudio": "audio/prompts/find_eye.mp3",
+                "promptVoiceText": "Find the eye!",
+                "targets": [
+                  {
+                    "answer": "eye",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "eye",
+                    "image": "images/words/eye.webp",
+                    "audio": "audio/words/eye.mp3"
+                  },
+                  {
+                    "id": "nose",
+                    "image": "images/words/nose.webp",
+                    "audio": "audio/words/nose.mp3"
+                  },
+                  {
+                    "id": "mouth",
+                    "image": "images/words/mouth.webp",
+                    "audio": "audio/words/mouth.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_body_l2",
+          "order": 2,
+          "kind": "new_word",
+          "titleEn": "mouth, ear",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_body_l2_intro.mp3",
+              "image": "images/units/u_body.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "mouth",
+                  "en": "mouth",
+                  "zh": "嘴巴",
+                  "image": "images/words/mouth.webp",
+                  "audio": "audio/words/mouth.mp3"
+                },
+                {
+                  "id": "ear",
+                  "en": "ear",
+                  "zh": "耳朵",
+                  "image": "images/words/ear.webp",
+                  "audio": "audio/words/ear.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "mouth",
+                  "image": "images/words/mouth.webp",
+                  "audio": "audio/words/mouth.mp3"
+                },
+                {
+                  "en": "ear",
+                  "image": "images/words/ear.webp",
+                  "audio": "audio/words/ear.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "mouth",
+                    "image": "images/words/mouth.webp",
+                    "audio": "audio/words/mouth.mp3"
+                  },
+                  {
+                    "id": "ear",
+                    "image": "images/words/ear.webp",
+                    "audio": "audio/words/ear.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_body_l3",
+          "order": 3,
+          "kind": "new_word",
+          "titleEn": "hand, foot",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_body_l3_intro.mp3",
+              "image": "images/units/u_body.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "hand",
+                  "en": "hand",
+                  "zh": "手",
+                  "image": "images/words/hand.webp",
+                  "audio": "audio/words/hand.mp3"
+                },
+                {
+                  "id": "foot",
+                  "en": "foot",
+                  "zh": "脚",
+                  "image": "images/words/foot.webp",
+                  "audio": "audio/words/foot.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "hand",
+                  "image": "images/words/hand.webp",
+                  "audio": "audio/words/hand.mp3"
+                },
+                {
+                  "en": "foot",
+                  "image": "images/words/foot.webp",
+                  "audio": "audio/words/foot.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "match_pairs",
+              "config": {
+                "left": [
+                  {
+                    "id": "hand",
+                    "image": "images/words/hand.webp"
+                  },
+                  {
+                    "id": "foot",
+                    "image": "images/words/foot.webp"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "hand",
+                    "audio": "audio/words/hand.mp3"
+                  },
+                  {
+                    "id": "foot",
+                    "audio": "audio/words/foot.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/match_pairs.mp3",
+                "promptVoiceText": "Match the picture!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_body_l4",
+          "order": 4,
+          "kind": "new_word",
+          "titleEn": "head, arm",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_body_l4_intro.mp3",
+              "image": "images/units/u_body.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "head",
+                  "en": "head",
+                  "zh": "头",
+                  "image": "images/words/head.webp",
+                  "audio": "audio/words/head.mp3"
+                },
+                {
+                  "id": "arm",
+                  "en": "arm",
+                  "zh": "胳膊",
+                  "image": "images/words/arm.webp",
+                  "audio": "audio/words/arm.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "head",
+                  "image": "images/words/head.webp",
+                  "audio": "audio/words/head.mp3"
+                },
+                {
+                  "en": "arm",
+                  "image": "images/words/arm.webp",
+                  "audio": "audio/words/arm.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_body.webp",
+                "promptAudio": "audio/prompts/find_head.mp3",
+                "promptVoiceText": "Find the head!",
+                "targets": [
+                  {
+                    "answer": "head",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "head",
+                    "image": "images/words/head.webp",
+                    "audio": "audio/words/head.mp3"
+                  },
+                  {
+                    "id": "arm",
+                    "image": "images/words/arm.webp",
+                    "audio": "audio/words/arm.mp3"
+                  },
+                  {
+                    "id": "eye",
+                    "image": "images/words/eye.webp",
+                    "audio": "audio/words/eye.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_body_l5",
+          "order": 5,
+          "kind": "new_word",
+          "titleEn": "leg",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_body_l5_intro.mp3",
+              "image": "images/units/u_body.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "leg",
+                  "en": "leg",
+                  "zh": "腿",
+                  "image": "images/words/leg.webp",
+                  "audio": "audio/words/leg.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "leg",
+                  "image": "images/words/leg.webp",
+                  "audio": "audio/words/leg.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "leg",
+                    "image": "images/words/leg.webp",
+                    "audio": "audio/words/leg.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": "stk_body",
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u_a1",
+      "type": "alphabet",
+      "title": "Alphabet A1",
+      "titleZh": "字母 A–H",
+      "icon": "images/units/u_a1.webp",
+      "lessons": [
+        {
+          "lessonId": "u_a1_l1",
+          "order": 1,
+          "kind": "alphabet",
+          "titleEn": "A-B-C",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_a1_l1_intro.mp3",
+              "image": "images/units/u_a1.webp",
+              "voiceText": "Letters time!"
+            },
+            {
+              "type": "word",
+              "mode": "alphabet",
+              "letters": [
+                {
+                  "letter": "A",
+                  "nameAudio": "audio/words/letter_a.mp3",
+                  "image": "images/words/letter_a.webp",
+                  "example": {
+                    "en": "apple",
+                    "zh": "苹果",
+                    "image": "images/words/apple.webp",
+                    "audio": "audio/words/apple.mp3"
+                  }
+                },
+                {
+                  "letter": "B",
+                  "nameAudio": "audio/words/letter_b.mp3",
+                  "image": "images/words/letter_b.webp",
+                  "example": {
+                    "en": "ball",
+                    "zh": "球",
+                    "image": "images/words/ball.webp",
+                    "audio": "audio/words/ball.mp3"
+                  }
+                },
+                {
+                  "letter": "C",
+                  "nameAudio": "audio/words/letter_c.mp3",
+                  "image": "images/words/letter_c.webp",
+                  "example": {
+                    "en": "cat",
+                    "zh": "猫",
+                    "image": "images/words/cat.webp",
+                    "audio": "audio/words/cat.mp3"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "A",
+                  "image": "images/words/letter_a.webp",
+                  "audio": "audio/words/letter_a.mp3"
+                },
+                {
+                  "en": "B",
+                  "image": "images/words/letter_b.webp",
+                  "audio": "audio/words/letter_b.mp3"
+                },
+                {
+                  "en": "C",
+                  "image": "images/words/letter_c.webp",
+                  "audio": "audio/words/letter_c.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "a",
+                    "image": "images/words/letter_a.webp",
+                    "audio": "audio/words/letter_a.mp3"
+                  },
+                  {
+                    "id": "b",
+                    "image": "images/words/letter_b.webp",
+                    "audio": "audio/words/letter_b.mp3"
+                  },
+                  {
+                    "id": "c",
+                    "image": "images/words/letter_c.webp",
+                    "audio": "audio/words/letter_c.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Find the letter!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_a1_l2",
+          "order": 2,
+          "kind": "alphabet",
+          "titleEn": "D-E-F",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_a1_l2_intro.mp3",
+              "image": "images/units/u_a1.webp",
+              "voiceText": "Letters time!"
+            },
+            {
+              "type": "word",
+              "mode": "alphabet",
+              "letters": [
+                {
+                  "letter": "D",
+                  "nameAudio": "audio/words/letter_d.mp3",
+                  "image": "images/words/letter_d.webp",
+                  "example": {
+                    "en": "dog",
+                    "zh": "狗",
+                    "image": "images/words/dog.webp",
+                    "audio": "audio/words/dog.mp3"
+                  }
+                },
+                {
+                  "letter": "E",
+                  "nameAudio": "audio/words/letter_e.mp3",
+                  "image": "images/words/letter_e.webp",
+                  "example": {
+                    "en": "egg",
+                    "zh": "鸡蛋",
+                    "image": "images/words/egg.webp",
+                    "audio": "audio/words/egg.mp3"
+                  }
+                },
+                {
+                  "letter": "F",
+                  "nameAudio": "audio/words/letter_f.mp3",
+                  "image": "images/words/letter_f.webp",
+                  "example": {
+                    "en": "fish",
+                    "zh": "鱼",
+                    "image": "images/words/fish.webp",
+                    "audio": "audio/words/fish.mp3"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "D",
+                  "image": "images/words/letter_d.webp",
+                  "audio": "audio/words/letter_d.mp3"
+                },
+                {
+                  "en": "E",
+                  "image": "images/words/letter_e.webp",
+                  "audio": "audio/words/letter_e.mp3"
+                },
+                {
+                  "en": "F",
+                  "image": "images/words/letter_f.webp",
+                  "audio": "audio/words/letter_f.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "d",
+                    "image": "images/words/letter_d.webp",
+                    "audio": "audio/words/letter_d.mp3"
+                  },
+                  {
+                    "id": "e",
+                    "image": "images/words/letter_e.webp",
+                    "audio": "audio/words/letter_e.mp3"
+                  },
+                  {
+                    "id": "f",
+                    "image": "images/words/letter_f.webp",
+                    "audio": "audio/words/letter_f.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Find the letter!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_a1_l3",
+          "order": 3,
+          "kind": "alphabet",
+          "titleEn": "G-H",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_a1_l3_intro.mp3",
+              "image": "images/units/u_a1.webp",
+              "voiceText": "Letters time!"
+            },
+            {
+              "type": "word",
+              "mode": "alphabet",
+              "letters": [
+                {
+                  "letter": "G",
+                  "nameAudio": "audio/words/letter_g.mp3",
+                  "image": "images/words/letter_g.webp",
+                  "example": {
+                    "en": "goat",
+                    "zh": "山羊",
+                    "image": "images/words/goat.webp",
+                    "audio": "audio/words/goat.mp3"
+                  }
+                },
+                {
+                  "letter": "H",
+                  "nameAudio": "audio/words/letter_h.mp3",
+                  "image": "images/words/letter_h.webp",
+                  "example": {
+                    "en": "hand",
+                    "zh": "手",
+                    "image": "images/words/hand.webp",
+                    "audio": "audio/words/hand.mp3"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "G",
+                  "image": "images/words/letter_g.webp",
+                  "audio": "audio/words/letter_g.mp3"
+                },
+                {
+                  "en": "H",
+                  "image": "images/words/letter_h.webp",
+                  "audio": "audio/words/letter_h.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "g",
+                    "image": "images/words/letter_g.webp",
+                    "audio": "audio/words/letter_g.mp3"
+                  },
+                  {
+                    "id": "h",
+                    "image": "images/words/letter_h.webp",
+                    "audio": "audio/words/letter_h.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Find the letter!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": "stk_a1",
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u_colors",
+      "type": "vocabulary",
+      "title": "Colors",
+      "titleZh": "颜色",
+      "icon": "images/units/u_colors.webp",
+      "lessons": [
+        {
+          "lessonId": "u_colors_l1",
+          "order": 1,
+          "kind": "new_word",
+          "titleEn": "red, blue",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_colors_l1_intro.mp3",
+              "image": "images/units/u_colors.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "red",
+                  "en": "red",
+                  "zh": "红色",
+                  "image": "images/words/red.webp",
+                  "audio": "audio/words/red.mp3"
+                },
+                {
+                  "id": "blue",
+                  "en": "blue",
+                  "zh": "蓝色",
+                  "image": "images/words/blue.webp",
+                  "audio": "audio/words/blue.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "red",
+                  "image": "images/words/red.webp",
+                  "audio": "audio/words/red.mp3"
+                },
+                {
+                  "en": "blue",
+                  "image": "images/words/blue.webp",
+                  "audio": "audio/words/blue.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_colors.webp",
+                "promptAudio": "audio/prompts/find_red.mp3",
+                "promptVoiceText": "Find the red!",
+                "targets": [
+                  {
+                    "answer": "red",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "red",
+                    "image": "images/words/red.webp",
+                    "audio": "audio/words/red.mp3"
+                  },
+                  {
+                    "id": "blue",
+                    "image": "images/words/blue.webp",
+                    "audio": "audio/words/blue.mp3"
+                  },
+                  {
+                    "id": "yellow",
+                    "image": "images/words/yellow.webp",
+                    "audio": "audio/words/yellow.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_colors_l2",
+          "order": 2,
+          "kind": "new_word",
+          "titleEn": "yellow, green",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_colors_l2_intro.mp3",
+              "image": "images/units/u_colors.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "yellow",
+                  "en": "yellow",
+                  "zh": "黄色",
+                  "image": "images/words/yellow.webp",
+                  "audio": "audio/words/yellow.mp3"
+                },
+                {
+                  "id": "green",
+                  "en": "green",
+                  "zh": "绿色",
+                  "image": "images/words/green.webp",
+                  "audio": "audio/words/green.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "yellow",
+                  "image": "images/words/yellow.webp",
+                  "audio": "audio/words/yellow.mp3"
+                },
+                {
+                  "en": "green",
+                  "image": "images/words/green.webp",
+                  "audio": "audio/words/green.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "yellow",
+                    "image": "images/words/yellow.webp",
+                    "audio": "audio/words/yellow.mp3"
+                  },
+                  {
+                    "id": "green",
+                    "image": "images/words/green.webp",
+                    "audio": "audio/words/green.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_colors_l3",
+          "order": 3,
+          "kind": "new_word",
+          "titleEn": "orange, purple",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_colors_l3_intro.mp3",
+              "image": "images/units/u_colors.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "orange",
+                  "en": "orange",
+                  "zh": "橙色",
+                  "image": "images/words/orange.webp",
+                  "audio": "audio/words/orange.mp3"
+                },
+                {
+                  "id": "purple",
+                  "en": "purple",
+                  "zh": "紫色",
+                  "image": "images/words/purple.webp",
+                  "audio": "audio/words/purple.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "orange",
+                  "image": "images/words/orange.webp",
+                  "audio": "audio/words/orange.mp3"
+                },
+                {
+                  "en": "purple",
+                  "image": "images/words/purple.webp",
+                  "audio": "audio/words/purple.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "match_pairs",
+              "config": {
+                "left": [
+                  {
+                    "id": "orange",
+                    "image": "images/words/orange.webp"
+                  },
+                  {
+                    "id": "purple",
+                    "image": "images/words/purple.webp"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "orange",
+                    "audio": "audio/words/orange.mp3"
+                  },
+                  {
+                    "id": "purple",
+                    "audio": "audio/words/purple.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/match_pairs.mp3",
+                "promptVoiceText": "Match the picture!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_colors_l4",
+          "order": 4,
+          "kind": "new_word",
+          "titleEn": "black, white",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_colors_l4_intro.mp3",
+              "image": "images/units/u_colors.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "black",
+                  "en": "black",
+                  "zh": "黑色",
+                  "image": "images/words/black.webp",
+                  "audio": "audio/words/black.mp3"
+                },
+                {
+                  "id": "white",
+                  "en": "white",
+                  "zh": "白色",
+                  "image": "images/words/white.webp",
+                  "audio": "audio/words/white.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "black",
+                  "image": "images/words/black.webp",
+                  "audio": "audio/words/black.mp3"
+                },
+                {
+                  "en": "white",
+                  "image": "images/words/white.webp",
+                  "audio": "audio/words/white.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_colors.webp",
+                "promptAudio": "audio/prompts/find_black.mp3",
+                "promptVoiceText": "Find the black!",
+                "targets": [
+                  {
+                    "answer": "black",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "black",
+                    "image": "images/words/black.webp",
+                    "audio": "audio/words/black.mp3"
+                  },
+                  {
+                    "id": "white",
+                    "image": "images/words/white.webp",
+                    "audio": "audio/words/white.mp3"
+                  },
+                  {
+                    "id": "red",
+                    "image": "images/words/red.webp",
+                    "audio": "audio/words/red.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_colors_l5",
+          "order": 5,
+          "kind": "new_word",
+          "titleEn": "pink",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_colors_l5_intro.mp3",
+              "image": "images/units/u_colors.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "pink",
+                  "en": "pink",
+                  "zh": "粉色",
+                  "image": "images/words/pink.webp",
+                  "audio": "audio/words/pink.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "pink",
+                  "image": "images/words/pink.webp",
+                  "audio": "audio/words/pink.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "pink",
+                    "image": "images/words/pink.webp",
+                    "audio": "audio/words/pink.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": "stk_colors",
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u_farm",
+      "type": "vocabulary",
+      "title": "Farm Animals",
+      "titleZh": "农场动物",
+      "icon": "images/units/u_farm.webp",
+      "lessons": [
+        {
+          "lessonId": "u_farm_l1",
+          "order": 1,
+          "kind": "new_word",
+          "titleEn": "cat, dog",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_farm_l1_intro.mp3",
+              "image": "images/units/u_farm.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "cat",
+                  "en": "cat",
+                  "zh": "猫",
+                  "image": "images/words/cat.webp",
+                  "audio": "audio/words/cat.mp3"
+                },
+                {
+                  "id": "dog",
+                  "en": "dog",
+                  "zh": "狗",
+                  "image": "images/words/dog.webp",
+                  "audio": "audio/words/dog.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "cat",
+                  "image": "images/words/cat.webp",
+                  "audio": "audio/words/cat.mp3"
+                },
+                {
+                  "en": "dog",
+                  "image": "images/words/dog.webp",
+                  "audio": "audio/words/dog.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_farm.webp",
+                "promptAudio": "audio/prompts/find_cat.mp3",
+                "promptVoiceText": "Find the cat!",
+                "targets": [
+                  {
+                    "answer": "cat",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "cat",
+                    "image": "images/words/cat.webp",
+                    "audio": "audio/words/cat.mp3"
+                  },
+                  {
+                    "id": "dog",
+                    "image": "images/words/dog.webp",
+                    "audio": "audio/words/dog.mp3"
+                  },
+                  {
+                    "id": "cow",
+                    "image": "images/words/cow.webp",
+                    "audio": "audio/words/cow.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_farm_l2",
+          "order": 2,
+          "kind": "new_word",
+          "titleEn": "cow, duck",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_farm_l2_intro.mp3",
+              "image": "images/units/u_farm.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "cow",
+                  "en": "cow",
+                  "zh": "牛",
+                  "image": "images/words/cow.webp",
+                  "audio": "audio/words/cow.mp3"
+                },
+                {
+                  "id": "duck",
+                  "en": "duck",
+                  "zh": "鸭子",
+                  "image": "images/words/duck.webp",
+                  "audio": "audio/words/duck.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "cow",
+                  "image": "images/words/cow.webp",
+                  "audio": "audio/words/cow.mp3"
+                },
+                {
+                  "en": "duck",
+                  "image": "images/words/duck.webp",
+                  "audio": "audio/words/duck.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "cow",
+                    "image": "images/words/cow.webp",
+                    "audio": "audio/words/cow.mp3"
+                  },
+                  {
+                    "id": "duck",
+                    "image": "images/words/duck.webp",
+                    "audio": "audio/words/duck.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_farm_l3",
+          "order": 3,
+          "kind": "new_word",
+          "titleEn": "pig, sheep",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_farm_l3_intro.mp3",
+              "image": "images/units/u_farm.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "pig",
+                  "en": "pig",
+                  "zh": "猪",
+                  "image": "images/words/pig.webp",
+                  "audio": "audio/words/pig.mp3"
+                },
+                {
+                  "id": "sheep",
+                  "en": "sheep",
+                  "zh": "羊",
+                  "image": "images/words/sheep.webp",
+                  "audio": "audio/words/sheep.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "pig",
+                  "image": "images/words/pig.webp",
+                  "audio": "audio/words/pig.mp3"
+                },
+                {
+                  "en": "sheep",
+                  "image": "images/words/sheep.webp",
+                  "audio": "audio/words/sheep.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "match_pairs",
+              "config": {
+                "left": [
+                  {
+                    "id": "pig",
+                    "image": "images/words/pig.webp"
+                  },
+                  {
+                    "id": "sheep",
+                    "image": "images/words/sheep.webp"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "pig",
+                    "audio": "audio/words/pig.mp3"
+                  },
+                  {
+                    "id": "sheep",
+                    "audio": "audio/words/sheep.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/match_pairs.mp3",
+                "promptVoiceText": "Match the picture!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_farm_l4",
+          "order": 4,
+          "kind": "new_word",
+          "titleEn": "chicken, horse",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_farm_l4_intro.mp3",
+              "image": "images/units/u_farm.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "chicken",
+                  "en": "chicken",
+                  "zh": "鸡",
+                  "image": "images/words/chicken.webp",
+                  "audio": "audio/words/chicken.mp3"
+                },
+                {
+                  "id": "horse",
+                  "en": "horse",
+                  "zh": "马",
+                  "image": "images/words/horse.webp",
+                  "audio": "audio/words/horse.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "chicken",
+                  "image": "images/words/chicken.webp",
+                  "audio": "audio/words/chicken.mp3"
+                },
+                {
+                  "en": "horse",
+                  "image": "images/words/horse.webp",
+                  "audio": "audio/words/horse.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_farm.webp",
+                "promptAudio": "audio/prompts/find_chicken.mp3",
+                "promptVoiceText": "Find the chicken!",
+                "targets": [
+                  {
+                    "answer": "chicken",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "chicken",
+                    "image": "images/words/chicken.webp",
+                    "audio": "audio/words/chicken.mp3"
+                  },
+                  {
+                    "id": "horse",
+                    "image": "images/words/horse.webp",
+                    "audio": "audio/words/horse.mp3"
+                  },
+                  {
+                    "id": "cat",
+                    "image": "images/words/cat.webp",
+                    "audio": "audio/words/cat.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_farm_l5",
+          "order": 5,
+          "kind": "review",
+          "titleEn": "chicken, horse",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_farm_l5_intro.mp3",
+              "image": "images/units/u_farm.webp",
+              "voiceText": "Let's play again!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "chicken",
+                  "en": "chicken",
+                  "zh": "鸡",
+                  "image": "images/words/chicken.webp",
+                  "audio": "audio/words/chicken.mp3"
+                },
+                {
+                  "id": "horse",
+                  "en": "horse",
+                  "zh": "马",
+                  "image": "images/words/horse.webp",
+                  "audio": "audio/words/horse.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "chicken",
+                  "image": "images/words/chicken.webp",
+                  "audio": "audio/words/chicken.mp3"
+                },
+                {
+                  "en": "horse",
+                  "image": "images/words/horse.webp",
+                  "audio": "audio/words/horse.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "chicken",
+                    "image": "images/words/chicken.webp",
+                    "audio": "audio/words/chicken.mp3"
+                  },
+                  {
+                    "id": "horse",
+                    "image": "images/words/horse.webp",
+                    "audio": "audio/words/horse.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": "stk_farm",
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

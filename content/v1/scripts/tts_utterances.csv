@@ -1,0 +1,93 @@
+utterance_id,text,voice,rate,rel_path,category,lesson_ids
+w_eye,eye,en-US-JennyNeural,-15%,audio/words/eye.mp3,word,
+w_nose,nose,en-US-JennyNeural,-15%,audio/words/nose.mp3,word,
+w_mouth,mouth,en-US-JennyNeural,-15%,audio/words/mouth.mp3,word,
+w_ear,ear,en-US-JennyNeural,-15%,audio/words/ear.mp3,word,
+w_hand,hand,en-US-JennyNeural,-15%,audio/words/hand.mp3,word,
+w_foot,foot,en-US-JennyNeural,-15%,audio/words/foot.mp3,word,
+w_head,head,en-US-JennyNeural,-15%,audio/words/head.mp3,word,
+w_arm,arm,en-US-JennyNeural,-15%,audio/words/arm.mp3,word,
+w_leg,leg,en-US-JennyNeural,-15%,audio/words/leg.mp3,word,
+w_red,red,en-US-JennyNeural,-15%,audio/words/red.mp3,word,
+w_blue,blue,en-US-JennyNeural,-15%,audio/words/blue.mp3,word,
+w_yellow,yellow,en-US-JennyNeural,-15%,audio/words/yellow.mp3,word,
+w_green,green,en-US-JennyNeural,-15%,audio/words/green.mp3,word,
+w_orange,orange,en-US-JennyNeural,-15%,audio/words/orange.mp3,word,
+w_purple,purple,en-US-JennyNeural,-15%,audio/words/purple.mp3,word,
+w_black,black,en-US-JennyNeural,-15%,audio/words/black.mp3,word,
+w_white,white,en-US-JennyNeural,-15%,audio/words/white.mp3,word,
+w_pink,pink,en-US-JennyNeural,-15%,audio/words/pink.mp3,word,
+w_cat,cat,en-US-JennyNeural,-15%,audio/words/cat.mp3,word,
+w_dog,dog,en-US-JennyNeural,-15%,audio/words/dog.mp3,word,
+w_cow,cow,en-US-JennyNeural,-15%,audio/words/cow.mp3,word,
+w_duck,duck,en-US-JennyNeural,-15%,audio/words/duck.mp3,word,
+w_pig,pig,en-US-JennyNeural,-15%,audio/words/pig.mp3,word,
+w_sheep,sheep,en-US-JennyNeural,-15%,audio/words/sheep.mp3,word,
+w_chicken,chicken,en-US-JennyNeural,-15%,audio/words/chicken.mp3,word,
+w_horse,horse,en-US-JennyNeural,-15%,audio/words/horse.mp3,word,
+w_apple,apple,en-US-JennyNeural,-15%,audio/words/apple.mp3,word,
+w_ball,ball,en-US-JennyNeural,-15%,audio/words/ball.mp3,word,
+w_egg,egg,en-US-JennyNeural,-15%,audio/words/egg.mp3,word,
+w_fish,fish,en-US-JennyNeural,-15%,audio/words/fish.mp3,word,
+w_goat,goat,en-US-JennyNeural,-15%,audio/words/goat.mp3,word,
+letter_a,A,en-US-JennyNeural,-15%,audio/words/letter_a.mp3,letter,
+letter_b,B,en-US-JennyNeural,-15%,audio/words/letter_b.mp3,letter,
+letter_c,C,en-US-JennyNeural,-15%,audio/words/letter_c.mp3,letter,
+letter_d,D,en-US-JennyNeural,-15%,audio/words/letter_d.mp3,letter,
+letter_e,E,en-US-JennyNeural,-15%,audio/words/letter_e.mp3,letter,
+letter_f,F,en-US-JennyNeural,-15%,audio/words/letter_f.mp3,letter,
+letter_g,G,en-US-JennyNeural,-15%,audio/words/letter_g.mp3,letter,
+letter_h,H,en-US-JennyNeural,-15%,audio/words/letter_h.mp3,letter,
+lets_learn,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/lets_learn.mp3,prompt,
+lets_play_again,Let's play again!,en-US-JennyNeural,-15%,audio/prompts/lets_play_again.mp3,prompt,
+letters_time,Letters time!,en-US-JennyNeural,-15%,audio/prompts/letters_time.mp3,prompt,
+flip_match,Tap and listen!,en-US-JennyNeural,-15%,audio/prompts/flip_match.mp3,prompt,
+match_pairs,Match the picture!,en-US-JennyNeural,-15%,audio/prompts/match_pairs.mp3,prompt,
+great_job,Great job!,en-US-JennyNeural,-15%,audio/rewards/great_job.mp3,reward,
+try_again,Try again!,en-US-JennyNeural,-15%,audio/rewards/try_again.mp3,reward,
+you_did_it,You did it!,en-US-JennyNeural,-15%,audio/rewards/you_did_it.mp3,reward,
+today_done,All done for today!,en-US-JennyNeural,-15%,audio/rewards/today_done.mp3,reward,
+find_eye,Find the eye!,en-US-JennyNeural,-15%,audio/prompts/find_eye.mp3,prompt,
+find_nose,Find the nose!,en-US-JennyNeural,-15%,audio/prompts/find_nose.mp3,prompt,
+find_mouth,Find the mouth!,en-US-JennyNeural,-15%,audio/prompts/find_mouth.mp3,prompt,
+find_ear,Find the ear!,en-US-JennyNeural,-15%,audio/prompts/find_ear.mp3,prompt,
+find_hand,Find the hand!,en-US-JennyNeural,-15%,audio/prompts/find_hand.mp3,prompt,
+find_foot,Find the foot!,en-US-JennyNeural,-15%,audio/prompts/find_foot.mp3,prompt,
+find_head,Find the head!,en-US-JennyNeural,-15%,audio/prompts/find_head.mp3,prompt,
+find_arm,Find the arm!,en-US-JennyNeural,-15%,audio/prompts/find_arm.mp3,prompt,
+find_leg,Find the leg!,en-US-JennyNeural,-15%,audio/prompts/find_leg.mp3,prompt,
+find_red,Find the red!,en-US-JennyNeural,-15%,audio/prompts/find_red.mp3,prompt,
+find_blue,Find the blue!,en-US-JennyNeural,-15%,audio/prompts/find_blue.mp3,prompt,
+find_yellow,Find the yellow!,en-US-JennyNeural,-15%,audio/prompts/find_yellow.mp3,prompt,
+find_green,Find the green!,en-US-JennyNeural,-15%,audio/prompts/find_green.mp3,prompt,
+find_orange,Find the orange!,en-US-JennyNeural,-15%,audio/prompts/find_orange.mp3,prompt,
+find_purple,Find the purple!,en-US-JennyNeural,-15%,audio/prompts/find_purple.mp3,prompt,
+find_black,Find the black!,en-US-JennyNeural,-15%,audio/prompts/find_black.mp3,prompt,
+find_white,Find the white!,en-US-JennyNeural,-15%,audio/prompts/find_white.mp3,prompt,
+find_pink,Find the pink!,en-US-JennyNeural,-15%,audio/prompts/find_pink.mp3,prompt,
+find_cat,Find the cat!,en-US-JennyNeural,-15%,audio/prompts/find_cat.mp3,prompt,
+find_dog,Find the dog!,en-US-JennyNeural,-15%,audio/prompts/find_dog.mp3,prompt,
+find_cow,Find the cow!,en-US-JennyNeural,-15%,audio/prompts/find_cow.mp3,prompt,
+find_duck,Find the duck!,en-US-JennyNeural,-15%,audio/prompts/find_duck.mp3,prompt,
+find_pig,Find the pig!,en-US-JennyNeural,-15%,audio/prompts/find_pig.mp3,prompt,
+find_sheep,Find the sheep!,en-US-JennyNeural,-15%,audio/prompts/find_sheep.mp3,prompt,
+find_chicken,Find the chicken!,en-US-JennyNeural,-15%,audio/prompts/find_chicken.mp3,prompt,
+find_horse,Find the horse!,en-US-JennyNeural,-15%,audio/prompts/find_horse.mp3,prompt,
+u_body_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l1_intro.mp3,intro,u_body_l1
+u_body_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l2_intro.mp3,intro,u_body_l2
+u_body_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l3_intro.mp3,intro,u_body_l3
+u_body_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l4_intro.mp3,intro,u_body_l4
+u_body_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l5_intro.mp3,intro,u_body_l5
+u_a1_l1_intro,Letters time!,en-US-JennyNeural,-15%,audio/prompts/u_a1_l1_intro.mp3,intro,u_a1_l1
+u_a1_l2_intro,Letters time!,en-US-JennyNeural,-15%,audio/prompts/u_a1_l2_intro.mp3,intro,u_a1_l2
+u_a1_l3_intro,Letters time!,en-US-JennyNeural,-15%,audio/prompts/u_a1_l3_intro.mp3,intro,u_a1_l3
+u_colors_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_colors_l1_intro.mp3,intro,u_colors_l1
+u_colors_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_colors_l2_intro.mp3,intro,u_colors_l2
+u_colors_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_colors_l3_intro.mp3,intro,u_colors_l3
+u_colors_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_colors_l4_intro.mp3,intro,u_colors_l4
+u_colors_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_colors_l5_intro.mp3,intro,u_colors_l5
+u_farm_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l1_intro.mp3,intro,u_farm_l1
+u_farm_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l2_intro.mp3,intro,u_farm_l2
+u_farm_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l3_intro.mp3,intro,u_farm_l3
+u_farm_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l4_intro.mp3,intro,u_farm_l4
+u_farm_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l5_intro.mp3,intro,u_farm_l5

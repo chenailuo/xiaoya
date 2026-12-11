@@ -1,0 +1,414 @@
+{
+  "unitId": "u_body",
+  "type": "vocabulary",
+  "title": "My Body",
+  "titleZh": "身体",
+  "icon": "images/units/u_body.webp",
+  "lessons": [
+    {
+      "lessonId": "u_body_l1",
+      "order": 1,
+      "kind": "new_word",
+      "titleEn": "eye, nose",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_body_l1_intro.mp3",
+          "image": "images/units/u_body.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "eye",
+              "en": "eye",
+              "zh": "眼睛",
+              "image": "images/words/eye.webp",
+              "audio": "audio/words/eye.mp3"
+            },
+            {
+              "id": "nose",
+              "en": "nose",
+              "zh": "鼻子",
+              "image": "images/words/nose.webp",
+              "audio": "audio/words/nose.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "eye",
+              "image": "images/words/eye.webp",
+              "audio": "audio/words/eye.mp3"
+            },
+            {
+              "en": "nose",
+              "image": "images/words/nose.webp",
+              "audio": "audio/words/nose.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_body.webp",
+            "promptAudio": "audio/prompts/find_eye.mp3",
+            "promptVoiceText": "Find the eye!",
+            "targets": [
+              {
+                "answer": "eye",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "eye",
+                "image": "images/words/eye.webp",
+                "audio": "audio/words/eye.mp3"
+              },
+              {
+                "id": "nose",
+                "image": "images/words/nose.webp",
+                "audio": "audio/words/nose.mp3"
+              },
+              {
+                "id": "mouth",
+                "image": "images/words/mouth.webp",
+                "audio": "audio/words/mouth.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_body_l2",
+      "order": 2,
+      "kind": "new_word",
+      "titleEn": "mouth, ear",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_body_l2_intro.mp3",
+          "image": "images/units/u_body.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "mouth",
+              "en": "mouth",
+              "zh": "嘴巴",
+              "image": "images/words/mouth.webp",
+              "audio": "audio/words/mouth.mp3"
+            },
+            {
+              "id": "ear",
+              "en": "ear",
+              "zh": "耳朵",
+              "image": "images/words/ear.webp",
+              "audio": "audio/words/ear.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "mouth",
+              "image": "images/words/mouth.webp",
+              "audio": "audio/words/mouth.mp3"
+            },
+            {
+              "en": "ear",
+              "image": "images/words/ear.webp",
+              "audio": "audio/words/ear.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "mouth",
+                "image": "images/words/mouth.webp",
+                "audio": "audio/words/mouth.mp3"
+              },
+              {
+                "id": "ear",
+                "image": "images/words/ear.webp",
+                "audio": "audio/words/ear.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_body_l3",
+      "order": 3,
+      "kind": "new_word",
+      "titleEn": "hand, foot",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_body_l3_intro.mp3",
+          "image": "images/units/u_body.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "hand",
+              "en": "hand",
+              "zh": "手",
+              "image": "images/words/hand.webp",
+              "audio": "audio/words/hand.mp3"
+            },
+            {
+              "id": "foot",
+              "en": "foot",
+              "zh": "脚",
+              "image": "images/words/foot.webp",
+              "audio": "audio/words/foot.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "hand",
+              "image": "images/words/hand.webp",
+              "audio": "audio/words/hand.mp3"
+            },
+            {
+              "en": "foot",
+              "image": "images/words/foot.webp",
+              "audio": "audio/words/foot.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "match_pairs",
+          "config": {
+            "left": [
+              {
+                "id": "hand",
+                "image": "images/words/hand.webp"
+              },
+              {
+                "id": "foot",
+                "image": "images/words/foot.webp"
+              }
+            ],
+            "right": [
+              {
+                "id": "hand",
+                "audio": "audio/words/hand.mp3"
+              },
+              {
+                "id": "foot",
+                "audio": "audio/words/foot.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/match_pairs.mp3",
+            "promptVoiceText": "Match the picture!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_body_l4",
+      "order": 4,
+      "kind": "new_word",
+      "titleEn": "head, arm",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_body_l4_intro.mp3",
+          "image": "images/units/u_body.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "head",
+              "en": "head",
+              "zh": "头",
+              "image": "images/words/head.webp",
+              "audio": "audio/words/head.mp3"
+            },
+            {
+              "id": "arm",
+              "en": "arm",
+              "zh": "胳膊",
+              "image": "images/words/arm.webp",
+              "audio": "audio/words/arm.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "head",
+              "image": "images/words/head.webp",
+              "audio": "audio/words/head.mp3"
+            },
+            {
+              "en": "arm",
+              "image": "images/words/arm.webp",
+              "audio": "audio/words/arm.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_body.webp",
+            "promptAudio": "audio/prompts/find_head.mp3",
+            "promptVoiceText": "Find the head!",
+            "targets": [
+              {
+                "answer": "head",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "head",
+                "image": "images/words/head.webp",
+                "audio": "audio/words/head.mp3"
+              },
+              {
+                "id": "arm",
+                "image": "images/words/arm.webp",
+                "audio": "audio/words/arm.mp3"
+              },
+              {
+                "id": "eye",
+                "image": "images/words/eye.webp",
+                "audio": "audio/words/eye.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_body_l5",
+      "order": 5,
+      "kind": "new_word",
+      "titleEn": "leg",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_body_l5_intro.mp3",
+          "image": "images/units/u_body.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "leg",
+              "en": "leg",
+              "zh": "腿",
+              "image": "images/words/leg.webp",
+              "audio": "audio/words/leg.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "leg",
+              "image": "images/words/leg.webp",
+              "audio": "audio/words/leg.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "leg",
+                "image": "images/words/leg.webp",
+                "audio": "audio/words/leg.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_body",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": true
+        }
+      ]
+    }
+  ]
+}

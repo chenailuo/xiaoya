@@ -1,0 +1,414 @@
+{
+  "unitId": "u_colors",
+  "type": "vocabulary",
+  "title": "Colors",
+  "titleZh": "颜色",
+  "icon": "images/units/u_colors.webp",
+  "lessons": [
+    {
+      "lessonId": "u_colors_l1",
+      "order": 1,
+      "kind": "new_word",
+      "titleEn": "red, blue",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_colors_l1_intro.mp3",
+          "image": "images/units/u_colors.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "red",
+              "en": "red",
+              "zh": "红色",
+              "image": "images/words/red.webp",
+              "audio": "audio/words/red.mp3"
+            },
+            {
+              "id": "blue",
+              "en": "blue",
+              "zh": "蓝色",
+              "image": "images/words/blue.webp",
+              "audio": "audio/words/blue.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "red",
+              "image": "images/words/red.webp",
+              "audio": "audio/words/red.mp3"
+            },
+            {
+              "en": "blue",
+              "image": "images/words/blue.webp",
+              "audio": "audio/words/blue.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_colors.webp",
+            "promptAudio": "audio/prompts/find_red.mp3",
+            "promptVoiceText": "Find the red!",
+            "targets": [
+              {
+                "answer": "red",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "red",
+                "image": "images/words/red.webp",
+                "audio": "audio/words/red.mp3"
+              },
+              {
+                "id": "blue",
+                "image": "images/words/blue.webp",
+                "audio": "audio/words/blue.mp3"
+              },
+              {
+                "id": "yellow",
+                "image": "images/words/yellow.webp",
+                "audio": "audio/words/yellow.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_colors_l2",
+      "order": 2,
+      "kind": "new_word",
+      "titleEn": "yellow, green",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_colors_l2_intro.mp3",
+          "image": "images/units/u_colors.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "yellow",
+              "en": "yellow",
+              "zh": "黄色",
+              "image": "images/words/yellow.webp",
+              "audio": "audio/words/yellow.mp3"
+            },
+            {
+              "id": "green",
+              "en": "green",
+              "zh": "绿色",
+              "image": "images/words/green.webp",
+              "audio": "audio/words/green.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "yellow",
+              "image": "images/words/yellow.webp",
+              "audio": "audio/words/yellow.mp3"
+            },
+            {
+              "en": "green",
+              "image": "images/words/green.webp",
+              "audio": "audio/words/green.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "yellow",
+                "image": "images/words/yellow.webp",
+                "audio": "audio/words/yellow.mp3"
+              },
+              {
+                "id": "green",
+                "image": "images/words/green.webp",
+                "audio": "audio/words/green.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_colors_l3",
+      "order": 3,
+      "kind": "new_word",
+      "titleEn": "orange, purple",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_colors_l3_intro.mp3",
+          "image": "images/units/u_colors.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "orange",
+              "en": "orange",
+              "zh": "橙色",
+              "image": "images/words/orange.webp",
+              "audio": "audio/words/orange.mp3"
+            },
+            {
+              "id": "purple",
+              "en": "purple",
+              "zh": "紫色",
+              "image": "images/words/purple.webp",
+              "audio": "audio/words/purple.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "orange",
+              "image": "images/words/orange.webp",
+              "audio": "audio/words/orange.mp3"
+            },
+            {
+              "en": "purple",
+              "image": "images/words/purple.webp",
+              "audio": "audio/words/purple.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "match_pairs",
+          "config": {
+            "left": [
+              {
+                "id": "orange",
+                "image": "images/words/orange.webp"
+              },
+              {
+                "id": "purple",
+                "image": "images/words/purple.webp"
+              }
+            ],
+            "right": [
+              {
+                "id": "orange",
+                "audio": "audio/words/orange.mp3"
+              },
+              {
+                "id": "purple",
+                "audio": "audio/words/purple.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/match_pairs.mp3",
+            "promptVoiceText": "Match the picture!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_colors_l4",
+      "order": 4,
+      "kind": "new_word",
+      "titleEn": "black, white",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_colors_l4_intro.mp3",
+          "image": "images/units/u_colors.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "black",
+              "en": "black",
+              "zh": "黑色",
+              "image": "images/words/black.webp",
+              "audio": "audio/words/black.mp3"
+            },
+            {
+              "id": "white",
+              "en": "white",
+              "zh": "白色",
+              "image": "images/words/white.webp",
+              "audio": "audio/words/white.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "black",
+              "image": "images/words/black.webp",
+              "audio": "audio/words/black.mp3"
+            },
+            {
+              "en": "white",
+              "image": "images/words/white.webp",
+              "audio": "audio/words/white.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_colors.webp",
+            "promptAudio": "audio/prompts/find_black.mp3",
+            "promptVoiceText": "Find the black!",
+            "targets": [
+              {
+                "answer": "black",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "black",
+                "image": "images/words/black.webp",
+                "audio": "audio/words/black.mp3"
+              },
+              {
+                "id": "white",
+                "image": "images/words/white.webp",
+                "audio": "audio/words/white.mp3"
+              },
+              {
+                "id": "red",
+                "image": "images/words/red.webp",
+                "audio": "audio/words/red.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_colors_l5",
+      "order": 5,
+      "kind": "new_word",
+      "titleEn": "pink",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_colors_l5_intro.mp3",
+          "image": "images/units/u_colors.webp",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "pink",
+              "en": "pink",
+              "zh": "粉色",
+              "image": "images/words/pink.webp",
+              "audio": "audio/words/pink.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "pink",
+              "image": "images/words/pink.webp",
+              "audio": "audio/words/pink.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "pink",
+                "image": "images/words/pink.webp",
+                "audio": "audio/words/pink.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_colors",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    }
+  ]
+}
