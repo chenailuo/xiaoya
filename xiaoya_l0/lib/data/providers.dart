@@ -53,3 +53,10 @@ final remindersProvider = StreamProvider.autoDispose<List<Reminder>>((ref) {
 final coursePackProvider = Provider<AsyncValue<CoursePack>>((ref) {
   return ref.watch(curriculumProvider).whenData((b) => b.pack);
 });
+
+final completedLessonIdsProvider =
+    StreamProvider.autoDispose<Set<String>>((ref) async* {
+  final db = ref.watch(databaseProvider);
+  await db.ensureSeeded();
+  yield* ref.watch(progressRepositoryProvider).watchCompletedLessonIds();
+});

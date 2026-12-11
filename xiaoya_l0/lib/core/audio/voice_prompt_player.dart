@@ -10,7 +10,7 @@ class VoicePromptPlayer {
 
   Future<void> playAsset(String? relativePath) async {
     if (relativePath == null || relativePath.isEmpty) return;
-    final assetPath = relativePath.startsWith('assets/')
+    final normalized = relativePath.startsWith('assets/')
         ? relativePath
         : 'assets/$relativePath';
     if (_busy) {
@@ -20,11 +20,22 @@ class VoicePromptPlayer {
     }
     _busy = true;
     try {
-      await _player.setAsset(assetPath);
-      await _player.play();
-    } catch (e) {
-      // Placeholder / missing TTS — keep path convention, never crash.
-      debugPrint('VoicePromptPlayer skip $assetPath: $e');
+      // Prefer packaged mp3; fall back to interim macOS-say .wav of same stem.
+      final candidates = <String>{normalized};
+      if (normalized.endsWith('.mp3')) {
+        candidates.add('${normalized.substring(0, normalized.length - 4)}.wav');
+      }
+      Object? lastError;
+      for (final assetPath in candidates) {
+        try {
+          await _player.setAsset(assetPath);
+          await _player.play();
+          return;
+        } catch (e) {
+          lastError = e;
+        }
+      }
+      debugPrint('VoicePromptPlayer skip $normalized: $lastError');
     } finally {
       _busy = false;
     }

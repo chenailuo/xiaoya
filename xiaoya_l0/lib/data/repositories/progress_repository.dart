@@ -81,6 +81,84 @@ class ProgressRepository {
         );
   }
 
+  Future<Set<String>> completedLessonIds() async {
+    final rows = await db.select(db.lessonProgress).get();
+    return {
+      for (final row in rows)
+        if (row.status == 'completed') row.lessonId,
+    };
+  }
+
+  Stream<Set<String>> watchCompletedLessonIds() {
+    return db.select(db.lessonProgress).watch().map((rows) {
+      return {
+        for (final row in rows)
+          if (row.status == 'completed') row.lessonId,
+      };
+    });
+  }
+
+  List<String> decodeStickers(Reward reward) {
+    return List<String>.from(
+      (jsonDecode(reward.stickersJson) as List).map((e) => '$e'),
+    );
+  }
+
+  List<GardenItem> decodeGardenItems(Reward reward) {
+    final raw = jsonDecode(reward.gardenItemsJson);
+    if (raw is! List) return const [];
+    return raw
+        .whereType<Map>()
+        .map((e) => GardenItem.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+  }
+
+  Future<void> saveGardenItems(List<GardenItem> items) async {
+    await (db.update(db.rewards)..where((t) => t.id.equals(1))).write(
+      RewardsCompanion(
+        gardenItemsJson: Value(
+          jsonEncode(items.map((e) => e.toJson()).toList()),
+        ),
+      ),
+    );
+  }
+
+  Future<void> placeStickerInGarden(String stickerId) async {
+    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
+        .getSingle();
+    final stickers = decodeStickers(reward);
+    if (!stickers.contains(stickerId)) return;
+    final items = decodeGardenItems(reward);
+    if (items.any((e) => e.id == stickerId)) return;
+    final n = items.length;
+    items.add(
+      GardenItem(
+        id: stickerId,
+        x: 0.2 + (n % 4) * 0.18,
+        y: 0.25 + (n ~/ 4) * 0.28,
+        scale: 1.0,
+      ),
+    );
+    await saveGardenItems(items);
+  }
+
+  Future<void> updateGardenItemPosition({
+    required String stickerId,
+    required double x,
+    required double y,
+  }) async {
+    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
+        .getSingle();
+    final items = decodeGardenItems(reward);
+    final index = items.indexWhere((e) => e.id == stickerId);
+    if (index < 0) return;
+    items[index] = items[index].copyWith(
+      x: x.clamp(0.05, 0.9),
+      y: y.clamp(0.05, 0.9),
+    );
+    await saveGardenItems(items);
+  }
+
   Future<void> completeLesson({
     required String lessonId,
     required String unitId,
@@ -101,9 +179,7 @@ class ProgressRepository {
 
     final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
         .getSingle();
-    final stickers = List<String>.from(
-      (jsonDecode(reward.stickersJson) as List).map((e) => '$e'),
-    );
+    final stickers = decodeStickers(reward);
     if (stickerId != null && !stickers.contains(stickerId)) {
       stickers.add(stickerId);
     }
@@ -144,4 +220,43 @@ class ProgressRepository {
           ),
         );
   }
+}
+
+class GardenItem {
+  const GardenItem({
+    required this.id,
+    required this.x,
+    required this.y,
+    this.scale = 1.0,
+  });
+
+  final String id;
+  final double x;
+  final double y;
+  final double scale;
+
+  GardenItem copyWith({double? x, double? y, double? scale}) {
+    return GardenItem(
+      id: id,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      scale: scale ?? this.scale,
+    );
+  }
+
+  factory GardenItem.fromJson(Map<String, dynamic> json) {
+    return GardenItem(
+      id: '${json['id']}',
+      x: (json['x'] as num?)?.toDouble() ?? 0.5,
+      y: (json['y'] as num?)?.toDouble() ?? 0.5,
+      scale: (json['scale'] as num?)?.toDouble() ?? 1.0,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'x': x,
+        'y': y,
+        'scale': scale,
+      };
 }

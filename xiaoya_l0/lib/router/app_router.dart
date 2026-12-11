@@ -58,7 +58,11 @@ GoRouter createAppRouter() {
         parentNavigatorKey: _rootKey,
         builder: (context, state) {
           final id = state.pathParameters['lessonId']!;
-          return LessonPlayerPage(lessonId: id);
+          final focus = state.uri.queryParameters['focus'];
+          return LessonPlayerPage(
+            lessonId: id,
+            focusGame: focus == 'game',
+          );
         },
       ),
       GoRoute(

@@ -6,26 +6,33 @@
 ## 本机运行
 
 ```bash
-export PATH="/Users/mac/development/flutter/bin:$PATH"
+export PATH="/Users/mac/development/flutter/bin:$HOME/.gem/ruby/2.6.0/bin:$PATH"
 cd /Users/mac/EnglishLearn/xiaoya_l0
 flutter pub get
+# iPad 模拟器（推荐）
+flutter devices
+flutter run -d <iPad-simulator-id>
+# 或 macOS
 flutter run -d macos
-# 或：flutter devices 后 flutter run -d <id>
+# 独立可运行（AOT）
+flutter build macos --release && open build/macos/Build/Products/Release/l0learn.app
 ```
 
-若 `pod` 报错：`gem install --user-install cocoapods`，并把 `~/.gem/ruby/*/bin` 加入 PATH。
-
-## 已实现
-
-- 今日学习首页（平板双栏 / 手机单列）
-- 课时五段：开场 / 听词 / 跟读（点击模拟）/ 小游戏 / 发奖（星星+彩纸）
-- 家长门禁 + 轻松/适中/勤奋 + 10/15/20 分钟 + 按星期本地通知
-- 课包 JSON；进度/奖励/提醒 Drift；计划引擎默认「适中」
-- 日软上限约 120 分钟温和提示；学完可进玩玩/花园
+CocoaPods：本工程已去掉 `sqlite3_flutter_libs`，改用系统 SQLite（Apple）。若 `pod` 异常：`gem install --user-install cocoapods`。
 
 ## 检查
 
 ```bash
-flutter analyze   # No issues
-flutter test      # 闭环 + 课包 + 三屏挂载
+flutter analyze
+flutter test
+```
+
+## 截图（AUTO_SHOT）
+
+```bash
+flutter build macos --release \
+  --dart-define=AUTO_SHOT=true \
+  --dart-define=SHOT_ROUTE=/today \
+  --dart-define=SHOT_LABEL=flutter-mac-today
+# 临时关闭 sandbox 后运行二进制，PNG 写入 /tmp/xiaoya_shots/
 ```

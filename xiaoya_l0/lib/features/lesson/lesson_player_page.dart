@@ -10,8 +10,14 @@ import '../../widgets/stage_dots.dart';
 import 'lesson_stage_views.dart';
 
 class LessonPlayerPage extends ConsumerStatefulWidget {
-  const LessonPlayerPage({super.key, required this.lessonId});
+  const LessonPlayerPage({
+    super.key,
+    required this.lessonId,
+    this.focusGame = false,
+  });
   final String lessonId;
+  /// 玩玩学入口：直接跳到游戏段（index 3），不记新课进度直到发奖。
+  final bool focusGame;
 
   @override
   ConsumerState<LessonPlayerPage> createState() => _LessonPlayerPageState();
@@ -19,7 +25,7 @@ class LessonPlayerPage extends ConsumerStatefulWidget {
 
 class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
     with TickerProviderStateMixin {
-  int _stepIndex = 0;
+  late int _stepIndex;
   int _wordIndex = 0;
   int _readIndex = 0;
   bool _rewardClaimed = false;
@@ -33,6 +39,12 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
     vsync: this,
     duration: const Duration(milliseconds: 1200),
   );
+
+  @override
+  void initState() {
+    super.initState();
+    _stepIndex = widget.focusGame ? 3 : 0;
+  }
 
   @override
   void dispose() {
