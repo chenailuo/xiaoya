@@ -22,6 +22,8 @@ class PlayPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final packAsync = ref.watch(coursePackProvider);
     final doneAsync = ref.watch(completedLessonIdsProvider);
+    final showLabels =
+        ref.watch(profileProvider).valueOrNull?.childTextLabels ?? false;
 
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.kidGradient),
@@ -65,44 +67,78 @@ class PlayPage extends ConsumerWidget {
                     children: [
                       Row(
                         children: [
-                          Text('🎮', style: AppFonts.display(fontSize: 32)),
-                          const SizedBox(width: 8),
-                          Text(
-                            '玩玩学',
-                            style: AppFonts.display(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.ink900,
+                          Text('🎮', style: AppFonts.display(fontSize: 34)),
+                          if (showLabels) ...[
+                            const SizedBox(width: 8),
+                            Text(
+                              '玩玩学',
+                              style: AppFonts.display(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.ink900,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        tiles.isEmpty ? '学完一课后，游戏会出现在这里' : '点大图再玩已解锁游戏',
-                        style: AppFonts.parent(
-                          color: AppColors.ink500,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
                       Expanded(
                         child: tiles.isEmpty
                             ? Center(
-                                child: Container(
-                                  margin: const EdgeInsets.all(12),
-                                  padding: const EdgeInsets.all(28),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.surface,
-                                    borderRadius:
-                                        BorderRadius.circular(AppRadii.xl),
-                                  ),
-                                  child: Text(
-                                    '还没有解锁的游戏\n先去「今天」学一课吧',
-                                    textAlign: TextAlign.center,
-                                    style: AppFonts.parent(
-                                      color: AppColors.ink700,
-                                      height: 1.5,
+                                child: Semantics(
+                                  button: true,
+                                  label: '去今天学习',
+                                  child: GestureDetector(
+                                    onTap: () => context.go('/today'),
+                                    child: Container(
+                                      margin: const EdgeInsets.all(12),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 28,
+                                        vertical: 32,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.surface,
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadii.xl,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColors.sky500
+                                                .withValues(alpha: 0.12),
+                                            blurRadius: 18,
+                                            offset: const Offset(0, 8),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const SizedBox(
+                                            width: 120,
+                                            height: 120,
+                                            child: SafeAssetImage(
+                                              path: 'images/mascot/chick_wave.webp',
+                                              label: '🐥',
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          const Text(
+                                            '🏠 ✨',
+                                            style: TextStyle(fontSize: 36),
+                                          ),
+                                          if (showLabels) ...[
+                                            const SizedBox(height: 10),
+                                            Text(
+                                              '先去学一课，再回来玩',
+                                              textAlign: TextAlign.center,
+                                              style: AppFonts.parent(
+                                                color: AppColors.ink700,
+                                                height: 1.4,
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -121,6 +157,7 @@ class PlayPage extends ConsumerWidget {
                                   return _PlayTile(
                                     data: tile,
                                     emoji: _gameEmoji[tile.gameType] ?? '🎯',
+                                    showLabels: showLabels,
                                     onTap: () => context.push(
                                       '/lesson/${tile.lessonId}?focus=game',
                                     ),
@@ -160,11 +197,13 @@ class _PlayTile extends StatelessWidget {
   const _PlayTile({
     required this.data,
     required this.emoji,
+    required this.showLabels,
     required this.onTap,
   });
 
   final _PlayTileData data;
   final String emoji;
+  final bool showLabels;
   final VoidCallback onTap;
 
   @override
@@ -186,17 +225,18 @@ class _PlayTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(emoji, style: const TextStyle(fontSize: 22)),
-              Text(
-                data.unitTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppFonts.display(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.ink900,
+              Text(emoji, style: const TextStyle(fontSize: 28)),
+              if (showLabels)
+                Text(
+                  data.unitTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppFonts.display(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink900,
+                  ),
                 ),
-              ),
             ],
           ),
         ),

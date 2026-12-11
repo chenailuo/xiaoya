@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/shadow_recorder.dart';
+import '../../core/audio/voice_prompt_player.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/theme/app_theme.dart';
@@ -208,31 +209,41 @@ class ReadStageView extends StatefulWidget {
     required this.onSpeak,
     required this.onAdvance,
     this.recorder,
+    this.promptPlayer,
   });
   final ReadAloudStep step;
   final int index;
   final Future<void> Function(String? audio) onSpeak;
   final VoidCallback onAdvance;
   final ShadowRecorder? recorder;
+  final VoicePromptPlayer? promptPlayer;
 
   @override
   State<ReadStageView> createState() => _ReadStageViewState();
 }
 
 class _ReadStageViewState extends State<ReadStageView>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _breath = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
   )..repeat(reverse: true);
 
+  late final AnimationController _praise = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
+
   late final ShadowRecorder _recorder;
   late final bool _ownsRecorder;
+  late final VoicePromptPlayer _prompts;
+  late final bool _ownsPrompts;
 
   _ShadowUi _ui = _ShadowUi.idle;
   int _softFails = 0;
   bool _hasClip = false;
-  String _hint = '跟我说一说';
+  /// Short, pressure-free; prefer icons over long sentences.
+  String _hint = '👉 🎤';
 
   @override
   void initState() {
@@ -240,13 +251,24 @@ class _ReadStageViewState extends State<ReadStageView>
     final injected = widget.recorder;
     _ownsRecorder = injected == null;
     _recorder = injected ?? ShadowRecorder();
+    final injectedPlayer = widget.promptPlayer;
+    _ownsPrompts = injectedPlayer == null;
+    _prompts = injectedPlayer ?? VoicePromptPlayer();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _prompts.playAsset('audio/prompts/say_with_me.wav');
+    });
   }
 
   @override
   void dispose() {
     _breath.dispose();
+    _praise.dispose();
     if (_ownsRecorder) {
       _recorder.dispose();
+    }
+    if (_ownsPrompts) {
+      _prompts.dispose();
     }
     super.dispose();
   }
@@ -259,8 +281,10 @@ class _ReadStageViewState extends State<ReadStageView>
         _ui = _ShadowUi.idle;
         _softFails = 0;
         _hasClip = false;
-        _hint = '跟我说一说';
+        _hint = '👉 🎤';
       });
+      _praise.value = 0;
+      _prompts.playAsset('audio/prompts/say_with_me.wav');
     }
   }
 
@@ -272,14 +296,14 @@ class _ReadStageViewState extends State<ReadStageView>
     if (!ok) {
       setState(() {
         _ui = _ShadowUi.denied;
-        _hint = '请让家长打开麦克风，也可以先跳过';
+        _hint = '家长开一下麦，或点跳过～';
       });
       return;
     }
 
     setState(() {
       _ui = _ShadowUi.recording;
-      _hint = '大声说～';
+      _hint = '🎙️ …';
     });
 
     final take = await _recorder.recordTake();
@@ -289,7 +313,7 @@ class _ReadStageViewState extends State<ReadStageView>
       setState(() {
         _ui = _ShadowUi.denied;
         _hasClip = false;
-        _hint = '这次没录上，没关系，再试或跳过';
+        _hint = '没关系，再试或跳过';
       });
       return;
     }
@@ -298,13 +322,18 @@ class _ReadStageViewState extends State<ReadStageView>
     _hasClip = true;
 
     if (passed || _softFails >= 1) {
-      // First soft pass, or second try → always advance with praise.
       setState(() {
         _ui = _ShadowUi.celebrating;
-        _hint = passed ? '说得真棒！' : '很棒，我们继续！';
+        _hint = passed ? '🌟 真棒' : '💛 继续';
         _softFails = 0;
       });
-      await Future<void>.delayed(const Duration(milliseconds: 700));
+      _praise.forward(from: 0);
+      await _prompts.playAsset(
+        passed
+            ? 'audio/rewards/great_job.wav'
+            : 'audio/rewards/you_are_great.wav',
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 380));
       if (mounted) widget.onAdvance();
       return;
     }
@@ -312,8 +341,9 @@ class _ReadStageViewState extends State<ReadStageView>
     setState(() {
       _softFails += 1;
       _ui = _ShadowUi.softRetry;
-      _hint = '再轻轻说一次也可以';
+      _hint = '再轻轻说～';
     });
+    await _prompts.playAsset('audio/prompts/nice_try.wav');
   }
 
   @override
@@ -324,7 +354,10 @@ class _ReadStageViewState extends State<ReadStageView>
     }
     final t = targets[widget.index.clamp(0, targets.length - 1)];
     final recording = _ui == _ShadowUi.recording;
+    final celebrating = _ui == _ShadowUi.celebrating;
     final denied = _ui == _ShadowUi.denied;
+    final micSize = AppTouch.kidCta(context) * 1.22;
+    final sideSize = AppTouch.kidCta(context) * 0.92;
 
     return Column(
       children: [
@@ -332,42 +365,78 @@ class _ReadStageViewState extends State<ReadStageView>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.xl),
-                child: SizedBox(
-                  height: 220,
-                  width: 220,
-                  child: SafeAssetImage(path: t.image, label: t.en),
-                ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadii.xl),
+                    child: SizedBox(
+                      height: 200,
+                      width: 200,
+                      child: SafeAssetImage(path: t.image, label: t.en),
+                    ),
+                  ),
+                  if (celebrating)
+                    ScaleTransition(
+                      scale: CurvedAnimation(
+                        parent: _praise,
+                        curve: Curves.elasticOut,
+                      ),
+                      child: Container(
+                        width: 88,
+                        height: 88,
+                        decoration: BoxDecoration(
+                          color: AppColors.teal400.withValues(alpha: 0.92),
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.teal400.withValues(alpha: 0.45),
+                              blurRadius: 24,
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.favorite_rounded,
+                          color: Colors.white,
+                          size: 44,
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: 10),
               Text(
                 t.en,
                 style: AppFonts.display(
-                  fontSize: 32,
+                  fontSize: 34,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 6),
-              VoiceWave(active: recording, size: 44),
-              const SizedBox(height: 4),
-              Text(
-                _hint,
-                textAlign: TextAlign.center,
-                style: AppFonts.kid(
-                  fontSize: 16,
-                  color: AppColors.ink700,
-                ),
-              ),
               const SizedBox(height: 8),
+              VoiceWave(active: recording, size: 56),
+              const SizedBox(height: 6),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 180),
+                style: AppFonts.kid(
+                  fontSize: celebrating ? 22 : 18,
+                  color: celebrating
+                      ? AppColors.teal600
+                      : recording
+                          ? AppColors.coral600
+                          : AppColors.ink700,
+                ),
+                child: Text(_hint, textAlign: TextAlign.center),
+              ),
+              const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
                   targets.length,
-                  (i) => Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: 10,
-                    height: 10,
+                  (i) => AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.symmetric(horizontal: 5),
+                    width: i == widget.index ? 16 : 12,
+                    height: i == widget.index ? 16 : 12,
                     decoration: BoxDecoration(
                       color: i <= widget.index
                           ? AppColors.teal400
@@ -381,7 +450,7 @@ class _ReadStageViewState extends State<ReadStageView>
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(bottom: 28),
+          padding: const EdgeInsets.only(bottom: 24),
           child: Column(
             children: [
               Row(
@@ -390,54 +459,79 @@ class _ReadStageViewState extends State<ReadStageView>
                   CircleAction(
                     color: AppColors.sky500,
                     icon: Icons.volume_up_rounded,
-                    onTap: recording
+                    size: sideSize,
+                    onTap: recording || celebrating
                         ? () {}
                         : () => widget.onSpeak(t.audio),
                   ),
-                  const SizedBox(width: 20),
+                  const SizedBox(width: 22),
                   AnimatedBuilder(
                     animation: _breath,
                     builder: (context, _) {
                       final scale = recording
-                          ? 1.05
-                          : 1 + _breath.value * 0.08;
+                          ? 1.08 + _breath.value * 0.06
+                          : celebrating
+                              ? 1.0
+                              : 1 + _breath.value * 0.1;
                       return Transform.scale(
                         scale: scale,
                         child: CircleAction(
                           color: recording
                               ? AppColors.coral600
-                              : AppColors.coral500,
+                              : celebrating
+                                  ? AppColors.teal400
+                                  : AppColors.coral500,
                           icon: recording
                               ? Icons.graphic_eq_rounded
-                              : Icons.mic_rounded,
-                          size: AppTouch.kidCta(context),
+                              : celebrating
+                                  ? Icons.favorite_rounded
+                                  : Icons.mic_rounded,
+                          size: micSize,
                           glow: true,
-                          onTap: recording ? () {} : _onMic,
+                          onTap: recording || celebrating ? () {} : _onMic,
                         ),
                       );
                     },
                   ),
-                  if (_hasClip) ...[
-                    const SizedBox(width: 20),
+                  const SizedBox(width: 22),
+                  // Keep layout stable: placeholder or replay.
+                  if (_hasClip && !celebrating)
                     CircleAction(
                       color: AppColors.mint500,
                       icon: Icons.play_arrow_rounded,
+                      size: sideSize,
                       onTap: recording
                           ? () {}
                           : () => _recorder.playLast(),
-                    ),
-                  ],
+                    )
+                  else
+                    SizedBox(width: sideSize, height: sideSize),
                 ],
               ),
               if (denied || _ui == _ShadowUi.softRetry) ...[
-                const SizedBox(height: 14),
-                TextButton(
-                  onPressed: widget.onAdvance,
-                  child: Text(
-                    denied ? '先跳过' : '继续下一张',
-                    style: AppFonts.kid(
-                      fontSize: 16,
-                      color: AppColors.ink500,
+                const SizedBox(height: 12),
+                Semantics(
+                  button: true,
+                  label: '跳过',
+                  child: GestureDetector(
+                    onTap: widget.onAdvance,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 22,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(AppRadii.pill),
+                        border: Border.all(
+                          color: AppColors.ink300.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.skip_next_rounded,
+                        size: 32,
+                        color: AppColors.ink500,
+                      ),
                     ),
                   ),
                 ),
@@ -488,14 +582,11 @@ class _GameStageViewState extends State<GameStageView> {
           padding: const EdgeInsets.all(16),
           child: Text(
             switch (widget.step.gameType) {
-              'flip_cards' => 'Flip!',
-              'match_pairs' => 'Match!',
-              _ => 'Find it!',
+              'flip_cards' => '🃏',
+              'match_pairs' => '🔗',
+              _ => '🔍',
             },
-            style: AppFonts.display(
-              fontSize: 28,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 36),
           ),
         ),
         Expanded(

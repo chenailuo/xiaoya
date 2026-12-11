@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Type roles from UI 规范. Prefer bundled OFL families when present in
-/// `assets/fonts/` + pubspec; otherwise Apple system rounded / PingFang.
+/// Type roles from UI 规范.
+///
+/// Self-host: drop OFL Fredoka/Nunito into `assets/fonts/` and declare under
+/// `flutter.fonts` in pubspec. **As of 2026-12-12 fonts were not bundled**
+/// (egress fetch failed); named families fall through to system rounded /
+/// PingFang via [fontFamilyFallback]. Do not pull Noto Sans SC full CJK
+/// on disk-tight machines — parent copy keeps PingFang.
 abstract final class AppFonts {
   static const displayFamily = 'Fredoka';
   static const kidFamily = 'Nunito';

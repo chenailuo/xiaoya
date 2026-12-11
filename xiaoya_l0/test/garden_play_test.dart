@@ -39,6 +39,12 @@ void main() {
     expect(moved.first.x, closeTo(0.4, 0.001));
     expect(moved.first.y, closeTo(0.6, 0.001));
 
+    await repo.removeStickerFromGarden('stk_body');
+    final cleared = repo.decodeGardenItems(
+      await (db.select(db.rewards)..where((t) => t.id.equals(1))).getSingle(),
+    );
+    expect(cleared, isEmpty);
+
     final done = await repo.completedLessonIds();
     expect(done, contains('u_body_l5'));
   });

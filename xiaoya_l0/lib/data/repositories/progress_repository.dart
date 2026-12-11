@@ -159,6 +159,16 @@ class ProgressRepository {
     await saveGardenItems(items);
   }
 
+  /// Pull a placed sticker back into the tray (kid-friendly recycle).
+  Future<void> removeStickerFromGarden(String stickerId) async {
+    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
+        .getSingle();
+    final items = decodeGardenItems(reward);
+    final next = items.where((e) => e.id != stickerId).toList();
+    if (next.length == items.length) return;
+    await saveGardenItems(next);
+  }
+
   Future<void> completeLesson({
     required String lessonId,
     required String unitId,

@@ -20,11 +20,14 @@ flutter build macos --release && open build/macos/Build/Products/Release/l0learn
 
 CocoaPods：本工程已去掉 `sqlite3_flutter_libs`，改用系统 SQLite（Apple）。若 `pod` 异常：`gem install --user-install cocoapods`。
 
-## 跟读 / 音频 / 插画
+## 跟读 / 音频 / 插画 / 字体
 
-- 跟读：`record` + 麦克风权限；可录约 2s、回听；无打分羞辱，小声可再试，第二次温柔放行；拒权可跳过。
-- 示范音：课包路径仍写 `.mp3`；`VoicePromptPlayer` 自动回退同名临时 `.wav`（`scripts/gen_interim_tts_say.sh`）。Azure 正式 TTS 后置。
-- 插画：扁平自产 WebP（`../scripts/gen_xiaoya_illustrations.py`）；`canPics` 仅结算彩蛋，不进词卡。
+- 跟读：更大麦克风按钮 + 录音/夸奖动效；预录提示（`say_with_me` / `nice_try` / `great_job`）；无打分羞辱，小声可再试，第二次温柔放行；拒权可用跳过图标。
+- 示范音：课包路径仍写 `.mp3`；`VoicePromptPlayer` 自动回退同名临时 `.wav`（`scripts/gen_interim_tts_say.sh`）。**无 Azure key**，正式 TTS 后置。
+- 花园：点托盘摆放；点已摆贴纸/拖到回收条/双击收回；空状态以吉祥物+表情为主。
+- 玩玩学：已解锁大图入口；空状态点小鸡回「今天」；默认无字（家长开「儿童文字」才显示标题）。
+- 插画：扁平自产 WebP（`../scripts/gen_xiaoya_illustrations.py`）；`canPics` 仅结算彩蛋。
+- 字体：**未自托管**（外网拉取 OFL Fredoka/Nunito 失败）。见 `assets/fonts/README.md`；运行回退系统圆体 / PingFang，不引入 CDN。
 
 ## 检查
 
