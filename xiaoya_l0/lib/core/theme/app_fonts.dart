@@ -1,9 +1,37 @@
 import 'package:flutter/material.dart';
 
-/// Offline-friendly type styles. Prefer these over runtime GoogleFonts fetch
-/// so tests / first launch never block on network. Visual still maps to
-/// Fredoka / Nunito / Noto Sans SC roles from the UI spec.
+/// Type roles from UI 规范. Prefer bundled OFL families when present in
+/// `assets/fonts/` + pubspec; otherwise Apple system rounded / PingFang.
 abstract final class AppFonts {
+  static const displayFamily = 'Fredoka';
+  static const kidFamily = 'Nunito';
+  static const parentFamily = 'Noto Sans SC';
+
+  static const _displayFallback = <String>[
+    'SF Pro Rounded',
+    '.SF Compact Rounded',
+    'Arial Rounded MT Bold',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'sans-serif',
+  ];
+
+  static const _kidFallback = <String>[
+    'SF Pro Rounded',
+    'Nunito',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'sans-serif',
+  ];
+
+  static const _parentFallback = <String>[
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Noto Sans CJK SC',
+    'Nunito',
+    'sans-serif',
+  ];
+
   static TextStyle display({
     double fontSize = 28,
     FontWeight fontWeight = FontWeight.w600,
@@ -11,13 +39,8 @@ abstract final class AppFonts {
     double? height,
   }) {
     return TextStyle(
-      fontFamily: 'Nunito',
-      fontFamilyFallback: const [
-        'Fredoka',
-        'PingFang SC',
-        'Hiragino Sans GB',
-        'sans-serif',
-      ],
+      fontFamily: displayFamily,
+      fontFamilyFallback: _displayFallback,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -31,8 +54,8 @@ abstract final class AppFonts {
     Color? color,
   }) {
     return TextStyle(
-      fontFamily: 'Nunito',
-      fontFamilyFallback: const ['PingFang SC', 'sans-serif'],
+      fontFamily: kidFamily,
+      fontFamilyFallback: _kidFallback,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -46,13 +69,8 @@ abstract final class AppFonts {
     double? height,
   }) {
     return TextStyle(
-      fontFamily: 'Noto Sans SC',
-      fontFamilyFallback: const [
-        'Nunito',
-        'PingFang SC',
-        'Hiragino Sans GB',
-        'sans-serif',
-      ],
+      fontFamily: parentFamily,
+      fontFamilyFallback: _parentFallback,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,

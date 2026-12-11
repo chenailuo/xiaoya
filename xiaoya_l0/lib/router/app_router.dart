@@ -13,9 +13,10 @@ import '../features/shell/kid_shell.dart';
 final GlobalKey<NavigatorState> _rootKey = GlobalKey<NavigatorState>();
 
 GoRouter createAppRouter() {
+  const shotRoute = String.fromEnvironment('SHOT_ROUTE');
   return GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: '/today',
+    initialLocation: shotRoute.isEmpty ? '/today' : shotRoute,
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

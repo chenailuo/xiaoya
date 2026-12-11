@@ -13,15 +13,15 @@ dependencies:
   flutter_riverpod: ^2.6.1
   go_router: ^14.8.1
   drift: ^2.26.0
-  drift_flutter: ^0.2.4
-  sqlite3_flutter_libs: ^0.5.30
+  # Prefer system SQLite on Apple (avoids CocoaPods downloading sqlite.org source).
+  # Android can reintroduce sqlite3_flutter_libs when network allows.
+  sqlite3: ^2.9.0
   path_provider: ^2.1.5
   path: ^1.9.1
   just_audio: ^0.9.46
   flutter_local_notifications: ^18.0.1
   timezone: ^0.10.0
   flutter_timezone: ^4.1.0
-  # google_fonts: ^6.2.1  # optional; UI uses AppFonts offline fallbacks
   shared_preferences: ^2.5.3
   collection: ^1.19.1
 
@@ -31,6 +31,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.26.0
   build_runner: ^2.4.15
+  integration_test:
+    sdk: flutter
 
 flutter:
   uses-material-design: true
@@ -44,3 +46,4 @@ flutter:
     - assets/images/units/
     - assets/images/stickers/
     - assets/images/mascot/
+    # fonts/: drop OFL Fredoka/Nunito/NotoSansSC here then declare under flutter.fonts

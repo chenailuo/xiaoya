@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:l0learn/core/sqlite_setup.dart';
 import 'package:l0learn/core/constants.dart';
 import 'package:l0learn/data/curriculum_loader.dart';
 import 'package:l0learn/data/db/database.dart';
@@ -9,6 +10,7 @@ import 'package:l0learn/data/repositories/progress_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setupSqliteOpeners();
 
   late AppDatabase db;
   late CoursePack pack;

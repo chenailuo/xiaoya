@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:l0learn/core/sqlite_setup.dart';
 import 'package:l0learn/data/curriculum_loader.dart';
 import 'package:l0learn/data/db/database.dart';
 import 'package:l0learn/data/providers.dart';
@@ -12,6 +13,7 @@ import 'package:l0learn/features/parent/parent_plan_page.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setupSqliteOpeners();
 
   testWidgets('core screens mount', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
