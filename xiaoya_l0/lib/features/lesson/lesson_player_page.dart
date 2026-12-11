@@ -14,10 +14,16 @@ class LessonPlayerPage extends ConsumerStatefulWidget {
     super.key,
     required this.lessonId,
     this.focusGame = false,
+    this.initialStep,
+    this.autoClaim = false,
   });
   final String lessonId;
   /// 玩玩学入口：直接跳到游戏段（index 3），不记新课进度直到发奖。
   final bool focusGame;
+  /// Optional absolute step index (AUTO_WALK / deep link).
+  final int? initialStep;
+  /// When true and on reward step, claim stars once after first frame.
+  final bool autoClaim;
 
   @override
   ConsumerState<LessonPlayerPage> createState() => _LessonPlayerPageState();
@@ -43,7 +49,24 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
   @override
   void initState() {
     super.initState();
-    _stepIndex = widget.focusGame ? 3 : 0;
+    if (widget.initialStep != null) {
+      _stepIndex = widget.initialStep!;
+    } else {
+      _stepIndex = widget.focusGame ? 3 : 0;
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant LessonPlayerPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialStep != null &&
+        widget.initialStep != oldWidget.initialStep) {
+      setState(() {
+        _stepIndex = widget.initialStep!;
+        _wordIndex = 0;
+        _readIndex = 0;
+      });
+    }
   }
 
   @override
@@ -162,15 +185,26 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                             step: s,
                             onDone: () => _next(steps.length),
                           ),
-                        RewardStep s => RewardStageView(
-                            step: s,
-                            showStars: _showStars,
-                            starPop: _starPop,
-                            confetti: _confetti,
-                            onClaim: () => _finishLesson(lesson, unit, s),
-                            onHome: () {
-                              ref.invalidate(todayPlanProvider);
-                              context.go('/today');
+                        RewardStep s => Builder(
+                            builder: (context) {
+                              if (widget.autoClaim && !_rewardClaimed) {
+                                WidgetsBinding.instance
+                                    .addPostFrameCallback((_) {
+                                  _finishLesson(lesson, unit, s);
+                                });
+                              }
+                              return RewardStageView(
+                                step: s,
+                                showStars: _showStars,
+                                starPop: _starPop,
+                                confetti: _confetti,
+                                onClaim: () =>
+                                    _finishLesson(lesson, unit, s),
+                                onHome: () {
+                                  ref.invalidate(todayPlanProvider);
+                                  context.go('/today');
+                                },
+                              );
                             },
                           ),
                       },

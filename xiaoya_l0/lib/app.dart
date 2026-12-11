@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/auto_shot.dart';
+import 'core/auto_walk.dart';
 import 'core/constants.dart';
 import 'core/theme/app_theme.dart';
+import 'data/providers.dart';
 import 'router/app_router.dart';
 
 class XiaoyaApp extends ConsumerStatefulWidget {
@@ -24,11 +26,31 @@ class _XiaoyaAppState extends ConsumerState<XiaoyaApp> {
   @override
   void initState() {
     super.initState();
-    if (AutoShot.enabled) {
+    if (AutoShot.enabled || AutoWalk.enabled) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_shotArmed) return;
         _shotArmed = true;
-        AutoShot.maybeCapture(_shotKey);
+        if (AutoWalk.enabled) {
+          AutoWalk.maybeRun(
+            router: _router,
+            repaintKey: _shotKey,
+            completeLesson: ({
+              required lessonId,
+              required unitId,
+              required stars,
+              stickerId,
+            }) {
+              return ref.read(progressRepositoryProvider).completeLesson(
+                    lessonId: lessonId,
+                    unitId: unitId,
+                    stars: stars,
+                    stickerId: stickerId,
+                  );
+            },
+          );
+        } else {
+          AutoShot.maybeCapture(_shotKey);
+        }
       });
     }
   }

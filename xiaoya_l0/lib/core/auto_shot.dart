@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 /// When built with `--dart-define=AUTO_SHOT=1`, dump the first frame of each
 /// SHOT_ROUTE to a PNG under the app documents `xiaoya_shots/` folder.
+/// [AutoWalk] also calls [capture] with explicit labels.
 class AutoShot {
   static const enabled = bool.fromEnvironment('AUTO_SHOT');
   static const route = String.fromEnvironment('SHOT_ROUTE');
@@ -15,8 +16,15 @@ class AutoShot {
 
   static Future<void> maybeCapture(GlobalKey repaintKey) async {
     if (!enabled) return;
+    await capture(repaintKey, label: label);
+  }
+
+  static Future<void> capture(
+    GlobalKey repaintKey, {
+    required String label,
+  }) async {
     await SchedulerBinding.instance.endOfFrame;
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+    await Future<void>.delayed(const Duration(milliseconds: 700));
     final boundary =
         repaintKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) {

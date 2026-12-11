@@ -26,12 +26,18 @@ class ReminderScheduler {
     }
 
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+    // Do not prompt on cold start — kids hit the Today tab first; ask only
+    // when a parent enables reminders (see [requestOsPermission]).
     const ios = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
-    const mac = DarwinInitializationSettings();
+    const mac = DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
     await _plugin.initialize(
       const InitializationSettings(
         android: android,
@@ -39,24 +45,28 @@ class ReminderScheduler {
         macOS: mac,
       ),
     );
+    _ready = true;
+  }
 
-    if (Platform.isIOS || Platform.isMacOS) {
+  /// Ask OS for notification permission (parent settings / enabling a reminder).
+  Future<void> requestOsPermission() async {
+    await init();
+    if (Platform.isIOS) {
       await _plugin
           .resolvePlatformSpecificImplementation<
               IOSFlutterLocalNotificationsPlugin>()
           ?.requestPermissions(alert: true, badge: true, sound: true);
+    } else if (Platform.isMacOS) {
       await _plugin
           .resolvePlatformSpecificImplementation<
               MacOSFlutterLocalNotificationsPlugin>()
           ?.requestPermissions(alert: true, badge: true, sound: true);
-    }
-    if (Platform.isAndroid) {
+    } else if (Platform.isAndroid) {
       await _plugin
           .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>()
           ?.requestNotificationsPermission();
     }
-    _ready = true;
   }
 
   Future<void> syncFromDb(List<Reminder> reminders) async {

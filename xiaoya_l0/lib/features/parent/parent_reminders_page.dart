@@ -53,6 +53,11 @@ class ParentRemindersPage extends ConsumerWidget {
                       selectedColor: AppColors.coral400.withValues(alpha: 0.35),
                       checkmarkColor: AppColors.coral600,
                       onSelected: (v) async {
+                        final scheduler =
+                            ref.read(reminderSchedulerProvider);
+                        if (v) {
+                          await scheduler.requestOsPermission();
+                        }
                         final repo = ref.read(progressRepositoryProvider);
                         await repo.upsertReminder(
                           weekday: r.weekday,
@@ -61,9 +66,7 @@ class ParentRemindersPage extends ConsumerWidget {
                           minute: r.minute,
                         );
                         final updated = await repo.reminders();
-                        await ref
-                            .read(reminderSchedulerProvider)
-                            .syncFromDb(updated);
+                        await scheduler.syncFromDb(updated);
                       },
                     );
                   }).toList(),

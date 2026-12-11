@@ -59,9 +59,13 @@ GoRouter createAppRouter() {
         builder: (context, state) {
           final id = state.pathParameters['lessonId']!;
           final focus = state.uri.queryParameters['focus'];
+          final step = int.tryParse(state.uri.queryParameters['step'] ?? '');
+          final claim = state.uri.queryParameters['claim'] == '1';
           return LessonPlayerPage(
             lessonId: id,
             focusGame: focus == 'game',
+            initialStep: step,
+            autoClaim: claim,
           );
         },
       ),
