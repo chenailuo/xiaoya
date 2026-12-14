@@ -3,13 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants.dart';
+import '../../core/theme_preview.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/plan_engine.dart';
 import '../../widgets/big_cta.dart';
-import '../../widgets/safe_asset_image.dart';
 import '../../widgets/stage_dots.dart';
 import '../../widgets/voice_wave.dart';
 
@@ -20,7 +20,6 @@ class TodayHomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final planAsync = ref.watch(todayPlanProvider);
     final rewardsAsync = ref.watch(rewardsProvider);
-    final packAsync = ref.watch(curriculumProvider);
     final size = MediaQuery.sizeOf(context);
     final wide = size.shortestSide >= 600 && size.width > size.height * 0.85;
 
@@ -31,16 +30,13 @@ class TodayHomePage extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text('$e')),
           data: (plan) {
-            final pack = packAsync.valueOrNull?.pack;
-            final unit = plan.nextUnitId == null
-                ? null
-                : pack?.units
-                    .where((u) => u.unitId == plan.nextUnitId)
-                    .firstOrNull;
             final stars = rewardsAsync.valueOrNull?.starsTotal ?? 0;
+            final current = plan.unitProgress
+                .where((u) => u.isCurrent)
+                .firstOrNull;
 
             return Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Column(
                 children: [
                   Row(
@@ -64,7 +60,7 @@ class TodayHomePage extends ConsumerWidget {
                       padding: const EdgeInsets.only(top: 10),
                       child: _SoftCapBanner(),
                     ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Expanded(
                     child: wide
                         ? Row(
@@ -73,9 +69,8 @@ class TodayHomePage extends ConsumerWidget {
                               Expanded(
                                 flex: 3,
                                 child: _HeroCard(
-                                  title: unit?.title ?? 'All done!',
-                                  icon: unit?.icon,
-                                  unitId: unit?.unitId,
+                                  unit: current,
+                                  fallbackTitle: 'All done!',
                                   onTap: plan.nextLessonId == null
                                       ? null
                                       : () => context.push(
@@ -83,7 +78,7 @@ class TodayHomePage extends ConsumerWidget {
                                           ),
                                 ),
                               ),
-                              const SizedBox(width: 20),
+                              const SizedBox(width: 16),
                               Expanded(
                                 flex: 2,
                                 child: _SidePanel(plan: plan),
@@ -93,10 +88,10 @@ class TodayHomePage extends ConsumerWidget {
                         : Column(
                             children: [
                               Expanded(
+                                flex: 5,
                                 child: _HeroCard(
-                                  title: unit?.title ?? 'All done!',
-                                  icon: unit?.icon,
-                                  unitId: unit?.unitId,
+                                  unit: current,
+                                  fallbackTitle: 'All done!',
                                   onTap: plan.nextLessonId == null
                                       ? null
                                       : () => context.push(
@@ -104,11 +99,13 @@ class TodayHomePage extends ConsumerWidget {
                                           ),
                                 ),
                               ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 10),
                               _SidePanel(plan: plan),
                             ],
                           ),
                   ),
+                  const SizedBox(height: 10),
+                  _ThemeWall(plan: plan),
                 ],
               ),
             );
@@ -217,21 +214,18 @@ class _SoftCapBanner extends StatelessWidget {
 
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
-    required this.title,
-    this.icon,
-    this.unitId,
+    required this.unit,
+    required this.fallbackTitle,
     this.onTap,
   });
-  final String title;
-  final String? icon;
-  final String? unitId;
+  final UnitProgress? unit;
+  final String fallbackTitle;
   final VoidCallback? onTap;
-
-  static const _bodyEmojis = ['👀', '👃', '👄', '👂', '✋', '🦶'];
 
   @override
   Widget build(BuildContext context) {
-    final showBodyGrid = unitId == 'u_body';
+    final title = unit?.title ?? fallbackTitle;
+    final emojis = ThemePreview.emojis[unit?.unitId] ?? const ['🐥', '⭐', '🌈'];
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -253,42 +247,42 @@ class _HeroCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: showBodyGrid
-                      ? _EmojiGrid(emojis: _bodyEmojis)
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(AppRadii.lg),
-                          child: SafeAssetImage(
-                            path: icon,
-                            label: '🐥',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+                  child: _EmojiGrid(emojis: emojis),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     color: AppColors.sky50,
                     borderRadius: BorderRadius.circular(AppRadii.pill),
                   ),
                   child: Row(
                     children: [
-                      const VoiceWave(size: 40),
-                      const SizedBox(width: 10),
+                      const VoiceWave(size: 36),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           title,
                           style: AppFonts.display(
-                            fontSize: 24,
+                            fontSize: 22,
                             fontWeight: FontWeight.w600,
                             color: AppColors.ink900,
                           ),
                         ),
                       ),
+                      if (unit != null)
+                        Text(
+                          ThemePreview.blurb[unit!.unitId] ?? '',
+                          style: AppFonts.kid(
+                            fontSize: 13,
+                            color: AppColors.ink500,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -319,9 +313,9 @@ class _EmojiGrid extends StatelessWidget {
       child: GridView.count(
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 3,
-        padding: const EdgeInsets.all(16),
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
+        padding: const EdgeInsets.all(12),
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
         children: [
           for (final e in emojis)
             Container(
@@ -337,9 +331,101 @@ class _EmojiGrid extends StatelessWidget {
                 ],
               ),
               alignment: Alignment.center,
-              child: Text(e, style: const TextStyle(fontSize: 36)),
+              child: Text(e, style: const TextStyle(fontSize: 32)),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _ThemeWall extends StatelessWidget {
+  const _ThemeWall({required this.plan});
+  final TodayPlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final units = plan.unitProgress;
+    if (units.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: 112,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: units.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        itemBuilder: (context, i) {
+          final u = units[i];
+          final emojis = ThemePreview.emojis[u.unitId] ?? const ['🐥'];
+          final preview = emojis.take(3).join();
+          return Material(
+            color: u.isCurrent
+                ? AppColors.coral400.withValues(alpha: 0.18)
+                : AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppRadii.lg),
+              onTap: u.unlocked && u.playLessonId != null
+                  ? () => context.push('/lesson/${u.playLessonId}')
+                  : null,
+              child: Container(
+                width: 132,
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  border: Border.all(
+                    color: u.isCurrent
+                        ? AppColors.coral500
+                        : AppColors.sky100,
+                    width: u.isCurrent ? 2.5 : 1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            preview,
+                            style: const TextStyle(fontSize: 18),
+                            maxLines: 1,
+                            overflow: TextOverflow.clip,
+                          ),
+                        ),
+                        if (!u.unlocked)
+                          const Text('🔒', style: TextStyle(fontSize: 14)),
+                        if (u.completedLessons >= u.totalLessons &&
+                            u.totalLessons > 0)
+                          const Text('✅', style: TextStyle(fontSize: 14)),
+                      ],
+                    ),
+                    const Spacer(),
+                    Text(
+                      u.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppFonts.display(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink900,
+                      ),
+                    ),
+                    Text(
+                      '${u.completedLessons}/${u.totalLessons} · ${ThemePreview.blurb[u.unitId] ?? ''}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppFonts.kid(
+                        fontSize: 11,
+                        color: AppColors.ink500,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -351,8 +437,6 @@ class _SidePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Center + min-sized column: avoid Ink/Row expanding under the
-    // unbounded max-height Column passes to non-flex children.
     return LayoutBuilder(
       builder: (context, constraints) {
         final body = Column(
@@ -361,7 +445,7 @@ class _SidePanel extends StatelessWidget {
           children: [
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(AppRadii.lg),
@@ -378,29 +462,22 @@ class _SidePanel extends StatelessWidget {
                 total: plan.targetLessons,
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
             BigCTA(
               onPressed: plan.nextLessonId == null
                   ? null
                   : () => context.push('/lesson/${plan.nextLessonId}'),
               semanticLabel: '开始今日学习',
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Opacity(
               opacity: plan.todayComplete ? 1 : 0.55,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(AppRadii.lg),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.ink900.withValues(alpha: 0.06),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -415,7 +492,7 @@ class _SidePanel extends StatelessWidget {
                       plan.todayComplete ? () => context.go('/garden') : null,
                     ),
                     const SizedBox(width: 6),
-                    _PlayChip(Icons.tv_rounded, null),
+                    const _PlayChip(Icons.tv_rounded, null),
                   ],
                 ),
               ),
@@ -423,9 +500,7 @@ class _SidePanel extends StatelessWidget {
           ],
         );
 
-        if (!constraints.hasBoundedHeight) {
-          return body;
-        }
+        if (!constraints.hasBoundedHeight) return body;
         return SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
@@ -451,12 +526,12 @@ class _PlayChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadii.md),
         child: SizedBox(
-          width: 48,
-          height: 48,
+          width: 44,
+          height: 44,
           child: Icon(
             icon,
             color: onTap == null ? AppColors.ink300 : AppColors.teal600,
-            size: 26,
+            size: 24,
           ),
         ),
       ),

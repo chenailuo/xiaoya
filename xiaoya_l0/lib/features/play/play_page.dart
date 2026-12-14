@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme_preview.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/theme/app_theme.dart';
@@ -22,8 +23,7 @@ class PlayPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final packAsync = ref.watch(coursePackProvider);
     final doneAsync = ref.watch(completedLessonIdsProvider);
-    final showLabels =
-        ref.watch(profileProvider).valueOrNull?.childTextLabels ?? false;
+    final planAsync = ref.watch(todayPlanProvider);
 
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.kidGradient),
@@ -36,134 +36,88 @@ class PlayPage extends ConsumerWidget {
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => Center(child: Text('$e')),
               data: (done) {
-                final tiles = <_PlayTileData>[];
-                for (final unit in pack.units) {
-                  for (final lesson in unit.lessons) {
-                    if (!done.contains(lesson.lessonId)) continue;
-                    GameStep? game;
-                    for (final step in lesson.steps) {
-                      if (step is GameStep) {
-                        game = step;
-                        break;
-                      }
-                    }
-                    if (game == null) continue;
-                    tiles.add(
-                      _PlayTileData(
-                        lessonId: lesson.lessonId,
-                        unitTitle: unit.title,
-                        lessonTitle: lesson.titleEn ?? lesson.lessonId,
-                        gameType: game.gameType,
-                        iconPath: unit.icon,
-                      ),
-                    );
-                  }
-                }
-
+                final plan = planAsync.valueOrNull;
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Text('🎮', style: AppFonts.display(fontSize: 34)),
-                          if (showLabels) ...[
-                            const SizedBox(width: 8),
-                            Text(
-                              '玩玩学',
-                              style: AppFonts.display(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.ink900,
-                              ),
+                          Text('🎮', style: AppFonts.display(fontSize: 28)),
+                          const SizedBox(width: 8),
+                          Text(
+                            '玩玩学',
+                            style: AppFonts.display(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.ink900,
                             ),
-                          ],
+                          ),
                         ],
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 6),
+                      Text(
+                        '四个主题 · 学完就能再玩',
+                        style: AppFonts.parent(
+                          color: AppColors.ink500,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      if (plan != null && plan.unitProgress.isNotEmpty)
+                        SizedBox(
+                          height: 88,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: plan.unitProgress.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(width: 8),
+                            itemBuilder: (context, i) {
+                              final u = plan.unitProgress[i];
+                              final emojis =
+                                  ThemePreview.emojis[u.unitId] ?? ['🐥'];
+                              return Container(
+                                width: 120,
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadii.lg),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      emojis.take(3).join(),
+                                      style: const TextStyle(fontSize: 16),
+                                    ),
+                                    const Spacer(),
+                                    Text(
+                                      u.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppFonts.display(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${u.completedLessons}/${u.totalLessons}',
+                                      style: AppFonts.kid(
+                                        fontSize: 11,
+                                        color: AppColors.ink500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      const SizedBox(height: 12),
                       Expanded(
-                        child: tiles.isEmpty
-                            ? Center(
-                                child: Semantics(
-                                  button: true,
-                                  label: '去今天学习',
-                                  child: GestureDetector(
-                                    onTap: () => context.go('/today'),
-                                    child: Container(
-                                      margin: const EdgeInsets.all(12),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 28,
-                                        vertical: 32,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.surface,
-                                        borderRadius: BorderRadius.circular(
-                                          AppRadii.xl,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: AppColors.sky500
-                                                .withValues(alpha: 0.12),
-                                            blurRadius: 18,
-                                            offset: const Offset(0, 8),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const SizedBox(
-                                            width: 120,
-                                            height: 120,
-                                            child: SafeAssetImage(
-                                              path: 'images/mascot/chick_wave.webp',
-                                              label: '🐥',
-                                            ),
-                                          ),
-                                          const SizedBox(height: 12),
-                                          const Text(
-                                            '🏠 ✨',
-                                            style: TextStyle(fontSize: 36),
-                                          ),
-                                          if (showLabels) ...[
-                                            const SizedBox(height: 10),
-                                            Text(
-                                              '先去学一课，再回来玩',
-                                              textAlign: TextAlign.center,
-                                              style: AppFonts.parent(
-                                                color: AppColors.ink700,
-                                                height: 1.4,
-                                              ),
-                                            ),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            : GridView.builder(
-                                gridDelegate:
-                                    const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 200,
-                                  mainAxisSpacing: 14,
-                                  crossAxisSpacing: 14,
-                                  childAspectRatio: 0.92,
-                                ),
-                                itemCount: tiles.length,
-                                itemBuilder: (context, i) {
-                                  final tile = tiles[i];
-                                  return _PlayTile(
-                                    data: tile,
-                                    emoji: _gameEmoji[tile.gameType] ?? '🎯',
-                                    showLabels: showLabels,
-                                    onTap: () => context.push(
-                                      '/lesson/${tile.lessonId}?focus=game',
-                                    ),
-                                  );
-                                },
-                              ),
+                        child: _GameGrid(pack: pack, done: done),
                       ),
                     ],
                   ),
@@ -177,33 +131,101 @@ class PlayPage extends ConsumerWidget {
   }
 }
 
+class _GameGrid extends StatelessWidget {
+  const _GameGrid({required this.pack, required this.done});
+  final CoursePack pack;
+  final Set<String> done;
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = <_PlayTileData>[];
+    for (final unit in pack.units) {
+      for (final lesson in unit.lessons) {
+        if (!done.contains(lesson.lessonId)) continue;
+        GameStep? game;
+        for (final step in lesson.steps) {
+          if (step is GameStep) {
+            game = step;
+            break;
+          }
+        }
+        if (game == null) continue;
+        tiles.add(
+          _PlayTileData(
+            lessonId: lesson.lessonId,
+            unitTitle: unit.title,
+            gameType: game.gameType,
+            iconPath: unit.icon,
+            preview:
+                (ThemePreview.emojis[unit.unitId] ?? const ['🎯']).first,
+          ),
+        );
+      }
+    }
+
+    if (tiles.isEmpty) {
+      return Center(
+        child: Container(
+          margin: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadii.xl),
+          ),
+          child: Text(
+            '学完「今天」的课\n身体 · 字母 · 颜色 · 农场\n游戏会出现在这里',
+            textAlign: TextAlign.center,
+            style: AppFonts.parent(color: AppColors.ink700, height: 1.5),
+          ),
+        ),
+      );
+    }
+
+    return GridView.builder(
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 200,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        childAspectRatio: 0.92,
+      ),
+      itemCount: tiles.length,
+      itemBuilder: (context, i) {
+        final tile = tiles[i];
+        return _PlayTile(
+          data: tile,
+          emoji: PlayPage._gameEmoji[tile.gameType] ?? tile.preview,
+          onTap: () => context.push('/lesson/${tile.lessonId}?focus=game'),
+        );
+      },
+    );
+  }
+}
+
 class _PlayTileData {
   const _PlayTileData({
     required this.lessonId,
     required this.unitTitle,
-    required this.lessonTitle,
     required this.gameType,
     required this.iconPath,
+    required this.preview,
   });
 
   final String lessonId;
   final String unitTitle;
-  final String lessonTitle;
   final String gameType;
   final String iconPath;
+  final String preview;
 }
 
 class _PlayTile extends StatelessWidget {
   const _PlayTile({
     required this.data,
     required this.emoji,
-    required this.showLabels,
     required this.onTap,
   });
 
   final _PlayTileData data;
   final String emoji;
-  final bool showLabels;
   final VoidCallback onTap;
 
   @override
@@ -225,18 +247,17 @@ class _PlayTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(emoji, style: const TextStyle(fontSize: 28)),
-              if (showLabels)
-                Text(
-                  data.unitTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppFonts.display(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink900,
-                  ),
+              Text(emoji, style: const TextStyle(fontSize: 22)),
+              Text(
+                data.unitTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppFonts.display(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.ink900,
                 ),
+              ),
             ],
           ),
         ),

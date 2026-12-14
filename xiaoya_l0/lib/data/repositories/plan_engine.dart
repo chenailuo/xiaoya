@@ -46,6 +46,40 @@ class PlanEngine {
     final softCapHit = minutesSpent >= profile.dailySoftCapMinutes;
     final todayComplete = remaining == 0 || next == null;
 
+    final unitProgress = <UnitProgress>[];
+    for (final unit in pack.units) {
+      final total = unit.lessons.length;
+      final completed = unit.lessons
+          .where((l) => done.contains(l.lessonId))
+          .length;
+      String? playLessonId;
+      for (final lesson in unit.lessons) {
+        if (!done.contains(lesson.lessonId)) {
+          playLessonId = lesson.lessonId;
+          break;
+        }
+      }
+      // Replay first lesson when unit fully done.
+      playLessonId ??= unit.lessons.isEmpty ? null : unit.lessons.first.lessonId;
+      final isCurrent = next?.unitId == unit.unitId;
+      final priorDone = pack.units
+          .takeWhile((u) => u.unitId != unit.unitId)
+          .every((u) => u.lessons.every((l) => done.contains(l.lessonId)));
+      final unlocked = isCurrent || completed > 0 || priorDone;
+      unitProgress.add(
+        UnitProgress(
+          unitId: unit.unitId,
+          title: unit.title,
+          icon: unit.icon,
+          totalLessons: total,
+          completedLessons: completed,
+          unlocked: unlocked,
+          isCurrent: isCurrent,
+          playLessonId: unlocked ? playLessonId : null,
+        ),
+      );
+    }
+
     return TodayPlan(
       paceTier: profile.paceTier,
       dailyMinuteLimit: profile.dailyMinuteLimit,
@@ -60,6 +94,7 @@ class PlanEngine {
       childTextLabels: profile.childTextLabels,
       externalVideoEnabled: profile.externalVideoEnabled,
       localVideoEnabled: profile.localVideoEnabled,
+      unitProgress: unitProgress,
     );
   }
 
@@ -88,6 +123,7 @@ class TodayPlan {
     required this.childTextLabels,
     required this.externalVideoEnabled,
     required this.localVideoEnabled,
+    this.unitProgress = const [],
   });
 
   final String paceTier;
@@ -103,6 +139,29 @@ class TodayPlan {
   final bool childTextLabels;
   final bool externalVideoEnabled;
   final bool localVideoEnabled;
+  final List<UnitProgress> unitProgress;
 
   int get progressDotsFilled => lessonsDoneToday.clamp(0, targetLessons);
+}
+
+class UnitProgress {
+  const UnitProgress({
+    required this.unitId,
+    required this.title,
+    required this.icon,
+    required this.totalLessons,
+    required this.completedLessons,
+    required this.unlocked,
+    required this.isCurrent,
+    this.playLessonId,
+  });
+
+  final String unitId;
+  final String title;
+  final String icon;
+  final int totalLessons;
+  final int completedLessons;
+  final bool unlocked;
+  final bool isCurrent;
+  final String? playLessonId;
 }
