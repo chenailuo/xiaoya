@@ -136,8 +136,25 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                       LessonRoundIcon(
                         icon: Icons.volume_up_rounded,
                         onTap: () {
-                          if (step is IntroStep) {
-                            _player.playAsset(step.audio);
+                          switch (step) {
+                            case IntroStep s:
+                              _player.playAsset(
+                                s.audio,
+                                fallback: 'audio/prompts/lets_learn.wav',
+                              );
+                            case WordStep s:
+                              final items = s.displayItems;
+                              if (items.isEmpty) return;
+                              final item = items[
+                                  _wordIndex.clamp(0, items.length - 1)];
+                              _player.playAsset(item.audio);
+                            case ReadAloudStep s:
+                              if (s.targets.isEmpty) return;
+                              final t = s.targets[
+                                  _readIndex.clamp(0, s.targets.length - 1)];
+                              _player.playAsset(t.audio);
+                            default:
+                              break;
                           }
                         },
                       ),
@@ -152,7 +169,10 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                       child: switch (step) {
                         IntroStep s => IntroStageView(
                             step: s,
-                            onPlay: () => _player.playAsset(s.audio),
+                            onPlay: () => _player.playAsset(
+                              s.audio,
+                              fallback: 'audio/prompts/lets_learn.wav',
+                            ),
                             onNext: () => _next(steps.length),
                           ),
                         WordStep s => WordStageView(

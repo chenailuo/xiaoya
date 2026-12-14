@@ -72,7 +72,7 @@ class CircleAction extends StatelessWidget {
   }
 }
 
-class IntroStageView extends StatelessWidget {
+class IntroStageView extends StatefulWidget {
   const IntroStageView({
     super.key,
     required this.step,
@@ -82,6 +82,19 @@ class IntroStageView extends StatelessWidget {
   final IntroStep step;
   final VoidCallback onPlay;
   final VoidCallback onNext;
+
+  @override
+  State<IntroStageView> createState() => _IntroStageViewState();
+}
+
+class _IntroStageViewState extends State<IntroStageView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onPlay();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,13 +111,16 @@ class IntroStageView extends StatelessWidget {
                   child: SizedBox(
                     height: 240,
                     width: double.infinity,
-                    child: SafeAssetImage(path: step.image, label: '🐥'),
+                    child: SafeAssetImage(path: widget.step.image, label: '🐥'),
                   ),
                 ),
                 const SizedBox(height: 16),
-                GestureDetector(onTap: onPlay, child: const VoiceWave(size: 64)),
+                GestureDetector(
+                  onTap: widget.onPlay,
+                  child: const VoiceWave(size: 64),
+                ),
                 Text(
-                  step.voiceText ?? "Let's learn!",
+                  widget.step.voiceText ?? "Let's learn!",
                   style: AppFonts.display(
                     fontSize: 28,
                     fontWeight: FontWeight.w600,
@@ -117,14 +133,14 @@ class IntroStageView extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 28),
-          child: BigCTA(onPressed: onNext),
+          child: BigCTA(onPressed: widget.onNext),
         ),
       ],
     );
   }
 }
 
-class WordStageView extends StatelessWidget {
+class WordStageView extends StatefulWidget {
   const WordStageView({
     super.key,
     required this.step,
@@ -138,12 +154,39 @@ class WordStageView extends StatelessWidget {
   final VoidCallback onNextWord;
 
   @override
-  Widget build(BuildContext context) {
-    final items = step.displayItems;
-    if (items.isEmpty) {
-      return Center(child: BigCTA(onPressed: onNextWord));
+  State<WordStageView> createState() => _WordStageViewState();
+}
+
+class _WordStageViewState extends State<WordStageView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
+  }
+
+  @override
+  void didUpdateWidget(covariant WordStageView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.index != widget.index) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
     }
-    final item = items[index.clamp(0, items.length - 1)];
+  }
+
+  void _autoSpeak() {
+    if (!mounted) return;
+    final items = widget.step.displayItems;
+    if (items.isEmpty) return;
+    final item = items[widget.index.clamp(0, items.length - 1)];
+    widget.onSpeak(item.audio);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = widget.step.displayItems;
+    if (items.isEmpty) {
+      return Center(child: BigCTA(onPressed: widget.onNextWord));
+    }
+    final item = items[widget.index.clamp(0, items.length - 1)];
     return Column(
       children: [
         Expanded(
@@ -181,10 +224,10 @@ class WordStageView extends StatelessWidget {
               CircleAction(
                 color: AppColors.sky500,
                 icon: Icons.volume_up_rounded,
-                onTap: () => onSpeak(item.audio),
+                onTap: () => widget.onSpeak(item.audio),
               ),
               const SizedBox(width: 24),
-              BigCTA(onPressed: onNextWord),
+              BigCTA(onPressed: widget.onNextWord),
             ],
           ),
         ),
@@ -256,8 +299,18 @@ class _ReadStageViewState extends State<ReadStageView>
     _prompts = injectedPlayer ?? VoicePromptPlayer();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _prompts.playAsset('audio/prompts/say_with_me.wav');
+      _playModel();
     });
+  }
+
+  Future<void> _playModel() async {
+    final targets = widget.step.targets;
+    if (targets.isEmpty) return;
+    final t = targets[widget.index.clamp(0, targets.length - 1)];
+    // Model the word first so kids hear the teaching pronunciation.
+    await _prompts.playAsset(t.audio);
+    if (!mounted) return;
+    await _prompts.playAsset('audio/prompts/say_with_me.wav');
   }
 
   @override
@@ -284,7 +337,7 @@ class _ReadStageViewState extends State<ReadStageView>
         _hint = '👉 🎤';
       });
       _praise.value = 0;
-      _prompts.playAsset('audio/prompts/say_with_me.wav');
+      _playModel();
     }
   }
 

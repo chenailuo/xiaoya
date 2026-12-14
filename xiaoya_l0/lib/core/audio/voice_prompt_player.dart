@@ -1,3 +1,4 @@
+import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -10,6 +11,21 @@ class VoicePromptPlayer {
 
   final AudioPlayer _player;
   bool _busy = false;
+  static Future<void>? _sessionReady;
+
+  /// Configure iOS/Android audio session once so word playback is audible
+  /// even when the sim/device silent switch or prior mic use would mute it.
+  static Future<void> ensurePlaybackSession() {
+    return _sessionReady ??= () async {
+      try {
+        final session = await AudioSession.instance;
+        await session.configure(const AudioSessionConfiguration.speech());
+        await session.setActive(true);
+      } catch (e) {
+        debugPrint('AudioSession configure skipped: $e');
+      }
+    }();
+  }
 
   /// Ordered asset candidates for a curriculum-relative path.
   static List<String> resolveCandidates(String? relativePath) {
@@ -26,9 +42,16 @@ class VoicePromptPlayer {
     return out;
   }
 
-  Future<void> playAsset(String? relativePath) async {
-    final candidates = resolveCandidates(relativePath);
+  Future<void> playAsset(
+    String? relativePath, {
+    String? fallback,
+  }) async {
+    final candidates = <String>[
+      ...resolveCandidates(relativePath),
+      ...resolveCandidates(fallback),
+    ];
     if (candidates.isEmpty) return;
+    await ensurePlaybackSession();
     if (_busy) {
       try {
         await _player.stop();
