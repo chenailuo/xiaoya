@@ -287,24 +287,29 @@ class _WordTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.lg),
         onTap: onTap,
         child: SizedBox(
-          width: 148,
+          width: 168,
           child: Column(
             children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
+              // Keep a square photo plane so realistic images are not
+              // sliced into misleading vertical strips on tall tablets.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
+                child: AspectRatio(
+                  aspectRatio: 1,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(AppRadii.md),
                     child: SafeAssetImage(
                       path: card.image,
                       label: card.en,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
               ),
+              const Spacer(),
               // No literacy: hide English text on kid surface; image + tap is enough.
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 10),
                 child: Icon(
                   Icons.volume_up_rounded,
                   color: AppColors.sky500,
