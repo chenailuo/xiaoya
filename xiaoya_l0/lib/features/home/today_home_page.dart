@@ -7,6 +7,7 @@ import '../../core/theme_preview.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/models/course_pack.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/plan_engine.dart';
 import '../../widgets/big_cta.dart';
@@ -34,6 +35,21 @@ class TodayHomePage extends ConsumerWidget {
             final current = plan.unitProgress
                 .where((u) => u.isCurrent)
                 .firstOrNull;
+            final pack = ref.watch(coursePackProvider).valueOrNull;
+            final nextLesson = plan.nextLessonId == null
+                ? null
+                : pack?.findLesson(plan.nextLessonId!);
+            final lessonWords = <String>[];
+            if (nextLesson != null) {
+              for (final step in nextLesson.steps) {
+                if (step is WordStep) {
+                  for (final w in step.displayItems) {
+                    if (w.en.isNotEmpty) lessonWords.add(w.en);
+                  }
+                  break;
+                }
+              }
+            }
 
             return Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -71,6 +87,7 @@ class TodayHomePage extends ConsumerWidget {
                                 child: _HeroCard(
                                   unit: current,
                                   fallbackTitle: 'All done!',
+                                  lessonWords: lessonWords,
                                   onTap: plan.nextLessonId == null
                                       ? null
                                       : () => context.push(
@@ -92,6 +109,7 @@ class TodayHomePage extends ConsumerWidget {
                                 child: _HeroCard(
                                   unit: current,
                                   fallbackTitle: 'All done!',
+                                  lessonWords: lessonWords,
                                   onTap: plan.nextLessonId == null
                                       ? null
                                       : () => context.push(
@@ -104,7 +122,19 @@ class TodayHomePage extends ConsumerWidget {
                             ],
                           ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      '主题墙 · 点卡片就能学（不用先读完）',
+                      style: AppFonts.parent(
+                        color: AppColors.ink500,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
                   _ThemeWall(plan: plan),
                 ],
               ),
@@ -216,16 +246,27 @@ class _HeroCard extends StatelessWidget {
   const _HeroCard({
     required this.unit,
     required this.fallbackTitle,
+    required this.lessonWords,
     this.onTap,
   });
   final UnitProgress? unit;
   final String fallbackTitle;
+  final List<String> lessonWords;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final title = unit?.title ?? fallbackTitle;
-    final emojis = ThemePreview.emojis[unit?.unitId] ?? const ['🐥', '⭐', '🌈'];
+    // Show THIS lesson's words (e.g. eye · nose), not the whole theme grid —
+    // kids otherwise think tapping mouth/hand should teach that word.
+    final wordLine =
+        lessonWords.isEmpty ? '点大按钮开始' : '本课：${lessonWords.join(' · ')}';
+    // Prefer theme emojis matched loosely: use first N theme emojis for N words.
+    final themeEmojis =
+        ThemePreview.emojis[unit?.unitId] ?? const ['🐥', '⭐', '🌈'];
+    final showEmojis = lessonWords.isEmpty
+        ? themeEmojis
+        : themeEmojis.take(lessonWords.length.clamp(1, 6)).toList();
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -248,7 +289,7 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
-                  child: _EmojiGrid(emojis: emojis),
+                  child: _EmojiGrid(emojis: showEmojis),
                 ),
               ),
               Padding(
@@ -265,24 +306,28 @@ class _HeroCard extends StatelessWidget {
                       const VoiceWave(size: 36),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
-                          title,
-                          style: AppFonts.display(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.ink900,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: AppFonts.display(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.ink900,
+                              ),
+                            ),
+                            Text(
+                              wordLine,
+                              style: AppFonts.kid(
+                                fontSize: 13,
+                                color: AppColors.ink500,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      if (unit != null)
-                        Text(
-                          ThemePreview.blurb[unit!.unitId] ?? '',
-                          style: AppFonts.kid(
-                            fontSize: 13,
-                            color: AppColors.ink500,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
                     ],
                   ),
                 ),
@@ -364,9 +409,9 @@ class _ThemeWall extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadii.lg),
             child: InkWell(
               borderRadius: BorderRadius.circular(AppRadii.lg),
-              onTap: u.unlocked && u.playLessonId != null
-                  ? () => context.push('/lesson/${u.playLessonId}')
-                  : null,
+              onTap: u.playLessonId == null
+                  ? null
+                  : () => context.push('/lesson/${u.playLessonId}'),
               child: Container(
                 width: 132,
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),

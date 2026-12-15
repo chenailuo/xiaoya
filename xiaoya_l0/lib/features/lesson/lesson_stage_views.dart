@@ -80,7 +80,7 @@ class IntroStageView extends StatefulWidget {
     required this.onNext,
   });
   final IntroStep step;
-  final VoidCallback onPlay;
+  final Future<void> Function() onPlay;
   final VoidCallback onNext;
 
   @override
@@ -88,11 +88,19 @@ class IntroStageView extends StatefulWidget {
 }
 
 class _IntroStageViewState extends State<IntroStageView> {
+  bool _didAdvance = false;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onPlay();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await widget.onPlay();
+      if (!mounted || _didAdvance) return;
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      if (!mounted || _didAdvance) return;
+      _didAdvance = true;
+      widget.onNext();
     });
   }
 
@@ -116,7 +124,7 @@ class _IntroStageViewState extends State<IntroStageView> {
                 ),
                 const SizedBox(height: 16),
                 GestureDetector(
-                  onTap: widget.onPlay,
+                  onTap: () => widget.onPlay(),
                   child: const VoiceWave(size: 64),
                 ),
                 Text(
@@ -158,26 +166,38 @@ class WordStageView extends StatefulWidget {
 }
 
 class _WordStageViewState extends State<WordStageView> {
+  bool _advancing = false;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeakThenNext());
   }
 
   @override
   void didUpdateWidget(covariant WordStageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.index != widget.index) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
+      _advancing = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeakThenNext());
     }
   }
 
-  void _autoSpeak() {
-    if (!mounted) return;
+  Future<void> _autoSpeakThenNext() async {
+    if (!mounted || _advancing) return;
     final items = widget.step.displayItems;
-    if (items.isEmpty) return;
+    if (items.isEmpty) {
+      widget.onNextWord();
+      return;
+    }
     final item = items[widget.index.clamp(0, items.length - 1)];
-    widget.onSpeak(item.audio);
+    await widget.onSpeak(item.audio);
+    if (!mounted) return;
+    // Brief linger so kids hear the word, then auto-advance (less tapping).
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (!mounted || _advancing) return;
+    _advancing = true;
+    widget.onNextWord();
   }
 
   @override
@@ -610,11 +630,8 @@ class _GameStageViewState extends State<GameStageView> {
   String? _wrongId;
   bool _won = false;
 
-  List<Map<String, dynamic>> get _options {
-    final raw = widget.step.config['options'] as List? ??
-        widget.step.config['cards'] as List? ??
-        widget.step.config['pairs'] as List? ??
-        [];
+  List<Map<String, dynamic>> _asMaps(dynamic raw) {
+    if (raw is! List) return const [];
     return raw.map((e) {
       if (e is Map<String, dynamic>) return e;
       if (e is Map) return Map<String, dynamic>.from(e);
@@ -622,32 +639,89 @@ class _GameStageViewState extends State<GameStageView> {
     }).toList();
   }
 
+  /// Curriculum uses choices / pairs / left — not a single "options" key.
+  List<Map<String, dynamic>> get _options {
+    final c = widget.step.config;
+    final fromChoices = _asMaps(c['choices']);
+    if (fromChoices.isNotEmpty) return fromChoices;
+    final fromPairs = _asMaps(c['pairs']);
+    if (fromPairs.isNotEmpty) return fromPairs;
+    final fromLeft = _asMaps(c['left']);
+    if (fromLeft.isNotEmpty) return fromLeft;
+    return _asMaps(c['options'] ?? c['cards']);
+  }
+
+  String? get _targetId {
+    final c = widget.step.config;
+    final targets = _asMaps(c['targets']);
+    if (targets.isNotEmpty) {
+      final a = targets.first['answer'] ?? targets.first['id'];
+      if (a != null) return '$a';
+    }
+    if (c['targetId'] != null) return '${c['targetId']}';
+    final opts = _options;
+    if (opts.isNotEmpty) return '${opts.first['id'] ?? opts.first['en']}';
+    return null;
+  }
+
+  String get _promptLabel {
+    final id = _targetId;
+    if (id == null || id.isEmpty) return '找一找';
+    for (final o in _options) {
+      if ('${o['id']}' == id || '${o['en']}' == id) {
+        return '找出 ${o['en'] ?? id}';
+      }
+    }
+    return '找出 $id';
+  }
+
   @override
   Widget build(BuildContext context) {
     final options = _options;
-    final target = widget.step.config['targetId'] ??
-        widget.step.config['prompt'] ??
-        (options.isNotEmpty ? options.first['id'] : null);
+    final target = _targetId;
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(
-            switch (widget.step.gameType) {
-              'flip_cards' => '🃏',
-              'match_pairs' => '🔗',
-              _ => '🔍',
-            },
-            style: const TextStyle(fontSize: 36),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Column(
+            children: [
+              Text(
+                switch (widget.step.gameType) {
+                  'flip_cards' => '🃏',
+                  'match_pairs' => '🔗',
+                  _ => '🔍',
+                },
+                style: const TextStyle(fontSize: 36),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                _promptLabel,
+                style: AppFonts.display(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink900,
+                ),
+              ),
+            ],
           ),
         ),
         Expanded(
           child: options.isEmpty
               ? Center(
-                  child: BigCTA(
-                    onPressed: widget.onDone,
-                    semanticLabel: '下一关',
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '这关还在准备中',
+                        style: AppFonts.parent(color: AppColors.ink500),
+                      ),
+                      const SizedBox(height: 16),
+                      BigCTA(
+                        onPressed: widget.onDone,
+                        semanticLabel: '下一关',
+                      ),
+                    ],
                   ),
                 )
               : GridView.builder(
@@ -661,9 +735,10 @@ class _GameStageViewState extends State<GameStageView> {
                   itemBuilder: (context, i) {
                     final opt = options[i];
                     final id = '${opt['id'] ?? opt['en'] ?? i}';
-                    final isCorrect = id == '$target' ||
-                        opt['id'] == target ||
-                        opt['en'] == target;
+                    final isCorrect = target != null &&
+                        (id == target ||
+                            '${opt['id']}' == target ||
+                            '${opt['en']}' == target);
                     final selectedWrong = _wrongId == id;
                     final selectedGood = _won && isCorrect;
                     return GestureDetector(
@@ -673,7 +748,7 @@ class _GameStageViewState extends State<GameStageView> {
                               if (isCorrect) {
                                 setState(() => _won = true);
                                 Future.delayed(
-                                  const Duration(milliseconds: 500),
+                                  const Duration(milliseconds: 650),
                                   widget.onDone,
                                 );
                               } else {

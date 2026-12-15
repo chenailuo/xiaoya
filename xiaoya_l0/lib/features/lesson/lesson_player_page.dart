@@ -174,7 +174,7 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                               fallback: 'audio/prompts/lets_learn.wav',
                             ),
                             onNext: () => _next(steps.length),
-                          ),
+                          ), // intro auto-advances after audio
                         WordStep s => WordStageView(
                             step: s,
                             index: _wordIndex,
@@ -207,10 +207,18 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                           ),
                         RewardStep s => Builder(
                             builder: (context) {
-                              if (widget.autoClaim && !_rewardClaimed) {
+                              // Always auto-claim so kids don't keep tapping.
+                              if (!_rewardClaimed) {
+                                final nav = GoRouter.of(context);
                                 WidgetsBinding.instance
-                                    .addPostFrameCallback((_) {
-                                  _finishLesson(lesson, unit, s);
+                                    .addPostFrameCallback((_) async {
+                                  await _finishLesson(lesson, unit, s);
+                                  await Future<void>.delayed(
+                                    const Duration(milliseconds: 1600),
+                                  );
+                                  if (!mounted) return;
+                                  ref.invalidate(todayPlanProvider);
+                                  nav.go('/today');
                                 });
                               }
                               return RewardStageView(

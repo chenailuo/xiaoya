@@ -58,7 +58,7 @@ class PlayPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '五个主题 · 点开就能玩',
+                        '学完一课后，小游戏会出现在下面；也可点主题去上课',
                         style: AppFonts.parent(
                           color: AppColors.ink500,
                           fontSize: 13,
@@ -77,39 +77,49 @@ class PlayPage extends ConsumerWidget {
                               final u = plan.unitProgress[i];
                               final emojis =
                                   ThemePreview.emojis[u.unitId] ?? ['🐥'];
-                              return Container(
-                                width: 120,
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                              return Material(
+                                color: AppColors.surface,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.lg),
+                                child: InkWell(
                                   borderRadius:
                                       BorderRadius.circular(AppRadii.lg),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      emojis.take(3).join(),
-                                      style: const TextStyle(fontSize: 16),
+                                  onTap: u.playLessonId == null
+                                      ? null
+                                      : () => context.push(
+                                            '/lesson/${u.playLessonId}',
+                                          ),
+                                  child: Container(
+                                    width: 120,
+                                    padding: const EdgeInsets.all(10),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          emojis.take(3).join(),
+                                          style: const TextStyle(fontSize: 16),
+                                        ),
+                                        const Spacer(),
+                                        Text(
+                                          u.title,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppFonts.display(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        Text(
+                                          '${u.completedLessons}/${u.totalLessons} · 点我学',
+                                          style: AppFonts.kid(
+                                            fontSize: 11,
+                                            color: AppColors.ink500,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    const Spacer(),
-                                    Text(
-                                      u.title,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppFonts.display(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${u.completedLessons}/${u.totalLessons}',
-                                      style: AppFonts.kid(
-                                        fontSize: 11,
-                                        color: AppColors.ink500,
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               );
                             },
@@ -173,7 +183,7 @@ class _GameGrid extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadii.xl),
           ),
           child: Text(
-            '学完「今天」的课\n身体 · 字母 · 颜色 · 农场\n游戏会出现在这里',
+            '还没有解锁的游戏\n先去「今天」把一课学完\n（听词 → 跟读 → 小游戏）\n再回到这里重玩',
             textAlign: TextAlign.center,
             style: AppFonts.parent(color: AppColors.ink700, height: 1.5),
           ),

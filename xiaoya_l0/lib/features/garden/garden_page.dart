@@ -58,8 +58,6 @@ class _GardenPageState extends ConsumerState<GardenPage> {
   Widget build(BuildContext context) {
     final rewards = ref.watch(rewardsProvider);
     final packAsync = ref.watch(coursePackProvider);
-    final showLabels =
-        ref.watch(profileProvider).valueOrNull?.childTextLabels ?? false;
 
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.kidGradient),
@@ -85,22 +83,31 @@ class _GardenPageState extends ConsumerState<GardenPage> {
                       Row(
                         children: [
                           Text('🌼', style: AppFonts.display(fontSize: 34)),
-                          if (showLabels) ...[
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                '花园',
-                                style: AppFonts.display(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.ink900,
-                                ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '花园',
+                              style: AppFonts.display(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.ink900,
                               ),
                             ),
-                          ] else
-                            const Spacer(),
+                          ),
                           StarWallet(stars: reward.starsTotal),
                         ],
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          unlocked.isEmpty
+                              ? '学完一课主题会送贴纸，点贴纸摆进花园'
+                              : '点上面贴纸放进花园，拖一拖换位置',
+                          style: AppFonts.parent(
+                            color: AppColors.ink500,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 10),
                       SizedBox(
@@ -109,8 +116,8 @@ class _GardenPageState extends ConsumerState<GardenPage> {
                             ? _EmptyHint(
                                 emoji: '⭐',
                                 imagePath: 'images/mascot/chick_wave.webp',
-                                showText: showLabels,
-                                text: '学完课会得到贴纸哦',
+                                showText: true,
+                                text: '先去「今天」学完一课，贴纸会出现在这里',
                               )
                             : ListView.separated(
                                 scrollDirection: Axis.horizontal,
@@ -155,9 +162,9 @@ class _GardenPageState extends ConsumerState<GardenPage> {
                                 return _EmptyHint(
                                   emoji: trayHasFree ? '👆' : '🌱',
                                   imagePath: 'images/mascot/chick_wave.webp',
-                                  showText: showLabels,
+                                  showText: true,
                                   text: unlocked.isEmpty
-                                      ? '先去学一课吧'
+                                      ? '先去「今天」学一课吧'
                                       : trayHasFree
                                           ? '点上面贴纸摆进来'
                                           : '拖一拖换位置',

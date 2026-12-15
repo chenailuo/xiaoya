@@ -9,6 +9,7 @@ import '../features/parent/parent_plan_page.dart';
 import '../features/parent/parent_reminders_page.dart';
 import '../features/play/play_page.dart';
 import '../features/shell/kid_shell.dart';
+import '../features/videos/videos_page.dart';
 
 final GlobalKey<NavigatorState> _rootKey = GlobalKey<NavigatorState>();
 
@@ -47,6 +48,15 @@ GoRouter createAppRouter() {
                 name: 'garden',
                 path: '/garden',
                 builder: (context, _) => const GardenPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: 'videos',
+                path: '/videos',
+                builder: (context, _) => const VideosPage(),
               ),
             ],
           ),
