@@ -248,14 +248,19 @@ class _UnitBrowsePanel extends StatelessWidget {
                   )
                 : ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.fromLTRB(14, 4, 14, 10),
+                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
                     itemCount: cards.length,
                     separatorBuilder: (_, _) => const SizedBox(width: 12),
                     itemBuilder: (context, i) {
                       final card = cards[i];
-                      return _WordTile(
-                        card: card,
-                        onTap: () => onTapWord(card),
+                      // Center vertically so iPad height does not stretch
+                      // tiles into empty "tall strip" cards.
+                      return Align(
+                        alignment: Alignment.center,
+                        child: _WordTile(
+                          card: card,
+                          onTap: () => onTapWord(card),
+                        ),
                       );
                     },
                   ),
@@ -287,7 +292,8 @@ class _WordTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.lg),
         onTap: onTap,
         child: SizedBox(
-          width: 168,
+          width: 156,
+          height: 196,
           child: Column(
             children: [
               // Keep a square photo plane so realistic images are not
@@ -306,15 +312,11 @@ class _WordTile extends StatelessWidget {
                   ),
                 ),
               ),
-              const Spacer(),
               // No literacy: hide English text on kid surface; image + tap is enough.
-              const Padding(
-                padding: EdgeInsets.only(bottom: 10),
-                child: Icon(
-                  Icons.volume_up_rounded,
-                  color: AppColors.sky500,
-                  size: 22,
-                ),
+              const Icon(
+                Icons.volume_up_rounded,
+                color: AppColors.sky500,
+                size: 22,
               ),
             ],
           ),
