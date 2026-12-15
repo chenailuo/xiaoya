@@ -155,11 +155,14 @@ class WordStageView extends StatefulWidget {
     required this.index,
     required this.onSpeak,
     required this.onNextWord,
+    this.playsPerWord = 3,
   });
   final WordStep step;
   final int index;
   final Future<void> Function(String? audio) onSpeak;
   final VoidCallback onNextWord;
+  /// Play the model audio this many times before advancing.
+  final int playsPerWord;
 
   @override
   State<WordStageView> createState() => _WordStageViewState();
@@ -191,10 +194,13 @@ class _WordStageViewState extends State<WordStageView> {
       return;
     }
     final item = items[widget.index.clamp(0, items.length - 1)];
-    await widget.onSpeak(item.audio);
-    if (!mounted) return;
-    // Brief linger so kids hear the word, then auto-advance (less tapping).
-    await Future<void>.delayed(const Duration(milliseconds: 900));
+    final times = widget.playsPerWord.clamp(1, 5);
+    for (var i = 0; i < times; i++) {
+      if (!mounted || _advancing) return;
+      await widget.onSpeak(item.audio);
+      if (!mounted || _advancing) return;
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+    }
     if (!mounted || _advancing) return;
     _advancing = true;
     widget.onNextWord();
@@ -629,6 +635,19 @@ class GameStageView extends StatefulWidget {
 class _GameStageViewState extends State<GameStageView> {
   String? _wrongId;
   bool _won = false;
+  final _prompts = VoicePromptPlayer();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _speakPrompt());
+  }
+
+  @override
+  void dispose() {
+    _prompts.dispose();
+    super.dispose();
+  }
 
   List<Map<String, dynamic>> _asMaps(dynamic raw) {
     if (raw is! List) return const [];
@@ -664,15 +683,43 @@ class _GameStageViewState extends State<GameStageView> {
     return null;
   }
 
-  String get _promptLabel {
+  Map<String, dynamic>? get _targetOption {
     final id = _targetId;
-    if (id == null || id.isEmpty) return '找一找';
+    if (id == null) return null;
     for (final o in _options) {
-      if ('${o['id']}' == id || '${o['en']}' == id) {
-        return '找出 ${o['en'] ?? id}';
-      }
+      if ('${o['id']}' == id || '${o['en']}' == id) return o;
     }
-    return '找出 $id';
+    return null;
+  }
+
+  String? get _targetWordAudio {
+    final opt = _targetOption;
+    final fromOpt = opt?['audio'] as String?;
+    if (fromOpt != null && fromOpt.isNotEmpty) return fromOpt;
+    final id = _targetId;
+    if (id == null || id.isEmpty) return null;
+    return 'audio/words/$id.mp3';
+  }
+
+  Future<void> _speakPrompt() async {
+    if (!mounted || _won) return;
+    final c = widget.step.config;
+    final prompt = c['promptAudio'] as String?;
+    final wordAudio = _targetWordAudio;
+    // Kids cannot read: always voice the target. Prefer "Find X" prompt,
+    // then speak the word itself so they know what to tap.
+    if (prompt != null && prompt.isNotEmpty) {
+      await _prompts.playAsset(prompt, fallback: wordAudio);
+      if (!mounted || _won) return;
+      // Reinforce with the bare word after a find_* prompt.
+      if (wordAudio != null && wordAudio != prompt) {
+        await Future<void>.delayed(const Duration(milliseconds: 280));
+        if (!mounted || _won) return;
+        await _prompts.playAsset(wordAudio);
+      }
+      return;
+    }
+    await _prompts.playAsset(wordAudio);
   }
 
   @override
@@ -683,7 +730,7 @@ class _GameStageViewState extends State<GameStageView> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Column(
             children: [
               Text(
@@ -692,15 +739,41 @@ class _GameStageViewState extends State<GameStageView> {
                   'match_pairs' => '🔗',
                   _ => '🔍',
                 },
-                style: const TextStyle(fontSize: 36),
+                style: const TextStyle(fontSize: 34),
               ),
-              const SizedBox(height: 6),
-              Text(
-                _promptLabel,
-                style: AppFonts.display(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.ink900,
+              const SizedBox(height: 4),
+              // No literacy: big speaker is the prompt, not English/Chinese text.
+              Material(
+                color: AppColors.sky50,
+                borderRadius: BorderRadius.circular(AppRadii.pill),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  onTap: _won ? null : _speakPrompt,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.volume_up_rounded,
+                          color: AppColors.sky500,
+                          size: 28,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '听一听，再点图',
+                          style: AppFonts.display(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.ink900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -744,20 +817,30 @@ class _GameStageViewState extends State<GameStageView> {
                     return GestureDetector(
                       onTap: _won
                           ? null
-                          : () {
+                          : () async {
                               if (isCorrect) {
                                 setState(() => _won = true);
+                                await _prompts.playAsset(
+                                  opt['audio'] as String?,
+                                  fallback: 'audio/words/$id.mp3',
+                                );
+                                if (!mounted) return;
                                 Future.delayed(
-                                  const Duration(milliseconds: 650),
+                                  const Duration(milliseconds: 450),
                                   widget.onDone,
                                 );
                               } else {
                                 setState(() => _wrongId = id);
+                                await _prompts.playAsset(
+                                  'audio/prompts/nice_try.wav',
+                                );
+                                if (!mounted) return;
                                 Future.delayed(
                                   const Duration(milliseconds: 450),
                                   () {
                                     if (mounted) {
                                       setState(() => _wrongId = null);
+                                      _speakPrompt();
                                     }
                                   },
                                 );

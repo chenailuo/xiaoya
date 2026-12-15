@@ -15,6 +15,7 @@ class LessonPlayerPage extends ConsumerStatefulWidget {
     required this.lessonId,
     this.focusGame = false,
     this.initialStep,
+    this.initialWordIndex,
     this.autoClaim = false,
   });
   final String lessonId;
@@ -22,6 +23,8 @@ class LessonPlayerPage extends ConsumerStatefulWidget {
   final bool focusGame;
   /// Optional absolute step index (AUTO_WALK / deep link).
   final int? initialStep;
+  /// Jump into word step at this index (from theme word strip).
+  final int? initialWordIndex;
   /// When true and on reward step, claim stars once after first frame.
   final bool autoClaim;
 
@@ -51,8 +54,14 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
     super.initState();
     if (widget.initialStep != null) {
       _stepIndex = widget.initialStep!;
+    } else if (widget.focusGame) {
+      _stepIndex = 3;
+    } else if (widget.initialWordIndex != null) {
+      // Skip intro → land on word teaching for the tapped card.
+      _stepIndex = 1;
+      _wordIndex = widget.initialWordIndex!;
     } else {
-      _stepIndex = widget.focusGame ? 3 : 0;
+      _stepIndex = 0;
     }
   }
 
@@ -63,7 +72,14 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
         widget.initialStep != oldWidget.initialStep) {
       setState(() {
         _stepIndex = widget.initialStep!;
-        _wordIndex = 0;
+        _wordIndex = widget.initialWordIndex ?? 0;
+        _readIndex = 0;
+      });
+    } else if (widget.initialWordIndex != null &&
+        widget.initialWordIndex != oldWidget.initialWordIndex) {
+      setState(() {
+        _stepIndex = 1;
+        _wordIndex = widget.initialWordIndex!;
         _readIndex = 0;
       });
     }
@@ -178,6 +194,7 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage>
                         WordStep s => WordStageView(
                             step: s,
                             index: _wordIndex,
+                            playsPerWord: 3,
                             onSpeak: _player.playAsset,
                             onNextWord: () {
                               final items = s.displayItems;

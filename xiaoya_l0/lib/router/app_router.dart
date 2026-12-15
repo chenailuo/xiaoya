@@ -70,11 +70,13 @@ GoRouter createAppRouter() {
           final id = state.pathParameters['lessonId']!;
           final focus = state.uri.queryParameters['focus'];
           final step = int.tryParse(state.uri.queryParameters['step'] ?? '');
+          final word = int.tryParse(state.uri.queryParameters['word'] ?? '');
           final claim = state.uri.queryParameters['claim'] == '1';
           return LessonPlayerPage(
             lessonId: id,
             focusGame: focus == 'game',
             initialStep: step,
+            initialWordIndex: word,
             autoClaim: claim,
           );
         },

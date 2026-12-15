@@ -16,15 +16,34 @@ class SafeAssetImage extends StatelessWidget {
   final BoxFit fit;
   final String? label;
 
+  static List<String> _candidates(String relative) {
+    final normalized =
+        relative.startsWith('assets/') ? relative : 'assets/$relative';
+    final out = <String>[normalized];
+    if (normalized.endsWith('.webp')) {
+      final stem = normalized.substring(0, normalized.length - 5);
+      out.addAll(['$stem.jpg', '$stem.jpeg', '$stem.png']);
+    } else if (normalized.endsWith('.jpg') || normalized.endsWith('.jpeg')) {
+      final stem = normalized.contains('.')
+          ? normalized.substring(0, normalized.lastIndexOf('.'))
+          : normalized;
+      out.addAll(['$stem.webp', '$stem.png']);
+    } else if (normalized.endsWith('.png')) {
+      final stem = normalized.substring(0, normalized.length - 4);
+      out.addAll(['$stem.jpg', '$stem.webp']);
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = path;
     if (p == null || p.isEmpty) return _fallback();
-    final asset = p.startsWith('assets/') ? p : 'assets/$p';
-    return Image.asset(
-      asset,
+    final candidates = _candidates(p);
+    return _TryAssets(
+      candidates: candidates,
       fit: fit,
-      errorBuilder: (context, error, stackTrace) => _fallback(),
+      fallback: _fallback(),
     );
   }
 
@@ -44,6 +63,41 @@ class SafeAssetImage extends StatelessWidget {
         label ?? '🐥',
         style: const TextStyle(fontSize: 48),
       ),
+    );
+  }
+}
+
+class _TryAssets extends StatefulWidget {
+  const _TryAssets({
+    required this.candidates,
+    required this.fit,
+    required this.fallback,
+  });
+
+  final List<String> candidates;
+  final BoxFit fit;
+  final Widget fallback;
+
+  @override
+  State<_TryAssets> createState() => _TryAssetsState();
+}
+
+class _TryAssetsState extends State<_TryAssets> {
+  int _i = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_i >= widget.candidates.length) return widget.fallback;
+    final asset = widget.candidates[_i];
+    return Image.asset(
+      asset,
+      fit: widget.fit,
+      errorBuilder: (context, error, stackTrace) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _i += 1);
+        });
+        return widget.fallback;
+      },
     );
   }
 }

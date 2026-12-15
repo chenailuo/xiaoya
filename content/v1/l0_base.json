@@ -75,14 +75,14 @@
                   "id": "eye",
                   "en": "eye",
                   "zh": "眼睛",
-                  "image": "images/words/eye.webp",
+                  "image": "images/words/eye.jpg",
                   "audio": "audio/words/eye.mp3"
                 },
                 {
                   "id": "nose",
                   "en": "nose",
                   "zh": "鼻子",
-                  "image": "images/words/nose.webp",
+                  "image": "images/words/nose.jpg",
                   "audio": "audio/words/nose.mp3"
                 }
               ]
@@ -92,12 +92,12 @@
               "targets": [
                 {
                   "en": "eye",
-                  "image": "images/words/eye.webp",
+                  "image": "images/words/eye.jpg",
                   "audio": "audio/words/eye.mp3"
                 },
                 {
                   "en": "nose",
-                  "image": "images/words/nose.webp",
+                  "image": "images/words/nose.jpg",
                   "audio": "audio/words/nose.mp3"
                 }
               ]
@@ -123,17 +123,17 @@
                 "choices": [
                   {
                     "id": "eye",
-                    "image": "images/words/eye.webp",
+                    "image": "images/words/eye.jpg",
                     "audio": "audio/words/eye.mp3"
                   },
                   {
                     "id": "nose",
-                    "image": "images/words/nose.webp",
+                    "image": "images/words/nose.jpg",
                     "audio": "audio/words/nose.mp3"
                   },
                   {
                     "id": "mouth",
-                    "image": "images/words/mouth.webp",
+                    "image": "images/words/mouth.jpg",
                     "audio": "audio/words/mouth.mp3"
                   }
                 ]
@@ -168,14 +168,14 @@
                   "id": "mouth",
                   "en": "mouth",
                   "zh": "嘴巴",
-                  "image": "images/words/mouth.webp",
+                  "image": "images/words/mouth.jpg",
                   "audio": "audio/words/mouth.mp3"
                 },
                 {
                   "id": "ear",
                   "en": "ear",
                   "zh": "耳朵",
-                  "image": "images/words/ear.webp",
+                  "image": "images/words/ear.jpg",
                   "audio": "audio/words/ear.mp3"
                 }
               ]
@@ -185,12 +185,12 @@
               "targets": [
                 {
                   "en": "mouth",
-                  "image": "images/words/mouth.webp",
+                  "image": "images/words/mouth.jpg",
                   "audio": "audio/words/mouth.mp3"
                 },
                 {
                   "en": "ear",
-                  "image": "images/words/ear.webp",
+                  "image": "images/words/ear.jpg",
                   "audio": "audio/words/ear.mp3"
                 }
               ]
@@ -202,12 +202,12 @@
                 "pairs": [
                   {
                     "id": "mouth",
-                    "image": "images/words/mouth.webp",
+                    "image": "images/words/mouth.jpg",
                     "audio": "audio/words/mouth.mp3"
                   },
                   {
                     "id": "ear",
-                    "image": "images/words/ear.webp",
+                    "image": "images/words/ear.jpg",
                     "audio": "audio/words/ear.mp3"
                   }
                 ],
@@ -244,14 +244,14 @@
                   "id": "hand",
                   "en": "hand",
                   "zh": "手",
-                  "image": "images/words/hand.webp",
+                  "image": "images/words/hand.jpg",
                   "audio": "audio/words/hand.mp3"
                 },
                 {
                   "id": "foot",
                   "en": "foot",
                   "zh": "脚",
-                  "image": "images/words/foot.webp",
+                  "image": "images/words/foot.jpg",
                   "audio": "audio/words/foot.mp3"
                 }
               ]
@@ -261,12 +261,12 @@
               "targets": [
                 {
                   "en": "hand",
-                  "image": "images/words/hand.webp",
+                  "image": "images/words/hand.jpg",
                   "audio": "audio/words/hand.mp3"
                 },
                 {
                   "en": "foot",
-                  "image": "images/words/foot.webp",
+                  "image": "images/words/foot.jpg",
                   "audio": "audio/words/foot.mp3"
                 }
               ]
@@ -278,11 +278,11 @@
                 "left": [
                   {
                     "id": "hand",
-                    "image": "images/words/hand.webp"
+                    "image": "images/words/hand.jpg"
                   },
                   {
                     "id": "foot",
-                    "image": "images/words/foot.webp"
+                    "image": "images/words/foot.jpg"
                   }
                 ],
                 "right": [
@@ -328,14 +328,14 @@
                   "id": "head",
                   "en": "head",
                   "zh": "头",
-                  "image": "images/words/head.webp",
+                  "image": "images/words/head.jpg",
                   "audio": "audio/words/head.mp3"
                 },
                 {
                   "id": "arm",
                   "en": "arm",
                   "zh": "胳膊",
-                  "image": "images/words/arm.webp",
+                  "image": "images/words/arm.jpg",
                   "audio": "audio/words/arm.mp3"
                 }
               ]
@@ -345,12 +345,12 @@
               "targets": [
                 {
                   "en": "head",
-                  "image": "images/words/head.webp",
+                  "image": "images/words/head.jpg",
                   "audio": "audio/words/head.mp3"
                 },
                 {
                   "en": "arm",
-                  "image": "images/words/arm.webp",
+                  "image": "images/words/arm.jpg",
                   "audio": "audio/words/arm.mp3"
                 }
               ]
@@ -376,17 +376,17 @@
                 "choices": [
                   {
                     "id": "head",
-                    "image": "images/words/head.webp",
+                    "image": "images/words/head.jpg",
                     "audio": "audio/words/head.mp3"
                   },
                   {
                     "id": "arm",
-                    "image": "images/words/arm.webp",
+                    "image": "images/words/arm.jpg",
                     "audio": "audio/words/arm.mp3"
                   },
                   {
                     "id": "eye",
-                    "image": "images/words/eye.webp",
+                    "image": "images/words/eye.jpg",
                     "audio": "audio/words/eye.mp3"
                   }
                 ]
@@ -421,7 +421,7 @@
                   "id": "leg",
                   "en": "leg",
                   "zh": "腿",
-                  "image": "images/words/leg.webp",
+                  "image": "images/words/leg.jpg",
                   "audio": "audio/words/leg.mp3"
                 }
               ]
@@ -431,7 +431,7 @@
               "targets": [
                 {
                   "en": "leg",
-                  "image": "images/words/leg.webp",
+                  "image": "images/words/leg.jpg",
                   "audio": "audio/words/leg.mp3"
                 }
               ]
@@ -443,7 +443,7 @@
                 "pairs": [
                   {
                     "id": "leg",
-                    "image": "images/words/leg.webp",
+                    "image": "images/words/leg.jpg",
                     "audio": "audio/words/leg.mp3"
                   }
                 ],
@@ -493,7 +493,7 @@
                   "example": {
                     "en": "apple",
                     "zh": "苹果",
-                    "image": "images/words/apple.webp",
+                    "image": "images/words/apple.jpg",
                     "audio": "audio/words/apple.mp3"
                   }
                 },
@@ -504,7 +504,7 @@
                   "example": {
                     "en": "ball",
                     "zh": "球",
-                    "image": "images/words/ball.webp",
+                    "image": "images/words/ball.jpg",
                     "audio": "audio/words/ball.mp3"
                   }
                 },
@@ -515,7 +515,7 @@
                   "example": {
                     "en": "cat",
                     "zh": "猫",
-                    "image": "images/words/cat.webp",
+                    "image": "images/words/cat.jpg",
                     "audio": "audio/words/cat.mp3"
                   }
                 }
@@ -599,7 +599,7 @@
                   "example": {
                     "en": "dog",
                     "zh": "狗",
-                    "image": "images/words/dog.webp",
+                    "image": "images/words/dog.jpg",
                     "audio": "audio/words/dog.mp3"
                   }
                 },
@@ -610,7 +610,7 @@
                   "example": {
                     "en": "egg",
                     "zh": "鸡蛋",
-                    "image": "images/words/egg.webp",
+                    "image": "images/words/egg.jpg",
                     "audio": "audio/words/egg.mp3"
                   }
                 },
@@ -621,7 +621,7 @@
                   "example": {
                     "en": "fish",
                     "zh": "鱼",
-                    "image": "images/words/fish.webp",
+                    "image": "images/words/fish.jpg",
                     "audio": "audio/words/fish.mp3"
                   }
                 }
@@ -705,7 +705,7 @@
                   "example": {
                     "en": "goat",
                     "zh": "山羊",
-                    "image": "images/words/goat.webp",
+                    "image": "images/words/goat.jpg",
                     "audio": "audio/words/goat.mp3"
                   }
                 },
@@ -716,7 +716,7 @@
                   "example": {
                     "en": "hand",
                     "zh": "手",
-                    "image": "images/words/hand.webp",
+                    "image": "images/words/hand.jpg",
                     "audio": "audio/words/hand.mp3"
                   }
                 }
@@ -795,14 +795,14 @@
                   "id": "red",
                   "en": "red",
                   "zh": "红色",
-                  "image": "images/words/red.webp",
+                  "image": "images/words/red.jpg",
                   "audio": "audio/words/red.mp3"
                 },
                 {
                   "id": "blue",
                   "en": "blue",
                   "zh": "蓝色",
-                  "image": "images/words/blue.webp",
+                  "image": "images/words/blue.jpg",
                   "audio": "audio/words/blue.mp3"
                 }
               ]
@@ -812,12 +812,12 @@
               "targets": [
                 {
                   "en": "red",
-                  "image": "images/words/red.webp",
+                  "image": "images/words/red.jpg",
                   "audio": "audio/words/red.mp3"
                 },
                 {
                   "en": "blue",
-                  "image": "images/words/blue.webp",
+                  "image": "images/words/blue.jpg",
                   "audio": "audio/words/blue.mp3"
                 }
               ]
@@ -843,17 +843,17 @@
                 "choices": [
                   {
                     "id": "red",
-                    "image": "images/words/red.webp",
+                    "image": "images/words/red.jpg",
                     "audio": "audio/words/red.mp3"
                   },
                   {
                     "id": "blue",
-                    "image": "images/words/blue.webp",
+                    "image": "images/words/blue.jpg",
                     "audio": "audio/words/blue.mp3"
                   },
                   {
                     "id": "yellow",
-                    "image": "images/words/yellow.webp",
+                    "image": "images/words/yellow.jpg",
                     "audio": "audio/words/yellow.mp3"
                   }
                 ]
@@ -888,14 +888,14 @@
                   "id": "yellow",
                   "en": "yellow",
                   "zh": "黄色",
-                  "image": "images/words/yellow.webp",
+                  "image": "images/words/yellow.jpg",
                   "audio": "audio/words/yellow.mp3"
                 },
                 {
                   "id": "green",
                   "en": "green",
                   "zh": "绿色",
-                  "image": "images/words/green.webp",
+                  "image": "images/words/green.jpg",
                   "audio": "audio/words/green.mp3"
                 }
               ]
@@ -905,12 +905,12 @@
               "targets": [
                 {
                   "en": "yellow",
-                  "image": "images/words/yellow.webp",
+                  "image": "images/words/yellow.jpg",
                   "audio": "audio/words/yellow.mp3"
                 },
                 {
                   "en": "green",
-                  "image": "images/words/green.webp",
+                  "image": "images/words/green.jpg",
                   "audio": "audio/words/green.mp3"
                 }
               ]
@@ -922,12 +922,12 @@
                 "pairs": [
                   {
                     "id": "yellow",
-                    "image": "images/words/yellow.webp",
+                    "image": "images/words/yellow.jpg",
                     "audio": "audio/words/yellow.mp3"
                   },
                   {
                     "id": "green",
-                    "image": "images/words/green.webp",
+                    "image": "images/words/green.jpg",
                     "audio": "audio/words/green.mp3"
                   }
                 ],
@@ -964,14 +964,14 @@
                   "id": "orange",
                   "en": "orange",
                   "zh": "橙色",
-                  "image": "images/words/orange.webp",
+                  "image": "images/words/orange.jpg",
                   "audio": "audio/words/orange.mp3"
                 },
                 {
                   "id": "purple",
                   "en": "purple",
                   "zh": "紫色",
-                  "image": "images/words/purple.webp",
+                  "image": "images/words/purple.jpg",
                   "audio": "audio/words/purple.mp3"
                 }
               ]
@@ -981,12 +981,12 @@
               "targets": [
                 {
                   "en": "orange",
-                  "image": "images/words/orange.webp",
+                  "image": "images/words/orange.jpg",
                   "audio": "audio/words/orange.mp3"
                 },
                 {
                   "en": "purple",
-                  "image": "images/words/purple.webp",
+                  "image": "images/words/purple.jpg",
                   "audio": "audio/words/purple.mp3"
                 }
               ]
@@ -998,11 +998,11 @@
                 "left": [
                   {
                     "id": "orange",
-                    "image": "images/words/orange.webp"
+                    "image": "images/words/orange.jpg"
                   },
                   {
                     "id": "purple",
-                    "image": "images/words/purple.webp"
+                    "image": "images/words/purple.jpg"
                   }
                 ],
                 "right": [
@@ -1048,14 +1048,14 @@
                   "id": "black",
                   "en": "black",
                   "zh": "黑色",
-                  "image": "images/words/black.webp",
+                  "image": "images/words/black.jpg",
                   "audio": "audio/words/black.mp3"
                 },
                 {
                   "id": "white",
                   "en": "white",
                   "zh": "白色",
-                  "image": "images/words/white.webp",
+                  "image": "images/words/white.jpg",
                   "audio": "audio/words/white.mp3"
                 }
               ]
@@ -1065,12 +1065,12 @@
               "targets": [
                 {
                   "en": "black",
-                  "image": "images/words/black.webp",
+                  "image": "images/words/black.jpg",
                   "audio": "audio/words/black.mp3"
                 },
                 {
                   "en": "white",
-                  "image": "images/words/white.webp",
+                  "image": "images/words/white.jpg",
                   "audio": "audio/words/white.mp3"
                 }
               ]
@@ -1096,17 +1096,17 @@
                 "choices": [
                   {
                     "id": "black",
-                    "image": "images/words/black.webp",
+                    "image": "images/words/black.jpg",
                     "audio": "audio/words/black.mp3"
                   },
                   {
                     "id": "white",
-                    "image": "images/words/white.webp",
+                    "image": "images/words/white.jpg",
                     "audio": "audio/words/white.mp3"
                   },
                   {
                     "id": "red",
-                    "image": "images/words/red.webp",
+                    "image": "images/words/red.jpg",
                     "audio": "audio/words/red.mp3"
                   }
                 ]
@@ -1141,7 +1141,7 @@
                   "id": "pink",
                   "en": "pink",
                   "zh": "粉色",
-                  "image": "images/words/pink.webp",
+                  "image": "images/words/pink.jpg",
                   "audio": "audio/words/pink.mp3"
                 }
               ]
@@ -1151,7 +1151,7 @@
               "targets": [
                 {
                   "en": "pink",
-                  "image": "images/words/pink.webp",
+                  "image": "images/words/pink.jpg",
                   "audio": "audio/words/pink.mp3"
                 }
               ]
@@ -1163,7 +1163,7 @@
                 "pairs": [
                   {
                     "id": "pink",
-                    "image": "images/words/pink.webp",
+                    "image": "images/words/pink.jpg",
                     "audio": "audio/words/pink.mp3"
                   }
                 ],
@@ -1209,14 +1209,14 @@
                   "id": "cat",
                   "en": "cat",
                   "zh": "猫",
-                  "image": "images/words/cat.webp",
+                  "image": "images/words/cat.jpg",
                   "audio": "audio/words/cat.mp3"
                 },
                 {
                   "id": "dog",
                   "en": "dog",
                   "zh": "狗",
-                  "image": "images/words/dog.webp",
+                  "image": "images/words/dog.jpg",
                   "audio": "audio/words/dog.mp3"
                 }
               ]
@@ -1226,12 +1226,12 @@
               "targets": [
                 {
                   "en": "cat",
-                  "image": "images/words/cat.webp",
+                  "image": "images/words/cat.jpg",
                   "audio": "audio/words/cat.mp3"
                 },
                 {
                   "en": "dog",
-                  "image": "images/words/dog.webp",
+                  "image": "images/words/dog.jpg",
                   "audio": "audio/words/dog.mp3"
                 }
               ]
@@ -1257,17 +1257,17 @@
                 "choices": [
                   {
                     "id": "cat",
-                    "image": "images/words/cat.webp",
+                    "image": "images/words/cat.jpg",
                     "audio": "audio/words/cat.mp3"
                   },
                   {
                     "id": "dog",
-                    "image": "images/words/dog.webp",
+                    "image": "images/words/dog.jpg",
                     "audio": "audio/words/dog.mp3"
                   },
                   {
                     "id": "cow",
-                    "image": "images/words/cow.webp",
+                    "image": "images/words/cow.jpg",
                     "audio": "audio/words/cow.mp3"
                   }
                 ]
@@ -1302,14 +1302,14 @@
                   "id": "cow",
                   "en": "cow",
                   "zh": "牛",
-                  "image": "images/words/cow.webp",
+                  "image": "images/words/cow.jpg",
                   "audio": "audio/words/cow.mp3"
                 },
                 {
                   "id": "duck",
                   "en": "duck",
                   "zh": "鸭子",
-                  "image": "images/words/duck.webp",
+                  "image": "images/words/duck.jpg",
                   "audio": "audio/words/duck.mp3"
                 }
               ]
@@ -1319,12 +1319,12 @@
               "targets": [
                 {
                   "en": "cow",
-                  "image": "images/words/cow.webp",
+                  "image": "images/words/cow.jpg",
                   "audio": "audio/words/cow.mp3"
                 },
                 {
                   "en": "duck",
-                  "image": "images/words/duck.webp",
+                  "image": "images/words/duck.jpg",
                   "audio": "audio/words/duck.mp3"
                 }
               ]
@@ -1336,12 +1336,12 @@
                 "pairs": [
                   {
                     "id": "cow",
-                    "image": "images/words/cow.webp",
+                    "image": "images/words/cow.jpg",
                     "audio": "audio/words/cow.mp3"
                   },
                   {
                     "id": "duck",
-                    "image": "images/words/duck.webp",
+                    "image": "images/words/duck.jpg",
                     "audio": "audio/words/duck.mp3"
                   }
                 ],
@@ -1378,14 +1378,14 @@
                   "id": "pig",
                   "en": "pig",
                   "zh": "猪",
-                  "image": "images/words/pig.webp",
+                  "image": "images/words/pig.jpg",
                   "audio": "audio/words/pig.mp3"
                 },
                 {
                   "id": "sheep",
                   "en": "sheep",
                   "zh": "羊",
-                  "image": "images/words/sheep.webp",
+                  "image": "images/words/sheep.jpg",
                   "audio": "audio/words/sheep.mp3"
                 }
               ]
@@ -1395,12 +1395,12 @@
               "targets": [
                 {
                   "en": "pig",
-                  "image": "images/words/pig.webp",
+                  "image": "images/words/pig.jpg",
                   "audio": "audio/words/pig.mp3"
                 },
                 {
                   "en": "sheep",
-                  "image": "images/words/sheep.webp",
+                  "image": "images/words/sheep.jpg",
                   "audio": "audio/words/sheep.mp3"
                 }
               ]
@@ -1412,11 +1412,11 @@
                 "left": [
                   {
                     "id": "pig",
-                    "image": "images/words/pig.webp"
+                    "image": "images/words/pig.jpg"
                   },
                   {
                     "id": "sheep",
-                    "image": "images/words/sheep.webp"
+                    "image": "images/words/sheep.jpg"
                   }
                 ],
                 "right": [
@@ -1462,14 +1462,14 @@
                   "id": "chicken",
                   "en": "chicken",
                   "zh": "鸡",
-                  "image": "images/words/chicken.webp",
+                  "image": "images/words/chicken.jpg",
                   "audio": "audio/words/chicken.mp3"
                 },
                 {
                   "id": "horse",
                   "en": "horse",
                   "zh": "马",
-                  "image": "images/words/horse.webp",
+                  "image": "images/words/horse.jpg",
                   "audio": "audio/words/horse.mp3"
                 }
               ]
@@ -1479,12 +1479,12 @@
               "targets": [
                 {
                   "en": "chicken",
-                  "image": "images/words/chicken.webp",
+                  "image": "images/words/chicken.jpg",
                   "audio": "audio/words/chicken.mp3"
                 },
                 {
                   "en": "horse",
-                  "image": "images/words/horse.webp",
+                  "image": "images/words/horse.jpg",
                   "audio": "audio/words/horse.mp3"
                 }
               ]
@@ -1510,17 +1510,17 @@
                 "choices": [
                   {
                     "id": "chicken",
-                    "image": "images/words/chicken.webp",
+                    "image": "images/words/chicken.jpg",
                     "audio": "audio/words/chicken.mp3"
                   },
                   {
                     "id": "horse",
-                    "image": "images/words/horse.webp",
+                    "image": "images/words/horse.jpg",
                     "audio": "audio/words/horse.mp3"
                   },
                   {
                     "id": "cat",
-                    "image": "images/words/cat.webp",
+                    "image": "images/words/cat.jpg",
                     "audio": "audio/words/cat.mp3"
                   }
                 ]
@@ -1555,14 +1555,14 @@
                   "id": "chicken",
                   "en": "chicken",
                   "zh": "鸡",
-                  "image": "images/words/chicken.webp",
+                  "image": "images/words/chicken.jpg",
                   "audio": "audio/words/chicken.mp3"
                 },
                 {
                   "id": "horse",
                   "en": "horse",
                   "zh": "马",
-                  "image": "images/words/horse.webp",
+                  "image": "images/words/horse.jpg",
                   "audio": "audio/words/horse.mp3"
                 }
               ]
@@ -1572,12 +1572,12 @@
               "targets": [
                 {
                   "en": "chicken",
-                  "image": "images/words/chicken.webp",
+                  "image": "images/words/chicken.jpg",
                   "audio": "audio/words/chicken.mp3"
                 },
                 {
                   "en": "horse",
-                  "image": "images/words/horse.webp",
+                  "image": "images/words/horse.jpg",
                   "audio": "audio/words/horse.mp3"
                 }
               ]
@@ -1589,12 +1589,12 @@
                 "pairs": [
                   {
                     "id": "chicken",
-                    "image": "images/words/chicken.webp",
+                    "image": "images/words/chicken.jpg",
                     "audio": "audio/words/chicken.mp3"
                   },
                   {
                     "id": "horse",
-                    "image": "images/words/horse.webp",
+                    "image": "images/words/horse.jpg",
                     "audio": "audio/words/horse.mp3"
                   }
                 ],
@@ -1640,14 +1640,14 @@
                   "id": "banana",
                   "en": "banana",
                   "zh": "香蕉",
-                  "image": "images/words/banana.webp",
+                  "image": "images/words/banana.jpg",
                   "audio": "audio/words/banana.mp3"
                 },
                 {
                   "id": "grape",
                   "en": "grape",
                   "zh": "葡萄",
-                  "image": "images/words/grape.webp",
+                  "image": "images/words/grape.jpg",
                   "audio": "audio/words/grape.mp3"
                 }
               ]
@@ -1657,12 +1657,12 @@
               "targets": [
                 {
                   "en": "banana",
-                  "image": "images/words/banana.webp",
+                  "image": "images/words/banana.jpg",
                   "audio": "audio/words/banana.mp3"
                 },
                 {
                   "en": "grape",
-                  "image": "images/words/grape.webp",
+                  "image": "images/words/grape.jpg",
                   "audio": "audio/words/grape.mp3"
                 }
               ]
@@ -1688,17 +1688,17 @@
                 "choices": [
                   {
                     "id": "banana",
-                    "image": "images/words/banana.webp",
+                    "image": "images/words/banana.jpg",
                     "audio": "audio/words/banana.mp3"
                   },
                   {
                     "id": "grape",
-                    "image": "images/words/grape.webp",
+                    "image": "images/words/grape.jpg",
                     "audio": "audio/words/grape.mp3"
                   },
                   {
                     "id": "strawberry",
-                    "image": "images/words/strawberry.webp",
+                    "image": "images/words/strawberry.jpg",
                     "audio": "audio/words/strawberry.mp3"
                   }
                 ]
@@ -1733,14 +1733,14 @@
                   "id": "strawberry",
                   "en": "strawberry",
                   "zh": "草莓",
-                  "image": "images/words/strawberry.webp",
+                  "image": "images/words/strawberry.jpg",
                   "audio": "audio/words/strawberry.mp3"
                 },
                 {
                   "id": "watermelon",
                   "en": "watermelon",
                   "zh": "西瓜",
-                  "image": "images/words/watermelon.webp",
+                  "image": "images/words/watermelon.jpg",
                   "audio": "audio/words/watermelon.mp3"
                 }
               ]
@@ -1750,12 +1750,12 @@
               "targets": [
                 {
                   "en": "strawberry",
-                  "image": "images/words/strawberry.webp",
+                  "image": "images/words/strawberry.jpg",
                   "audio": "audio/words/strawberry.mp3"
                 },
                 {
                   "en": "watermelon",
-                  "image": "images/words/watermelon.webp",
+                  "image": "images/words/watermelon.jpg",
                   "audio": "audio/words/watermelon.mp3"
                 }
               ]
@@ -1767,12 +1767,12 @@
                 "pairs": [
                   {
                     "id": "strawberry",
-                    "image": "images/words/strawberry.webp",
+                    "image": "images/words/strawberry.jpg",
                     "audio": "audio/words/strawberry.mp3"
                   },
                   {
                     "id": "watermelon",
-                    "image": "images/words/watermelon.webp",
+                    "image": "images/words/watermelon.jpg",
                     "audio": "audio/words/watermelon.mp3"
                   }
                 ],
@@ -1809,14 +1809,14 @@
                   "id": "pear",
                   "en": "pear",
                   "zh": "梨",
-                  "image": "images/words/pear.webp",
+                  "image": "images/words/pear.jpg",
                   "audio": "audio/words/pear.mp3"
                 },
                 {
                   "id": "peach",
                   "en": "peach",
                   "zh": "桃子",
-                  "image": "images/words/peach.webp",
+                  "image": "images/words/peach.jpg",
                   "audio": "audio/words/peach.mp3"
                 }
               ]
@@ -1826,12 +1826,12 @@
               "targets": [
                 {
                   "en": "pear",
-                  "image": "images/words/pear.webp",
+                  "image": "images/words/pear.jpg",
                   "audio": "audio/words/pear.mp3"
                 },
                 {
                   "en": "peach",
-                  "image": "images/words/peach.webp",
+                  "image": "images/words/peach.jpg",
                   "audio": "audio/words/peach.mp3"
                 }
               ]
@@ -1843,11 +1843,11 @@
                 "left": [
                   {
                     "id": "pear",
-                    "image": "images/words/pear.webp"
+                    "image": "images/words/pear.jpg"
                   },
                   {
                     "id": "peach",
-                    "image": "images/words/peach.webp"
+                    "image": "images/words/peach.jpg"
                   }
                 ],
                 "right": [
@@ -1893,14 +1893,14 @@
                   "id": "lemon",
                   "en": "lemon",
                   "zh": "柠檬",
-                  "image": "images/words/lemon.webp",
+                  "image": "images/words/lemon.jpg",
                   "audio": "audio/words/lemon.mp3"
                 },
                 {
                   "id": "cherry",
                   "en": "cherry",
                   "zh": "樱桃",
-                  "image": "images/words/cherry.webp",
+                  "image": "images/words/cherry.jpg",
                   "audio": "audio/words/cherry.mp3"
                 }
               ]
@@ -1910,12 +1910,12 @@
               "targets": [
                 {
                   "en": "lemon",
-                  "image": "images/words/lemon.webp",
+                  "image": "images/words/lemon.jpg",
                   "audio": "audio/words/lemon.mp3"
                 },
                 {
                   "en": "cherry",
-                  "image": "images/words/cherry.webp",
+                  "image": "images/words/cherry.jpg",
                   "audio": "audio/words/cherry.mp3"
                 }
               ]
@@ -1941,17 +1941,17 @@
                 "choices": [
                   {
                     "id": "lemon",
-                    "image": "images/words/lemon.webp",
+                    "image": "images/words/lemon.jpg",
                     "audio": "audio/words/lemon.mp3"
                   },
                   {
                     "id": "cherry",
-                    "image": "images/words/cherry.webp",
+                    "image": "images/words/cherry.jpg",
                     "audio": "audio/words/cherry.mp3"
                   },
                   {
                     "id": "banana",
-                    "image": "images/words/banana.webp",
+                    "image": "images/words/banana.jpg",
                     "audio": "audio/words/banana.mp3"
                   }
                 ]
@@ -1986,14 +1986,14 @@
                   "id": "lemon",
                   "en": "lemon",
                   "zh": "柠檬",
-                  "image": "images/words/lemon.webp",
+                  "image": "images/words/lemon.jpg",
                   "audio": "audio/words/lemon.mp3"
                 },
                 {
                   "id": "cherry",
                   "en": "cherry",
                   "zh": "樱桃",
-                  "image": "images/words/cherry.webp",
+                  "image": "images/words/cherry.jpg",
                   "audio": "audio/words/cherry.mp3"
                 }
               ]
@@ -2003,12 +2003,12 @@
               "targets": [
                 {
                   "en": "lemon",
-                  "image": "images/words/lemon.webp",
+                  "image": "images/words/lemon.jpg",
                   "audio": "audio/words/lemon.mp3"
                 },
                 {
                   "en": "cherry",
-                  "image": "images/words/cherry.webp",
+                  "image": "images/words/cherry.jpg",
                   "audio": "audio/words/cherry.mp3"
                 }
               ]
@@ -2020,12 +2020,12 @@
                 "pairs": [
                   {
                     "id": "lemon",
-                    "image": "images/words/lemon.webp",
+                    "image": "images/words/lemon.jpg",
                     "audio": "audio/words/lemon.mp3"
                   },
                   {
                     "id": "cherry",
-                    "image": "images/words/cherry.webp",
+                    "image": "images/words/cherry.jpg",
                     "audio": "audio/words/cherry.mp3"
                   }
                 ],

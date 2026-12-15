@@ -58,7 +58,7 @@ class PlayPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '学完一课后，小游戏会出现在下面；也可点主题去上课',
+                        '听声音找图片；学完一课后，小游戏会出现在下面',
                         style: AppFonts.parent(
                           color: AppColors.ink500,
                           fontSize: 13,
