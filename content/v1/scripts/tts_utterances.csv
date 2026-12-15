@@ -25,6 +25,14 @@ w_pig,pig,en-US-JennyNeural,-15%,audio/words/pig.mp3,word,
 w_sheep,sheep,en-US-JennyNeural,-15%,audio/words/sheep.mp3,word,
 w_chicken,chicken,en-US-JennyNeural,-15%,audio/words/chicken.mp3,word,
 w_horse,horse,en-US-JennyNeural,-15%,audio/words/horse.mp3,word,
+w_banana,banana,en-US-JennyNeural,-15%,audio/words/banana.mp3,word,
+w_grape,grape,en-US-JennyNeural,-15%,audio/words/grape.mp3,word,
+w_strawberry,strawberry,en-US-JennyNeural,-15%,audio/words/strawberry.mp3,word,
+w_watermelon,watermelon,en-US-JennyNeural,-15%,audio/words/watermelon.mp3,word,
+w_pear,pear,en-US-JennyNeural,-15%,audio/words/pear.mp3,word,
+w_peach,peach,en-US-JennyNeural,-15%,audio/words/peach.mp3,word,
+w_lemon,lemon,en-US-JennyNeural,-15%,audio/words/lemon.mp3,word,
+w_cherry,cherry,en-US-JennyNeural,-15%,audio/words/cherry.mp3,word,
 w_apple,apple,en-US-JennyNeural,-15%,audio/words/apple.mp3,word,
 w_ball,ball,en-US-JennyNeural,-15%,audio/words/ball.mp3,word,
 w_egg,egg,en-US-JennyNeural,-15%,audio/words/egg.mp3,word,
@@ -73,6 +81,14 @@ find_pig,Find the pig!,en-US-JennyNeural,-15%,audio/prompts/find_pig.mp3,prompt,
 find_sheep,Find the sheep!,en-US-JennyNeural,-15%,audio/prompts/find_sheep.mp3,prompt,
 find_chicken,Find the chicken!,en-US-JennyNeural,-15%,audio/prompts/find_chicken.mp3,prompt,
 find_horse,Find the horse!,en-US-JennyNeural,-15%,audio/prompts/find_horse.mp3,prompt,
+find_banana,Find the banana!,en-US-JennyNeural,-15%,audio/prompts/find_banana.mp3,prompt,
+find_grape,Find the grape!,en-US-JennyNeural,-15%,audio/prompts/find_grape.mp3,prompt,
+find_strawberry,Find the strawberry!,en-US-JennyNeural,-15%,audio/prompts/find_strawberry.mp3,prompt,
+find_watermelon,Find the watermelon!,en-US-JennyNeural,-15%,audio/prompts/find_watermelon.mp3,prompt,
+find_pear,Find the pear!,en-US-JennyNeural,-15%,audio/prompts/find_pear.mp3,prompt,
+find_peach,Find the peach!,en-US-JennyNeural,-15%,audio/prompts/find_peach.mp3,prompt,
+find_lemon,Find the lemon!,en-US-JennyNeural,-15%,audio/prompts/find_lemon.mp3,prompt,
+find_cherry,Find the cherry!,en-US-JennyNeural,-15%,audio/prompts/find_cherry.mp3,prompt,
 u_body_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l1_intro.mp3,intro,u_body_l1
 u_body_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l2_intro.mp3,intro,u_body_l2
 u_body_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_body_l3_intro.mp3,intro,u_body_l3
@@ -91,3 +107,8 @@ u_farm_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l2_intr
 u_farm_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l3_intro.mp3,intro,u_farm_l3
 u_farm_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l4_intro.mp3,intro,u_farm_l4
 u_farm_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_farm_l5_intro.mp3,intro,u_farm_l5
+u_fruits_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l1_intro.mp3,intro,u_fruits_l1
+u_fruits_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l2_intro.mp3,intro,u_fruits_l2
+u_fruits_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l3_intro.mp3,intro,u_fruits_l3
+u_fruits_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l4_intro.mp3,intro,u_fruits_l4
+u_fruits_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l5_intro.mp3,intro,u_fruits_l5

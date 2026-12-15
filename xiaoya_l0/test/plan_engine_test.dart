@@ -35,12 +35,14 @@ void main() {
     expect(plan.nextLessonId, 'u_body_l1');
     expect(plan.todayComplete, isFalse);
     expect(plan.targetLessons, greaterThanOrEqualTo(1));
-    expect(plan.unitProgress, hasLength(4));
+    expect(plan.unitProgress, hasLength(5));
     expect(plan.unitProgress.first.unitId, 'u_body');
     expect(plan.unitProgress.first.unlocked, isTrue);
     expect(plan.unitProgress.first.isCurrent, isTrue);
-    expect(plan.unitProgress.where((u) => u.unitId == 'u_colors').single.unlocked,
-        isFalse);
+    expect(
+      plan.unitProgress.where((u) => u.unitId == 'u_fruits').single.unlocked,
+      isTrue,
+    );
   });
 
   test('completing lesson advances plan and stores progress/rewards', () async {

@@ -7,15 +7,24 @@ import 'package:just_audio/just_audio.dart';
 /// Curriculum JSON keeps `.mp3` paths for Azure production audio. Until those
 /// land, interim macOS-`say` `.wav` files of the same stem are tried next.
 class VoicePromptPlayer {
-  VoicePromptPlayer() : _player = AudioPlayer();
+  VoicePromptPlayer();
 
-  final AudioPlayer _player;
+  AudioPlayer? _player;
   bool _busy = false;
   static Future<void>? _sessionReady;
+
+  /// Widget tests have no audio plugin channels; set true to no-op playback.
+  @visibleForTesting
+  static bool skipPlaybackForTests = false;
+
+  AudioPlayer get _audio {
+    return _player ??= AudioPlayer();
+  }
 
   /// Configure iOS/Android audio session once so word playback is audible
   /// even when the sim/device silent switch or prior mic use would mute it.
   static Future<void> ensurePlaybackSession() {
+    if (skipPlaybackForTests) return Future<void>.value();
     return _sessionReady ??= () async {
       try {
         final session = await AudioSession.instance;
@@ -46,6 +55,7 @@ class VoicePromptPlayer {
     String? relativePath, {
     String? fallback,
   }) async {
+    if (skipPlaybackForTests) return;
     final candidates = <String>[
       ...resolveCandidates(relativePath),
       ...resolveCandidates(fallback),
@@ -54,7 +64,7 @@ class VoicePromptPlayer {
     await ensurePlaybackSession();
     if (_busy) {
       try {
-        await _player.stop();
+        await _audio.stop();
       } catch (_) {}
     }
     _busy = true;
@@ -62,8 +72,8 @@ class VoicePromptPlayer {
       Object? lastError;
       for (final assetPath in candidates) {
         try {
-          await _player.setAsset(assetPath);
-          await _player.play();
+          await _audio.setAsset(assetPath);
+          await _audio.play();
           return;
         } catch (e) {
           lastError = e;
@@ -75,5 +85,10 @@ class VoicePromptPlayer {
     }
   }
 
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() async {
+    final player = _player;
+    _player = null;
+    if (player == null) return;
+    await player.dispose();
+  }
 }

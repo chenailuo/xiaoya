@@ -1,6 +1,6 @@
 {
   "packId": "l0_base",
-  "version": 1,
+  "version": 2,
   "strategy": "fixed_sequence_alphabet_interleaved",
   "sequence": [
     {
@@ -92,6 +92,31 @@
       "index": 18,
       "lessonId": "u_farm_l5",
       "unitId": "u_farm"
+    },
+    {
+      "index": 19,
+      "lessonId": "u_fruits_l1",
+      "unitId": "u_fruits"
+    },
+    {
+      "index": 20,
+      "lessonId": "u_fruits_l2",
+      "unitId": "u_fruits"
+    },
+    {
+      "index": 21,
+      "lessonId": "u_fruits_l3",
+      "unitId": "u_fruits"
+    },
+    {
+      "index": 22,
+      "lessonId": "u_fruits_l4",
+      "unitId": "u_fruits"
+    },
+    {
+      "index": 23,
+      "lessonId": "u_fruits_l5",
+      "unitId": "u_fruits"
     }
   ]
 }

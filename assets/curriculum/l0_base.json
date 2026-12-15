@@ -1,6 +1,6 @@
 {
   "packId": "l0_base",
-  "version": 1,
+  "version": 2,
   "displayName": "小芽 L0",
   "localeDefault": "en-US",
   "parentLocale": "zh-CN",
@@ -41,6 +41,11 @@
       "id": "stk_farm",
       "image": "images/stickers/stk_farm.webp",
       "unlockAfterLesson": "u_farm_l5"
+    },
+    {
+      "id": "stk_fruits",
+      "image": "images/stickers/stk_fruits.webp",
+      "unlockAfterLesson": "u_fruits_l5"
     }
   ],
   "units": [
@@ -1601,6 +1606,437 @@
               "type": "reward",
               "stars": 1,
               "sticker": "stk_farm",
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "u_fruits",
+      "type": "vocabulary",
+      "title": "Fruits",
+      "titleZh": "水果",
+      "icon": "images/units/u_fruits.webp",
+      "lessons": [
+        {
+          "lessonId": "u_fruits_l1",
+          "order": 1,
+          "kind": "new_word",
+          "titleEn": "banana, grape",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_fruits_l1_intro.mp3",
+              "image": "images/units/u_fruits.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "banana",
+                  "en": "banana",
+                  "zh": "香蕉",
+                  "image": "images/words/banana.webp",
+                  "audio": "audio/words/banana.mp3"
+                },
+                {
+                  "id": "grape",
+                  "en": "grape",
+                  "zh": "葡萄",
+                  "image": "images/words/grape.webp",
+                  "audio": "audio/words/grape.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "banana",
+                  "image": "images/words/banana.webp",
+                  "audio": "audio/words/banana.mp3"
+                },
+                {
+                  "en": "grape",
+                  "image": "images/words/grape.webp",
+                  "audio": "audio/words/grape.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_fruits.webp",
+                "promptAudio": "audio/prompts/find_banana.mp3",
+                "promptVoiceText": "Find the banana!",
+                "targets": [
+                  {
+                    "answer": "banana",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "banana",
+                    "image": "images/words/banana.webp",
+                    "audio": "audio/words/banana.mp3"
+                  },
+                  {
+                    "id": "grape",
+                    "image": "images/words/grape.webp",
+                    "audio": "audio/words/grape.mp3"
+                  },
+                  {
+                    "id": "strawberry",
+                    "image": "images/words/strawberry.webp",
+                    "audio": "audio/words/strawberry.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_fruits_l2",
+          "order": 2,
+          "kind": "new_word",
+          "titleEn": "strawberry, watermelon",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_fruits_l2_intro.mp3",
+              "image": "images/units/u_fruits.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "strawberry",
+                  "en": "strawberry",
+                  "zh": "草莓",
+                  "image": "images/words/strawberry.webp",
+                  "audio": "audio/words/strawberry.mp3"
+                },
+                {
+                  "id": "watermelon",
+                  "en": "watermelon",
+                  "zh": "西瓜",
+                  "image": "images/words/watermelon.webp",
+                  "audio": "audio/words/watermelon.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "strawberry",
+                  "image": "images/words/strawberry.webp",
+                  "audio": "audio/words/strawberry.mp3"
+                },
+                {
+                  "en": "watermelon",
+                  "image": "images/words/watermelon.webp",
+                  "audio": "audio/words/watermelon.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "strawberry",
+                    "image": "images/words/strawberry.webp",
+                    "audio": "audio/words/strawberry.mp3"
+                  },
+                  {
+                    "id": "watermelon",
+                    "image": "images/words/watermelon.webp",
+                    "audio": "audio/words/watermelon.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_fruits_l3",
+          "order": 3,
+          "kind": "new_word",
+          "titleEn": "pear, peach",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_fruits_l3_intro.mp3",
+              "image": "images/units/u_fruits.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "pear",
+                  "en": "pear",
+                  "zh": "梨",
+                  "image": "images/words/pear.webp",
+                  "audio": "audio/words/pear.mp3"
+                },
+                {
+                  "id": "peach",
+                  "en": "peach",
+                  "zh": "桃子",
+                  "image": "images/words/peach.webp",
+                  "audio": "audio/words/peach.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "pear",
+                  "image": "images/words/pear.webp",
+                  "audio": "audio/words/pear.mp3"
+                },
+                {
+                  "en": "peach",
+                  "image": "images/words/peach.webp",
+                  "audio": "audio/words/peach.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "match_pairs",
+              "config": {
+                "left": [
+                  {
+                    "id": "pear",
+                    "image": "images/words/pear.webp"
+                  },
+                  {
+                    "id": "peach",
+                    "image": "images/words/peach.webp"
+                  }
+                ],
+                "right": [
+                  {
+                    "id": "pear",
+                    "audio": "audio/words/pear.mp3"
+                  },
+                  {
+                    "id": "peach",
+                    "audio": "audio/words/peach.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/match_pairs.mp3",
+                "promptVoiceText": "Match the picture!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_fruits_l4",
+          "order": 4,
+          "kind": "new_word",
+          "titleEn": "lemon, cherry",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_fruits_l4_intro.mp3",
+              "image": "images/units/u_fruits.webp",
+              "voiceText": "Let's learn!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "lemon",
+                  "en": "lemon",
+                  "zh": "柠檬",
+                  "image": "images/words/lemon.webp",
+                  "audio": "audio/words/lemon.mp3"
+                },
+                {
+                  "id": "cherry",
+                  "en": "cherry",
+                  "zh": "樱桃",
+                  "image": "images/words/cherry.webp",
+                  "audio": "audio/words/cherry.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "lemon",
+                  "image": "images/words/lemon.webp",
+                  "audio": "audio/words/lemon.mp3"
+                },
+                {
+                  "en": "cherry",
+                  "image": "images/words/cherry.webp",
+                  "audio": "audio/words/cherry.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "find_object",
+              "config": {
+                "scene": "images/scenes/scene_fruits.webp",
+                "promptAudio": "audio/prompts/find_lemon.mp3",
+                "promptVoiceText": "Find the lemon!",
+                "targets": [
+                  {
+                    "answer": "lemon",
+                    "rect": [
+                      0.35,
+                      0.3,
+                      0.65,
+                      0.7
+                    ]
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "lemon",
+                    "image": "images/words/lemon.webp",
+                    "audio": "audio/words/lemon.mp3"
+                  },
+                  {
+                    "id": "cherry",
+                    "image": "images/words/cherry.webp",
+                    "audio": "audio/words/cherry.mp3"
+                  },
+                  {
+                    "id": "banana",
+                    "image": "images/words/banana.webp",
+                    "audio": "audio/words/banana.mp3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": null,
+              "encourageAudio": "audio/rewards/great_job.mp3",
+              "encourageVoiceText": "Great job!",
+              "encourageCanPic": false
+            }
+          ]
+        },
+        {
+          "lessonId": "u_fruits_l5",
+          "order": 5,
+          "kind": "review",
+          "titleEn": "lemon, cherry",
+          "steps": [
+            {
+              "type": "intro",
+              "audio": "audio/prompts/u_fruits_l5_intro.mp3",
+              "image": "images/units/u_fruits.webp",
+              "voiceText": "Let's play again!"
+            },
+            {
+              "type": "word",
+              "words": [
+                {
+                  "id": "lemon",
+                  "en": "lemon",
+                  "zh": "柠檬",
+                  "image": "images/words/lemon.webp",
+                  "audio": "audio/words/lemon.mp3"
+                },
+                {
+                  "id": "cherry",
+                  "en": "cherry",
+                  "zh": "樱桃",
+                  "image": "images/words/cherry.webp",
+                  "audio": "audio/words/cherry.mp3"
+                }
+              ]
+            },
+            {
+              "type": "read_aloud",
+              "targets": [
+                {
+                  "en": "lemon",
+                  "image": "images/words/lemon.webp",
+                  "audio": "audio/words/lemon.mp3"
+                },
+                {
+                  "en": "cherry",
+                  "image": "images/words/cherry.webp",
+                  "audio": "audio/words/cherry.mp3"
+                }
+              ]
+            },
+            {
+              "type": "game",
+              "gameType": "flip_cards",
+              "config": {
+                "pairs": [
+                  {
+                    "id": "lemon",
+                    "image": "images/words/lemon.webp",
+                    "audio": "audio/words/lemon.mp3"
+                  },
+                  {
+                    "id": "cherry",
+                    "image": "images/words/cherry.webp",
+                    "audio": "audio/words/cherry.mp3"
+                  }
+                ],
+                "promptAudio": "audio/prompts/flip_match.mp3",
+                "promptVoiceText": "Tap and listen!"
+              }
+            },
+            {
+              "type": "reward",
+              "stars": 1,
+              "sticker": "stk_fruits",
               "encourageAudio": "audio/rewards/great_job.mp3",
               "encourageVoiceText": "Great job!",
               "encourageCanPic": false

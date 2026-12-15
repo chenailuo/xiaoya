@@ -5,6 +5,7 @@ abstract final class ThemePreview {
     'u_a1': ['🅰️', '🅱️', '©️', '🔤', '✨', '🐥'],
     'u_colors': ['🔴', '🔵', '🟡', '🟢', '🟣', '⚫️'],
     'u_farm': ['🐱', '🐶', '🐮', '🦆', '🐷', '🐑'],
+    'u_fruits': ['🍌', '🍇', '🍓', '🍉', '🍐', '🍑'],
   };
 
   static const Map<String, String> blurb = {
@@ -12,5 +13,6 @@ abstract final class ThemePreview {
     'u_a1': 'A–H',
     'u_colors': '9 colors',
     'u_farm': '8 animals',
+    'u_fruits': '8 fruits',
   };
 }

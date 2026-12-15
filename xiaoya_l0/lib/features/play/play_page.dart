@@ -58,7 +58,7 @@ class PlayPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '四个主题 · 学完就能再玩',
+                        '五个主题 · 点开就能玩',
                         style: AppFonts.parent(
                           color: AppColors.ink500,
                           fontSize: 13,

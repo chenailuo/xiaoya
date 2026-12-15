@@ -62,10 +62,8 @@ class PlanEngine {
       // Replay first lesson when unit fully done.
       playLessonId ??= unit.lessons.isEmpty ? null : unit.lessons.first.lessonId;
       final isCurrent = next?.unitId == unit.unitId;
-      final priorDone = pack.units
-          .takeWhile((u) => u.unitId != unit.unitId)
-          .every((u) => u.lessons.every((l) => done.contains(l.lessonId)));
-      final unlocked = isCurrent || completed > 0 || priorDone;
+      // Theme wall stays fully browsable so kids see (and can tap) every theme;
+      // the "今日" CTA still follows the fixed lesson sequence via nextLessonId.
       unitProgress.add(
         UnitProgress(
           unitId: unit.unitId,
@@ -73,9 +71,9 @@ class PlanEngine {
           icon: unit.icon,
           totalLessons: total,
           completedLessons: completed,
-          unlocked: unlocked,
+          unlocked: true,
           isCurrent: isCurrent,
-          playLessonId: unlocked ? playLessonId : null,
+          playLessonId: playLessonId,
         ),
       );
     }

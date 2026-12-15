@@ -53,6 +53,16 @@ FARM = [
     word("chicken", "鸡", "farm"),
     word("horse", "马", "farm"),
 ]
+FRUITS = [
+    word("banana", "香蕉", "fruits"),
+    word("grape", "葡萄", "fruits"),
+    word("strawberry", "草莓", "fruits"),
+    word("watermelon", "西瓜", "fruits"),
+    word("pear", "梨", "fruits"),
+    word("peach", "桃子", "fruits"),
+    word("lemon", "柠檬", "fruits"),
+    word("cherry", "樱桃", "fruits"),
+]
 EXTRA = [
     word("apple", "苹果", "a1"),
     word("ball", "球", "a1"),
@@ -314,11 +324,18 @@ def main() -> None:
         "stk_farm",
         ["find_object", "flip_cards", "match_pairs", "find_object", "flip_cards"],
     )
+    fruit_lessons = make_vocab_lessons(
+        "u_fruits",
+        FRUITS,
+        "images/scenes/scene_fruits.webp",
+        "stk_fruits",
+        ["find_object", "flip_cards", "match_pairs", "find_object", "flip_cards"],
+    )
     a1_lessons = make_a1_lessons()
 
     pack = {
         "packId": "l0_base",
-        "version": 1,
+        "version": 2,
         "displayName": "小芽 L0",
         "localeDefault": "en-US",
         "parentLocale": "zh-CN",
@@ -352,6 +369,11 @@ def main() -> None:
                 "id": "stk_farm",
                 "image": "images/stickers/stk_farm.webp",
                 "unlockAfterLesson": "u_farm_l5",
+            },
+            {
+                "id": "stk_fruits",
+                "image": "images/stickers/stk_fruits.webp",
+                "unlockAfterLesson": "u_fruits_l5",
             },
         ],
         "units": [
@@ -387,6 +409,14 @@ def main() -> None:
                 "icon": "images/units/u_farm.webp",
                 "lessons": farm_lessons,
             },
+            {
+                "unitId": "u_fruits",
+                "type": "vocabulary",
+                "title": "Fruits",
+                "titleZh": "水果",
+                "icon": "images/units/u_fruits.webp",
+                "lessons": fruit_lessons,
+            },
         ],
     }
 
@@ -399,10 +429,12 @@ def main() -> None:
         order.append({"lessonId": les["lessonId"], "unitId": "u_colors"})
     for les in farm_lessons:
         order.append({"lessonId": les["lessonId"], "unitId": "u_farm"})
+    for les in fruit_lessons:
+        order.append({"lessonId": les["lessonId"], "unitId": "u_fruits"})
 
     lesson_order = {
         "packId": "l0_base",
-        "version": 1,
+        "version": 2,
         "strategy": "fixed_sequence_alphabet_interleaved",
         "sequence": [{"index": i + 1, **item} for i, item in enumerate(order)],
     }
@@ -442,7 +474,7 @@ def main() -> None:
         )
 
     seen: set[str] = set()
-    for w in BODY + COLORS + FARM + EXTRA:
+    for w in BODY + COLORS + FARM + FRUITS + EXTRA:
         if w["id"] in seen:
             continue
         seen.add(w["id"])
@@ -469,7 +501,7 @@ def main() -> None:
     ]:
         add_utt(uid, text, path, cat)
 
-    for w in BODY + COLORS + FARM:
+    for w in BODY + COLORS + FARM + FRUITS:
         add_utt(
             f"find_{w['id']}",
             f"Find the {w['en']}!",
