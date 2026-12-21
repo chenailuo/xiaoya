@@ -16,7 +16,10 @@ import '../../widgets/safe_asset_image.dart';
 import '../../widgets/stage_dots.dart';
 
 class TodayHomePage extends ConsumerStatefulWidget {
-  const TodayHomePage({super.key});
+  const TodayHomePage({super.key, this.initialUnitId});
+
+  /// Optional unit to open first (deep link / simulator screenshots).
+  final String? initialUnitId;
 
   @override
   ConsumerState<TodayHomePage> createState() => _TodayHomePageState();
@@ -24,6 +27,25 @@ class TodayHomePage extends ConsumerStatefulWidget {
 
 class _TodayHomePageState extends ConsumerState<TodayHomePage> {
   String? _selectedUnitId;
+  String? _appliedRouteUnit;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedUnitId = widget.initialUnitId;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final routeUnit = GoRouterState.of(context).uri.queryParameters['unit'];
+    if (routeUnit != null &&
+        routeUnit.isNotEmpty &&
+        routeUnit != _appliedRouteUnit) {
+      _appliedRouteUnit = routeUnit;
+      _selectedUnitId = routeUnit;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

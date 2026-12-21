@@ -1,0 +1,431 @@
+{
+  "unitId": "u_food",
+  "type": "vocabulary",
+  "title": "Food",
+  "titleZh": "食物",
+  "icon": "images/units/u_food.jpg",
+  "lessons": [
+    {
+      "lessonId": "u_food_l1",
+      "order": 1,
+      "kind": "new_word",
+      "titleEn": "milk, bread",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_food_l1_intro.mp3",
+          "image": "images/units/u_food.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "milk",
+              "en": "milk",
+              "zh": "牛奶",
+              "image": "images/words/milk.jpg",
+              "audio": "audio/words/milk.mp3"
+            },
+            {
+              "id": "bread",
+              "en": "bread",
+              "zh": "面包",
+              "image": "images/words/bread.jpg",
+              "audio": "audio/words/bread.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "milk",
+              "image": "images/words/milk.jpg",
+              "audio": "audio/words/milk.mp3"
+            },
+            {
+              "en": "bread",
+              "image": "images/words/bread.jpg",
+              "audio": "audio/words/bread.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_food.webp",
+            "promptAudio": "audio/prompts/find_milk.mp3",
+            "promptVoiceText": "Find the milk!",
+            "targets": [
+              {
+                "answer": "milk",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "milk",
+                "image": "images/words/milk.jpg",
+                "audio": "audio/words/milk.mp3"
+              },
+              {
+                "id": "bread",
+                "image": "images/words/bread.jpg",
+                "audio": "audio/words/bread.mp3"
+              },
+              {
+                "id": "rice",
+                "image": "images/words/rice.jpg",
+                "audio": "audio/words/rice.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_food_l2",
+      "order": 2,
+      "kind": "new_word",
+      "titleEn": "rice, cake",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_food_l2_intro.mp3",
+          "image": "images/units/u_food.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "rice",
+              "en": "rice",
+              "zh": "米饭",
+              "image": "images/words/rice.jpg",
+              "audio": "audio/words/rice.mp3"
+            },
+            {
+              "id": "cake",
+              "en": "cake",
+              "zh": "蛋糕",
+              "image": "images/words/cake.jpg",
+              "audio": "audio/words/cake.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "rice",
+              "image": "images/words/rice.jpg",
+              "audio": "audio/words/rice.mp3"
+            },
+            {
+              "en": "cake",
+              "image": "images/words/cake.jpg",
+              "audio": "audio/words/cake.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "rice",
+                "image": "images/words/rice.jpg",
+                "audio": "audio/words/rice.mp3"
+              },
+              {
+                "id": "cake",
+                "image": "images/words/cake.jpg",
+                "audio": "audio/words/cake.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_food_l3",
+      "order": 3,
+      "kind": "new_word",
+      "titleEn": "juice, cookie",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_food_l3_intro.mp3",
+          "image": "images/units/u_food.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "juice",
+              "en": "juice",
+              "zh": "果汁",
+              "image": "images/words/juice.jpg",
+              "audio": "audio/words/juice.mp3"
+            },
+            {
+              "id": "cookie",
+              "en": "cookie",
+              "zh": "饼干",
+              "image": "images/words/cookie.jpg",
+              "audio": "audio/words/cookie.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "juice",
+              "image": "images/words/juice.jpg",
+              "audio": "audio/words/juice.mp3"
+            },
+            {
+              "en": "cookie",
+              "image": "images/words/cookie.jpg",
+              "audio": "audio/words/cookie.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "match_pairs",
+          "config": {
+            "left": [
+              {
+                "id": "juice",
+                "image": "images/words/juice.jpg"
+              },
+              {
+                "id": "cookie",
+                "image": "images/words/cookie.jpg"
+              }
+            ],
+            "right": [
+              {
+                "id": "juice",
+                "audio": "audio/words/juice.mp3"
+              },
+              {
+                "id": "cookie",
+                "audio": "audio/words/cookie.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/match_pairs.mp3",
+            "promptVoiceText": "Match the picture!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_food_l4",
+      "order": 4,
+      "kind": "new_word",
+      "titleEn": "cheese, water",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_food_l4_intro.mp3",
+          "image": "images/units/u_food.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "cheese",
+              "en": "cheese",
+              "zh": "奶酪",
+              "image": "images/words/cheese.jpg",
+              "audio": "audio/words/cheese.mp3"
+            },
+            {
+              "id": "water",
+              "en": "water",
+              "zh": "水",
+              "image": "images/words/water.jpg",
+              "audio": "audio/words/water.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "cheese",
+              "image": "images/words/cheese.jpg",
+              "audio": "audio/words/cheese.mp3"
+            },
+            {
+              "en": "water",
+              "image": "images/words/water.jpg",
+              "audio": "audio/words/water.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_food.webp",
+            "promptAudio": "audio/prompts/find_cheese.mp3",
+            "promptVoiceText": "Find the cheese!",
+            "targets": [
+              {
+                "answer": "cheese",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "cheese",
+                "image": "images/words/cheese.jpg",
+                "audio": "audio/words/cheese.mp3"
+              },
+              {
+                "id": "water",
+                "image": "images/words/water.jpg",
+                "audio": "audio/words/water.mp3"
+              },
+              {
+                "id": "milk",
+                "image": "images/words/milk.jpg",
+                "audio": "audio/words/milk.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_food_l5",
+      "order": 5,
+      "kind": "review",
+      "titleEn": "cheese, water",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_food_l5_intro.mp3",
+          "image": "images/units/u_food.jpg",
+          "voiceText": "Let's play again!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "cheese",
+              "en": "cheese",
+              "zh": "奶酪",
+              "image": "images/words/cheese.jpg",
+              "audio": "audio/words/cheese.mp3"
+            },
+            {
+              "id": "water",
+              "en": "water",
+              "zh": "水",
+              "image": "images/words/water.jpg",
+              "audio": "audio/words/water.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "cheese",
+              "image": "images/words/cheese.jpg",
+              "audio": "audio/words/cheese.mp3"
+            },
+            {
+              "en": "water",
+              "image": "images/words/water.jpg",
+              "audio": "audio/words/water.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "cheese",
+                "image": "images/words/cheese.jpg",
+                "audio": "audio/words/cheese.mp3"
+              },
+              {
+                "id": "water",
+                "image": "images/words/water.jpg",
+                "audio": "audio/words/water.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_food",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    }
+  ]
+}

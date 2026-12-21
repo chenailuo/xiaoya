@@ -29,7 +29,9 @@ GoRouter createAppRouter() {
               GoRoute(
                 name: 'today',
                 path: '/today',
-                builder: (context, _) => const TodayHomePage(),
+                builder: (context, state) => TodayHomePage(
+                  initialUnitId: state.uri.queryParameters['unit'],
+                ),
               ),
             ],
           ),

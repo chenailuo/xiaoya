@@ -1,6 +1,6 @@
 {
   "packId": "l0_base",
-  "version": 2,
+  "version": 3,
   "strategy": "fixed_sequence_alphabet_interleaved",
   "sequence": [
     {
@@ -117,6 +117,81 @@
       "index": 23,
       "lessonId": "u_fruits_l5",
       "unitId": "u_fruits"
+    },
+    {
+      "lessonId": "u_food_l1",
+      "unitId": "u_food",
+      "index": 24
+    },
+    {
+      "lessonId": "u_food_l2",
+      "unitId": "u_food",
+      "index": 25
+    },
+    {
+      "lessonId": "u_food_l3",
+      "unitId": "u_food",
+      "index": 26
+    },
+    {
+      "lessonId": "u_food_l4",
+      "unitId": "u_food",
+      "index": 27
+    },
+    {
+      "lessonId": "u_food_l5",
+      "unitId": "u_food",
+      "index": 28
+    },
+    {
+      "lessonId": "u_clothes_l1",
+      "unitId": "u_clothes",
+      "index": 29
+    },
+    {
+      "lessonId": "u_clothes_l2",
+      "unitId": "u_clothes",
+      "index": 30
+    },
+    {
+      "lessonId": "u_clothes_l3",
+      "unitId": "u_clothes",
+      "index": 31
+    },
+    {
+      "lessonId": "u_clothes_l4",
+      "unitId": "u_clothes",
+      "index": 32
+    },
+    {
+      "lessonId": "u_clothes_l5",
+      "unitId": "u_clothes",
+      "index": 33
+    },
+    {
+      "lessonId": "u_transport_l1",
+      "unitId": "u_transport",
+      "index": 34
+    },
+    {
+      "lessonId": "u_transport_l2",
+      "unitId": "u_transport",
+      "index": 35
+    },
+    {
+      "lessonId": "u_transport_l3",
+      "unitId": "u_transport",
+      "index": 36
+    },
+    {
+      "lessonId": "u_transport_l4",
+      "unitId": "u_transport",
+      "index": 37
+    },
+    {
+      "lessonId": "u_transport_l5",
+      "unitId": "u_transport",
+      "index": 38
     }
   ]
 }

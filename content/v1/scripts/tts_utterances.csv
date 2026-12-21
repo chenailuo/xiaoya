@@ -112,3 +112,48 @@ u_fruits_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l2_
 u_fruits_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l3_intro.mp3,intro,u_fruits_l3
 u_fruits_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l4_intro.mp3,intro,u_fruits_l4
 u_fruits_l5_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_fruits_l5_intro.mp3,intro,u_fruits_l5
+w_milk,milk,en-US-JennyNeural,-15%,audio/words/milk.mp3,word,
+w_bread,bread,en-US-JennyNeural,-15%,audio/words/bread.mp3,word,
+w_rice,rice,en-US-JennyNeural,-15%,audio/words/rice.mp3,word,
+w_cake,cake,en-US-JennyNeural,-15%,audio/words/cake.mp3,word,
+w_juice,juice,en-US-JennyNeural,-15%,audio/words/juice.mp3,word,
+w_cookie,cookie,en-US-JennyNeural,-15%,audio/words/cookie.mp3,word,
+w_cheese,cheese,en-US-JennyNeural,-15%,audio/words/cheese.mp3,word,
+w_water,water,en-US-JennyNeural,-15%,audio/words/water.mp3,word,
+w_hat,hat,en-US-JennyNeural,-15%,audio/words/hat.mp3,word,
+w_shoe,shoe,en-US-JennyNeural,-15%,audio/words/shoe.mp3,word,
+w_shirt,shirt,en-US-JennyNeural,-15%,audio/words/shirt.mp3,word,
+w_pants,pants,en-US-JennyNeural,-15%,audio/words/pants.mp3,word,
+w_sock,sock,en-US-JennyNeural,-15%,audio/words/sock.mp3,word,
+w_coat,coat,en-US-JennyNeural,-15%,audio/words/coat.mp3,word,
+w_dress,dress,en-US-JennyNeural,-15%,audio/words/dress.mp3,word,
+w_scarf,scarf,en-US-JennyNeural,-15%,audio/words/scarf.mp3,word,
+w_car,car,en-US-JennyNeural,-15%,audio/words/car.mp3,word,
+w_bus,bus,en-US-JennyNeural,-15%,audio/words/bus.mp3,word,
+w_bike,bike,en-US-JennyNeural,-15%,audio/words/bike.mp3,word,
+w_train,train,en-US-JennyNeural,-15%,audio/words/train.mp3,word,
+w_boat,boat,en-US-JennyNeural,-15%,audio/words/boat.mp3,word,
+w_plane,plane,en-US-JennyNeural,-15%,audio/words/plane.mp3,word,
+w_truck,truck,en-US-JennyNeural,-15%,audio/words/truck.mp3,word,
+w_taxi,taxi,en-US-JennyNeural,-15%,audio/words/taxi.mp3,word,
+find_milk,Find the milk!,en-US-JennyNeural,-15%,audio/prompts/find_milk.mp3,prompt,
+find_cheese,Find the cheese!,en-US-JennyNeural,-15%,audio/prompts/find_cheese.mp3,prompt,
+find_hat,Find the hat!,en-US-JennyNeural,-15%,audio/prompts/find_hat.mp3,prompt,
+find_dress,Find the dress!,en-US-JennyNeural,-15%,audio/prompts/find_dress.mp3,prompt,
+find_car,Find the car!,en-US-JennyNeural,-15%,audio/prompts/find_car.mp3,prompt,
+find_truck,Find the truck!,en-US-JennyNeural,-15%,audio/prompts/find_truck.mp3,prompt,
+u_food_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_food_l1_intro.mp3,intro,u_food_l1
+u_food_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_food_l2_intro.mp3,intro,u_food_l2
+u_food_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_food_l3_intro.mp3,intro,u_food_l3
+u_food_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_food_l4_intro.mp3,intro,u_food_l4
+u_food_l5_intro,Let's play again!,en-US-JennyNeural,-15%,audio/prompts/u_food_l5_intro.mp3,intro,u_food_l5
+u_clothes_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_clothes_l1_intro.mp3,intro,u_clothes_l1
+u_clothes_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_clothes_l2_intro.mp3,intro,u_clothes_l2
+u_clothes_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_clothes_l3_intro.mp3,intro,u_clothes_l3
+u_clothes_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_clothes_l4_intro.mp3,intro,u_clothes_l4
+u_clothes_l5_intro,Let's play again!,en-US-JennyNeural,-15%,audio/prompts/u_clothes_l5_intro.mp3,intro,u_clothes_l5
+u_transport_l1_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_transport_l1_intro.mp3,intro,u_transport_l1
+u_transport_l2_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_transport_l2_intro.mp3,intro,u_transport_l2
+u_transport_l3_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_transport_l3_intro.mp3,intro,u_transport_l3
+u_transport_l4_intro,Let's learn!,en-US-JennyNeural,-15%,audio/prompts/u_transport_l4_intro.mp3,intro,u_transport_l4
+u_transport_l5_intro,Let's play again!,en-US-JennyNeural,-15%,audio/prompts/u_transport_l5_intro.mp3,intro,u_transport_l5

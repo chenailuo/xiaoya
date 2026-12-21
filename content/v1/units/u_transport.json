@@ -1,0 +1,431 @@
+{
+  "unitId": "u_transport",
+  "type": "vocabulary",
+  "title": "Transport",
+  "titleZh": "交通",
+  "icon": "images/units/u_transport.jpg",
+  "lessons": [
+    {
+      "lessonId": "u_transport_l1",
+      "order": 1,
+      "kind": "new_word",
+      "titleEn": "car, bus",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_transport_l1_intro.mp3",
+          "image": "images/units/u_transport.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "car",
+              "en": "car",
+              "zh": "小汽车",
+              "image": "images/words/car.jpg",
+              "audio": "audio/words/car.mp3"
+            },
+            {
+              "id": "bus",
+              "en": "bus",
+              "zh": "公交车",
+              "image": "images/words/bus.jpg",
+              "audio": "audio/words/bus.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "car",
+              "image": "images/words/car.jpg",
+              "audio": "audio/words/car.mp3"
+            },
+            {
+              "en": "bus",
+              "image": "images/words/bus.jpg",
+              "audio": "audio/words/bus.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_transport.webp",
+            "promptAudio": "audio/prompts/find_car.mp3",
+            "promptVoiceText": "Find the car!",
+            "targets": [
+              {
+                "answer": "car",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "car",
+                "image": "images/words/car.jpg",
+                "audio": "audio/words/car.mp3"
+              },
+              {
+                "id": "bus",
+                "image": "images/words/bus.jpg",
+                "audio": "audio/words/bus.mp3"
+              },
+              {
+                "id": "bike",
+                "image": "images/words/bike.jpg",
+                "audio": "audio/words/bike.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_transport_l2",
+      "order": 2,
+      "kind": "new_word",
+      "titleEn": "bike, train",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_transport_l2_intro.mp3",
+          "image": "images/units/u_transport.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "bike",
+              "en": "bike",
+              "zh": "自行车",
+              "image": "images/words/bike.jpg",
+              "audio": "audio/words/bike.mp3"
+            },
+            {
+              "id": "train",
+              "en": "train",
+              "zh": "火车",
+              "image": "images/words/train.jpg",
+              "audio": "audio/words/train.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "bike",
+              "image": "images/words/bike.jpg",
+              "audio": "audio/words/bike.mp3"
+            },
+            {
+              "en": "train",
+              "image": "images/words/train.jpg",
+              "audio": "audio/words/train.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "bike",
+                "image": "images/words/bike.jpg",
+                "audio": "audio/words/bike.mp3"
+              },
+              {
+                "id": "train",
+                "image": "images/words/train.jpg",
+                "audio": "audio/words/train.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_transport_l3",
+      "order": 3,
+      "kind": "new_word",
+      "titleEn": "boat, plane",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_transport_l3_intro.mp3",
+          "image": "images/units/u_transport.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "boat",
+              "en": "boat",
+              "zh": "小船",
+              "image": "images/words/boat.jpg",
+              "audio": "audio/words/boat.mp3"
+            },
+            {
+              "id": "plane",
+              "en": "plane",
+              "zh": "飞机",
+              "image": "images/words/plane.jpg",
+              "audio": "audio/words/plane.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "boat",
+              "image": "images/words/boat.jpg",
+              "audio": "audio/words/boat.mp3"
+            },
+            {
+              "en": "plane",
+              "image": "images/words/plane.jpg",
+              "audio": "audio/words/plane.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "match_pairs",
+          "config": {
+            "left": [
+              {
+                "id": "boat",
+                "image": "images/words/boat.jpg"
+              },
+              {
+                "id": "plane",
+                "image": "images/words/plane.jpg"
+              }
+            ],
+            "right": [
+              {
+                "id": "boat",
+                "audio": "audio/words/boat.mp3"
+              },
+              {
+                "id": "plane",
+                "audio": "audio/words/plane.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/match_pairs.mp3",
+            "promptVoiceText": "Match the picture!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_transport_l4",
+      "order": 4,
+      "kind": "new_word",
+      "titleEn": "truck, taxi",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_transport_l4_intro.mp3",
+          "image": "images/units/u_transport.jpg",
+          "voiceText": "Let's learn!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "truck",
+              "en": "truck",
+              "zh": "卡车",
+              "image": "images/words/truck.jpg",
+              "audio": "audio/words/truck.mp3"
+            },
+            {
+              "id": "taxi",
+              "en": "taxi",
+              "zh": "出租车",
+              "image": "images/words/taxi.jpg",
+              "audio": "audio/words/taxi.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "truck",
+              "image": "images/words/truck.jpg",
+              "audio": "audio/words/truck.mp3"
+            },
+            {
+              "en": "taxi",
+              "image": "images/words/taxi.jpg",
+              "audio": "audio/words/taxi.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "find_object",
+          "config": {
+            "scene": "images/scenes/scene_transport.webp",
+            "promptAudio": "audio/prompts/find_truck.mp3",
+            "promptVoiceText": "Find the truck!",
+            "targets": [
+              {
+                "answer": "truck",
+                "rect": [
+                  0.35,
+                  0.3,
+                  0.65,
+                  0.7
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "truck",
+                "image": "images/words/truck.jpg",
+                "audio": "audio/words/truck.mp3"
+              },
+              {
+                "id": "taxi",
+                "image": "images/words/taxi.jpg",
+                "audio": "audio/words/taxi.mp3"
+              },
+              {
+                "id": "car",
+                "image": "images/words/car.jpg",
+                "audio": "audio/words/car.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": null,
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    },
+    {
+      "lessonId": "u_transport_l5",
+      "order": 5,
+      "kind": "review",
+      "titleEn": "truck, taxi",
+      "steps": [
+        {
+          "type": "intro",
+          "audio": "audio/prompts/u_transport_l5_intro.mp3",
+          "image": "images/units/u_transport.jpg",
+          "voiceText": "Let's play again!"
+        },
+        {
+          "type": "word",
+          "words": [
+            {
+              "id": "truck",
+              "en": "truck",
+              "zh": "卡车",
+              "image": "images/words/truck.jpg",
+              "audio": "audio/words/truck.mp3"
+            },
+            {
+              "id": "taxi",
+              "en": "taxi",
+              "zh": "出租车",
+              "image": "images/words/taxi.jpg",
+              "audio": "audio/words/taxi.mp3"
+            }
+          ]
+        },
+        {
+          "type": "read_aloud",
+          "targets": [
+            {
+              "en": "truck",
+              "image": "images/words/truck.jpg",
+              "audio": "audio/words/truck.mp3"
+            },
+            {
+              "en": "taxi",
+              "image": "images/words/taxi.jpg",
+              "audio": "audio/words/taxi.mp3"
+            }
+          ]
+        },
+        {
+          "type": "game",
+          "gameType": "flip_cards",
+          "config": {
+            "pairs": [
+              {
+                "id": "truck",
+                "image": "images/words/truck.jpg",
+                "audio": "audio/words/truck.mp3"
+              },
+              {
+                "id": "taxi",
+                "image": "images/words/taxi.jpg",
+                "audio": "audio/words/taxi.mp3"
+              }
+            ],
+            "promptAudio": "audio/prompts/flip_match.mp3",
+            "promptVoiceText": "Tap and listen!"
+          }
+        },
+        {
+          "type": "reward",
+          "stars": 1,
+          "sticker": "stk_transport",
+          "encourageAudio": "audio/rewards/great_job.mp3",
+          "encourageVoiceText": "Great job!",
+          "encourageCanPic": false
+        }
+      ]
+    }
+  ]
+}

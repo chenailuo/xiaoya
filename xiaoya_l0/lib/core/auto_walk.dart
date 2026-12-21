@@ -30,6 +30,13 @@ class AutoWalk {
 
     await pause(2200);
     await shot('sim-today');
+    await shot('ipad-new-themes-home');
+
+    for (final unitId in ['u_food', 'u_clothes', 'u_transport']) {
+      router.go('/today?unit=$unitId');
+      await pause(1800);
+      await shot('ipad-theme-$unitId');
+    }
 
     // Intro → word → speak (跟读) at least; then game + reward.
     const lessonId = 'u_body_l1';
