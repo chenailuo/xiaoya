@@ -91,7 +91,7 @@
         {
           "type": "reward",
           "stars": 1,
-          "sticker": null,
+          "sticker": "bear",
           "encourageAudio": "audio/rewards/great_job.mp3",
           "encourageVoiceText": "Great job!",
           "encourageCanPic": false
@@ -394,6 +394,11 @@
                 "id": "leg",
                 "image": "images/words/leg.webp",
                 "audio": "audio/words/leg.mp3"
+              },
+              {
+                "id": "hand",
+                "image": "images/words/hand.webp",
+                "audio": "audio/words/hand.mp3"
               }
             ],
             "promptAudio": "audio/prompts/flip_match.mp3",

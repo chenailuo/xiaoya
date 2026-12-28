@@ -4,14 +4,67 @@ import 'package:drift/drift.dart';
 
 import '../../core/date_keys.dart';
 import '../db/database.dart';
+import 'plan_engine.dart';
 
 class ProgressRepository {
   ProgressRepository(this.db);
   final AppDatabase db;
 
+  Future<void> recordChoice(String word, bool correct, bool helped) =>
+      db.customStatement(
+        '''
+ INSERT INTO listening(day,word,outcome,attempts) VALUES(?,?,?,1)
+ ON CONFLICT(day,word,outcome) DO UPDATE SET attempts=attempts+1
+ ''',
+        [
+          todayKey(),
+          word,
+          !correct
+              ? 'retry'
+              : helped
+              ? 'helped'
+              : 'alone',
+        ],
+      );
+
+  /// Include a word again only if the last week contains more assisted
+  /// choices than independent correct responses. Do not repeat endlessly.
+  Future<List<String>> reviewWords({String? date}) async {
+    final end = date ?? todayKey();
+    final rows = await db
+        .customSelect(
+          '''
+      SELECT word, SUM(CASE WHEN outcome='alone' THEN -2*attempts ELSE attempts END) AS score, MAX(day) AS recent
+      FROM listening WHERE day BETWEEN ? AND ? GROUP BY word
+      HAVING score>0 ORDER BY recent DESC,score DESC,word ASC
+      ''',
+          variables: [Variable(shiftDayKey(end, -6)), Variable(end)],
+        )
+        .get();
+    return rows.map((row) => row.read<String>('word')).toList();
+  }
+
+  Future<Map<String, List<String>>> listeningToday() async {
+    final rows = await db
+        .customSelect(
+          'SELECT word,outcome,attempts FROM listening WHERE day=? ORDER BY word',
+          variables: [Variable(todayKey())],
+        )
+        .get();
+    final result = <String, List<String>>{};
+    for (final row in rows) {
+      final group = row.read<String>('outcome');
+      (result[group] ??= []).add(
+        '${row.read<String>("word")} ×${row.read<int>("attempts")}',
+      );
+    }
+    return result;
+  }
+
   Future<int> starsTotal() async {
-    final row = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
-        .getSingle();
+    final row = await (db.select(
+      db.rewards,
+    )..where((t) => t.id.equals(1))).getSingle();
     return row.starsTotal;
   }
 
@@ -19,8 +72,7 @@ class ProgressRepository {
     return (db.select(db.rewards)..where((t) => t.id.equals(1))).watchSingle();
   }
 
-  Future<Profile> profile() =>
-      (db.select(db.profiles)..limit(1)).getSingle();
+  Future<Profile> profile() => (db.select(db.profiles)..limit(1)).getSingle();
 
   Stream<Profile> watchProfile() =>
       (db.select(db.profiles)..limit(1)).watchSingle();
@@ -45,6 +97,25 @@ class ProgressRepository {
     );
   }
 
+  Future<void> updatePreferences({
+    bool? video,
+    bool? microphone,
+    int? dailyLimit,
+  }) async {
+    final p = await profile();
+    await (db.update(db.profiles)..where((t) => t.id.equals(p.id))).write(
+      ProfilesCompanion(
+        localVideoEnabled: video == null ? const Value.absent() : Value(video),
+        readAloudEnabled: microphone == null
+            ? const Value.absent()
+            : Value(microphone),
+        dailySoftCapMinutes: dailyLimit == null
+            ? const Value.absent()
+            : Value(dailyLimit.clamp(5, 120)),
+      ),
+    );
+  }
+
   Future<void> setExternalVideoEnabled(bool enabled) async {
     final p = await profile();
     await (db.update(db.profiles)..where((t) => t.id.equals(p.id))).write(
@@ -62,7 +133,9 @@ class ProgressRepository {
     required int hour,
     required int minute,
   }) async {
-    await db.into(db.reminders).insertOnConflictUpdate(
+    await db
+        .into(db.reminders)
+        .insertOnConflictUpdate(
           RemindersCompanion.insert(
             weekday: Value(weekday),
             enabled: Value(enabled),
@@ -76,9 +149,9 @@ class ProgressRepository {
     required int hour,
     required int minute,
   }) async {
-    await db.update(db.reminders).write(
-          RemindersCompanion(hour: Value(hour), minute: Value(minute)),
-        );
+    await db
+        .update(db.reminders)
+        .write(RemindersCompanion(hour: Value(hour), minute: Value(minute)));
   }
 
   Future<Set<String>> completedLessonIds() async {
@@ -123,51 +196,72 @@ class ProgressRepository {
     );
   }
 
-  Future<void> placeStickerInGarden(String stickerId) async {
-    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
-        .getSingle();
+  Future<void> placeStickerInGarden(
+    String stickerId, {
+    double? x,
+    double? y,
+  }) => db.transaction(() async {
+    final reward = await (db.select(
+      db.rewards,
+    )..where((t) => t.id.equals(1))).getSingle();
     final stickers = decodeStickers(reward);
     if (!stickers.contains(stickerId)) return;
     final items = decodeGardenItems(reward);
     if (items.any((e) => e.id == stickerId)) return;
-    final n = items.length;
+    // Fill gaps left by returned stickers. Prefer an empty space close to
+    // the centre on the first placement, then keep a distance from neighbours.
+    final cells = [
+      for (int y = 0; y < 7; y++)
+        for (int x = 0; x < 7; x++) (.05 + .15 * x, .05 + .15 * y),
+    ];
+    double score((double, double) cell) {
+      if (items.isEmpty) return -(cell.$1 - .5).abs() - (cell.$2 - .5).abs();
+      return items
+          .map((item) {
+            final dx = item.x - cell.$1, dy = item.y - cell.$2;
+            return dx * dx + dy * dy;
+          })
+          .reduce((a, b) => a < b ? a : b);
+    }
+
+    final spot = cells.reduce((a, b) => score(a) >= score(b) ? a : b);
     items.add(
       GardenItem(
         id: stickerId,
-        x: 0.2 + (n % 4) * 0.18,
-        y: 0.25 + (n ~/ 4) * 0.28,
+        x: x?.clamp(0, 1) ?? spot.$1,
+        y: y?.clamp(0, 1) ?? spot.$2,
         scale: 1.0,
       ),
     );
     await saveGardenItems(items);
-  }
+  });
 
   Future<void> updateGardenItemPosition({
     required String stickerId,
     required double x,
     required double y,
-  }) async {
-    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
-        .getSingle();
+  }) => db.transaction(() async {
+    final reward = await (db.select(
+      db.rewards,
+    )..where((t) => t.id.equals(1))).getSingle();
     final items = decodeGardenItems(reward);
     final index = items.indexWhere((e) => e.id == stickerId);
     if (index < 0) return;
-    items[index] = items[index].copyWith(
-      x: x.clamp(0.05, 0.9),
-      y: y.clamp(0.05, 0.9),
-    );
+    items[index] = items[index].copyWith(x: x.clamp(0, 1), y: y.clamp(0, 1));
     await saveGardenItems(items);
-  }
+  });
 
   /// Pull a placed sticker back into the tray (kid-friendly recycle).
-  Future<void> removeStickerFromGarden(String stickerId) async {
-    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
-        .getSingle();
-    final items = decodeGardenItems(reward);
-    final next = items.where((e) => e.id != stickerId).toList();
-    if (next.length == items.length) return;
-    await saveGardenItems(next);
-  }
+  Future<void> removeStickerFromGarden(String stickerId) =>
+      db.transaction(() async {
+        final reward = await (db.select(
+          db.rewards,
+        )..where((t) => t.id.equals(1))).getSingle();
+        final items = decodeGardenItems(reward);
+        final next = items.where((e) => e.id != stickerId).toList();
+        if (next.length == items.length) return;
+        await saveGardenItems(next);
+      });
 
   Future<void> completeLesson({
     required String lessonId,
@@ -175,20 +269,29 @@ class ProgressRepository {
     required int stars,
     String? stickerId,
     int minutesSpent = 5,
-  }) async {
+  }) => db.transaction(() async {
+    final previous = await (db.select(
+      db.lessonProgress,
+    )..where((t) => t.lessonId.equals(lessonId))).getSingleOrNull();
+    final replay = previous?.status == 'completed';
     final now = DateTime.now();
-    await db.into(db.lessonProgress).insertOnConflictUpdate(
-          LessonProgressCompanion.insert(
-            lessonId: lessonId,
-            unitId: unitId,
-            status: const Value('completed'),
-            starsEarned: Value(stars),
-            completedAt: Value(now),
-          ),
-        );
+    if (!replay) {
+      await db
+          .into(db.lessonProgress)
+          .insertOnConflictUpdate(
+            LessonProgressCompanion.insert(
+              lessonId: lessonId,
+              unitId: unitId,
+              status: const Value('completed'),
+              starsEarned: Value(stars),
+              completedAt: Value(now),
+            ),
+          );
+    }
 
-    final reward = await (db.select(db.rewards)..where((t) => t.id.equals(1)))
-        .getSingle();
+    final reward = await (db.select(
+      db.rewards,
+    )..where((t) => t.id.equals(1))).getSingle();
     final stickers = decodeStickers(reward);
     if (stickerId != null && !stickers.contains(stickerId)) {
       stickers.add(stickerId);
@@ -204,7 +307,7 @@ class ProgressRepository {
 
     await (db.update(db.rewards)..where((t) => t.id.equals(1))).write(
       RewardsCompanion(
-        starsTotal: Value(reward.starsTotal + stars),
+        starsTotal: Value(reward.starsTotal + (replay ? 0 : stars)),
         stickersJson: Value(jsonEncode(stickers)),
         streakCurrent: Value(streak),
         streakBest: Value(best),
@@ -212,16 +315,20 @@ class ProgressRepository {
       ),
     );
 
-    final log = await (db.select(db.dailyLog)
-          ..where((t) => t.date.equals(today)))
-        .getSingleOrNull();
+    final log = await (db.select(
+      db.dailyLog,
+    )..where((t) => t.date.equals(today))).getSingleOrNull();
     final profile = await this.profile();
-    final lessonsDone = (log?.lessonsDone ?? 0) + 1;
+    final lessonsDone = (log?.lessonsDone ?? 0) + (replay ? 0 : 1);
     final minutes = (log?.minutesSpent ?? 0) + minutesSpent;
-    final targetMet = minutes >= profile.dailyMinuteLimit ||
-        lessonsDone >= (profile.dailyMinuteLimit / 5).floor().clamp(1, 4);
+    final targetMet =
+        minutes >= profile.dailyMinuteLimit ||
+        lessonsDone >=
+            PlanEngine.lessonTarget(profile.paceTier, profile.dailyMinuteLimit);
 
-    await db.into(db.dailyLog).insertOnConflictUpdate(
+    await db
+        .into(db.dailyLog)
+        .insertOnConflictUpdate(
           DailyLogCompanion.insert(
             date: today,
             lessonsDone: Value(lessonsDone),
@@ -229,7 +336,7 @@ class ProgressRepository {
             targetMet: Value(targetMet),
           ),
         );
-  }
+  });
 }
 
 class GardenItem {
@@ -257,16 +364,11 @@ class GardenItem {
   factory GardenItem.fromJson(Map<String, dynamic> json) {
     return GardenItem(
       id: '${json['id']}',
-      x: (json['x'] as num?)?.toDouble() ?? 0.5,
-      y: (json['y'] as num?)?.toDouble() ?? 0.5,
+      x: (json['x'] as num?)?.toDouble().clamp(0, 1) ?? 0.5,
+      y: (json['y'] as num?)?.toDouble().clamp(0, 1) ?? 0.5,
       scale: (json['scale'] as num?)?.toDouble() ?? 1.0,
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'x': x,
-        'y': y,
-        'scale': scale,
-      };
+  Map<String, dynamic> toJson() => {'id': id, 'x': x, 'y': y, 'scale': scale};
 }

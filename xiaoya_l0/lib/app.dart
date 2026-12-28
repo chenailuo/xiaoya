@@ -7,6 +7,7 @@ import 'core/constants.dart';
 import 'core/theme/app_theme.dart';
 import 'data/providers.dart';
 import 'router/app_router.dart';
+import 'widgets/play_time.dart';
 
 class XiaoyaApp extends ConsumerStatefulWidget {
   const XiaoyaApp({super.key});
@@ -34,25 +35,34 @@ class _XiaoyaAppState extends ConsumerState<XiaoyaApp> {
           AutoWalk.maybeRun(
             router: _router,
             repaintKey: _shotKey,
-            completeLesson: ({
-              required lessonId,
-              required unitId,
-              required stars,
-              stickerId,
-            }) {
-              return ref.read(progressRepositoryProvider).completeLesson(
-                    lessonId: lessonId,
-                    unitId: unitId,
-                    stars: stars,
-                    stickerId: stickerId,
-                  );
-            },
+            completeLesson:
+                ({
+                  required lessonId,
+                  required unitId,
+                  required stars,
+                  stickerId,
+                }) {
+                  return ref
+                      .read(progressRepositoryProvider)
+                      .completeLesson(
+                        lessonId: lessonId,
+                        unitId: unitId,
+                        stars: stars,
+                        stickerId: stickerId,
+                      );
+                },
           );
         } else {
           AutoShot.maybeCapture(_shotKey);
         }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
   }
 
   @override
@@ -83,7 +93,10 @@ class _XiaoyaAppState extends ConsumerState<XiaoyaApp> {
             ),
           );
         }
-        return RepaintBoundary(key: _shotKey, child: body);
+        return PlayTime(
+          router: _router,
+          child: RepaintBoundary(key: _shotKey, child: body),
+        );
       },
     );
   }

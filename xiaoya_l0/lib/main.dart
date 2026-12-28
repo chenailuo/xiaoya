@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 import 'core/sqlite_setup.dart';
+import 'core/audio/shadow_recorder.dart';
 import 'data/providers.dart';
 
 Future<void> main() async {
@@ -30,22 +31,22 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
 
+  final launchedAt = DateTime.now();
   final container = ProviderContainer();
 
   runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: const XiaoyaApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const XiaoyaApp()),
   );
 
   // Seed after first frame so a DB failure doesn't block UI boot.
   WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await ShadowRecorder.clearInterruptedTakes(launchedAt);
     try {
       final db = container.read(databaseProvider);
       await db.ensureSeeded();
-      final reminders =
-          await container.read(progressRepositoryProvider).reminders();
+      final reminders = await container
+          .read(progressRepositoryProvider)
+          .reminders();
       await container.read(reminderSchedulerProvider).syncFromDb(reminders);
     } catch (e, st) {
       debugPrint('post-frame init failed: $e\n$st');

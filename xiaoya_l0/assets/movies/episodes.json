@@ -1,0 +1,34 @@
+[
+ {"id":"tidy","practice":[1, 3, 5],"title":"收玩具啦","name":"Time to Tidy Up","game":"tidy","scene":"room","length":30,"poster":9.8,"words":["ball","car","robot"],"lines":[
+ [0.5,"Oh! Look at all the toys!"],[3.9,"Let's tidy up."],[6.6,"A ball!"],[9,"Put the ball in the box."],[12.4,"A car!"],[14.5,"Put the car in the box."],[18,"A robot!"],[20.2,"In it goes!"],[24.1,"All tidy!"],[27,"Thank you!"]]},
+ {"id":"train","practice":[3, 5, 8],"title":"动物小火车","name":"All Aboard!","game":"train","scene":"station","length":32,"poster":24.8,"words":["rabbit","panda","bear"],"lines":[
+ [0.6,"Here comes the train!"],[4.3,"Who's getting on?"],[6.6,"A rabbit!"],[9,"Hop on, rabbit!"],[12.1,"Look! A panda!"],[15,"Hop on, panda!"],[18.2,"Who's that?"],[20.6,"It's a bear!"],[23,"Hop on, bear!"],[26.2,"All aboard!"],[29,"Bye-bye!"]]},
+ {"id":"count","practice":[2, 3, 4],"title":"谁从蛋里出来了","name":"Three Little Chicks","game":"count","scene":"meadow","length":30,"poster":20.9,"words":["one","two","three"],"lines":[
+ [0.7,"Look! Three eggs."],[4,"What's inside?"],[6.5,"One little chick!"],[11.5,"Two little chicks!"],[16.5,"Three little chicks!"],[20.4,"Let's count."],[22.5,"One."],[24,"Two."],[25.5,"Three!"],[27.4,"Three little chicks!"]]},
+ {"id":"warm","practice":[3, 5, 7],"title":"雪天穿什么","name":"Let's Get Dressed","game":"dress","scene":"snow","length":30,"poster":23.7,"words":["hat","scarf","boots"],"lines":[
+ [0.6,"It's snowing!"],[3.5,"Brrr! I'm cold."],[6,"A hat!"],[8.4,"Put on your hat."],[11.6,"A scarf!"],[14,"Put on your scarf."],[17.7,"Boots!"],[20,"Put on your boots."],[23.8,"Now I'm warm!"],[27,"Let's play!"]]},
+ {"id":"sea","practice":[1, 3, 5],"title":"海底捉迷藏","name":"Under the Sea","game":"sea","scene":"lagoon","length":29,"poster":21.8,"words":["fish","turtle","crab"],"lines":[
+ [0.5,"Who lives in the sea?"],[3.9,"I see a fish."],[6.8,"Swim, little fish!"],[10.1,"I see a turtle."],[13.3,"Hello, turtle!"],[16.4,"Where's the crab?"],[19.7,"There it is!"],[22.1,"A little red crab."],[25.7,"Bye-bye, friends!"]]},
+ {"id":"picnic","practice":[2, 4, 6],"title":"小熊的野餐","name":"A Picnic for Bear","game":"feed","scene":"meadow","length":31,"poster":8.7,"words":["apple","banana","strawberry"],"lines":[
+ [0.4,"It's picnic time!"],[3.6,"I'm hungry."],[6.2,"Can I have an apple, please?"],[10,"Thank you!"],[12.3,"Can I have a banana, please?"],[16.1,"Yummy!"],[18.4,"Can I have a strawberry, please?"],[22.9,"Mmm! So sweet!"],[26.7,"My tummy is full!"]]},
+ {"id":"balloons","practice":[1, 3, 5],"title":"飞起来的颜色","name":"My Balloons","game":"balloons","scene":"meadow","length":29,"poster":19.5,"words":["red","yellow","blue"],"lines":[
+ [0.6,"Look up!"],[3.5,"A red balloon."],[6.3,"Red!"],[8.7,"A yellow balloon."],[11.5,"Yellow!"],[13.8,"A blue balloon."],[16.5,"Blue!"],[18.8,"Red, yellow, and blue."],[22.3,"Up, up, up!"],[25.6,"Bye-bye, balloons!"]]},
+ {"id":"move","practice":[1, 3, 5],"title":"跟着小鸡动起来","name":"I Can Move","game":"echo","scene":"room","length":31,"poster":6.7,"words":["jump","wave","dance"],"lines":[
+ [0.6,"Hello! Watch me."],[3.7,"I can jump!"],[7,"Can you jump?"],[11.3,"I can wave."],[14.5,"Can you wave?"],[18.9,"I can dance!"],[22,"Can you dance?"],[26.4,"Let's dance together!"]]},
+ {"id":"shapes","practice":[2, 4, 6],"title":"搭一座小屋","name":"Build a House","game":"shapes","scene":"room","length":31,"poster":24.1,"words":["square","triangle","circle"],"lines":[
+ [0.7,"Let's build a house!"],[4.1,"A square."],[6.6,"A blue square."],[10,"A triangle."],[12.8,"A red triangle."],[16,"A circle."],[18.6,"A yellow circle."],[22.2,"Look! A little house!"],[26.1,"Knock, knock!"],[28.2,"Hello!"]]},
+ {"id":"where","practice":[1, 4, 7],"title":"小球在哪里","name":"Where Is My Ball?","game":"where","scene":"room","length":32,"poster":7.1,"words":["on","under","in"],"lines":[
+ [0.5,"Where is my ball?"],[4.3,"It's on the table."],[8.4,"On the table."],[11.7,"Where is it now?"],[14.8,"It's under the table."],[18.6,"Under the table."],[21.7,"Where did it go?"],[25.5,"It's in the box!"],[29,"I found it!"]]},
+ {"id":"weather","practice":[1,4,7],"title":"窗外的天气","name":"What's the Weather?","game":"weather","scene":"meadow","length":32,"poster":5.6,"words":["sun","rain","snow"],"lines":[
+ [0.5,"What's the weather like?"],[3.7,"It's sunny!"],[6.7,"Hello, sun!"],[9.5,"Here come the clouds."],[12.5,"It's raining!"],[15.7,"Drip, drop, drip!"],[18.9,"Brrr! It's cold."],[22,"It's snowing!"],[25,"Look at the snow!"],[28.2,"Let's catch a snowflake."]]},
+ {"id":"garden","practice":[1,3,7],"title":"小种子开花了","name":"A Little Seed","game":"grow","scene":"meadow","length":32,"poster":24.8,"words":["seed","water","flower"],"lines":[
+ [0.4,"Let's grow a flower."],[3.6,"A little seed."],[6.3,"In it goes!"],[9.4,"Water the seed."],[13.1,"Look! A little leaf!"],[16.4,"Up, up, up!"],[19.6,"It's growing!"],[23.1,"A yellow flower!"],[26.3,"Thank you, little seed."],[29.4,"Bye-bye!"]]},
+ {"id":"feel","practice":[1,4,7],"title":"你感觉怎么样","name":"How Do You Feel?","game":"feel","scene":"room","length":32,"poster":5.4,"words":["happy","sad","sleepy"],"lines":[
+ [0.6,"How do you feel?"],[3.6,"I'm happy!"],[6.2,"Show me a smile!"],[9.8,"Oh, my balloon!"],[12.5,"I'm sad."],[15.7,"I need a hug."],[18.9,"Thank you."],[22.4,"I'm sleepy."],[25.5,"Time for a nap."],[28.6,"Sleep tight!"]]},
+ {"id":"lunch","practice":[2,4,5],"title":"小小三明治店","name":"Let's Make Lunch","game":"lunch","scene":"room","length":31,"poster":24.1,"words":["bread","cheese","tomato"],"lines":[
+ [0.5,"I'm hungry!"],[3.4,"Let's make a sandwich."],[6.8,"Bread, please."],[9.8,"Here you are!"],[12.5,"Cheese, please."],[15.9,"A tomato, please."],[19.6,"More bread on top."],[23.6,"My sandwich is ready!"],[27.3,"Let's share!"]]},
+ {"id":"pets","practice":[2,4,6],"title":"花丛里躲着谁","name":"Peekaboo!","game":"pets","scene":"meadow","length":31,"poster":24.5,"words":["dog","cat","rabbit"],"lines":[
+ [0.6,"Who's hiding?"],[3.6,"I see a tail."],[6.7,"It's a dog!"],[10,"I see whiskers."],[13.2,"It's a cat!"],[16.4,"I see long ears."],[19.8,"It's a rabbit!"],[23.1,"Hello, friends!"],[26,"Can you hide?"],[28.4,"Peekaboo!"]]},
+ {"id":"night","practice":[1,4,7],"title":"晚安，小芽","name":"Good Night","game":"night","scene":"room","length":32,"poster":24.3,"words":["book","lamp","moon"],"lines":[
+ [0.6,"It's bedtime."],[3.6,"Let's read a book."],[6.8,"One more page."],[10,"The end."],[13.1,"Turn off the lamp."],[16.5,"It's dark."],[19.3,"Look at the moon."],[22.7,"Good night, moon."],[25.7,"Good night, stars."],[28.7,"Good night, little one."]]}
+]

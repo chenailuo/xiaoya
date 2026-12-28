@@ -177,8 +177,12 @@ def make_vocab_lessons(unit_id: str, words: list, scene: str, sticker: str, game
                 ),
             }
         elif gtype == "flip_cards":
+            cards = list(group)
+            if len(cards) == 1:
+                review = "hand" if unit_id == "u_body" else "red"
+                cards.append(next(w for w in words if w["id"] == review))
             config = {
-                "pairs": [{"id": w["id"], "image": w["image"], "audio": w["audio"]} for w in group],
+                "pairs": [{"id": w["id"], "image": w["image"], "audio": w["audio"]} for w in cards],
                 "promptAudio": "audio/prompts/flip_match.mp3",
                 "promptVoiceText": "Tap and listen!",
             }
@@ -208,7 +212,7 @@ def make_vocab_lessons(unit_id: str, words: list, scene: str, sticker: str, game
             {
                 "type": "reward",
                 "stars": 1,
-                "sticker": sticker if i == 5 else None,
+                "sticker": "bear" if lid == "u_body_l1" else sticker if i == 5 else None,
                 "encourageAudio": "audio/rewards/great_job.mp3",
                 "encourageVoiceText": "Great job!",
                 "encourageCanPic": unit_id == "u_body" and i == 5,

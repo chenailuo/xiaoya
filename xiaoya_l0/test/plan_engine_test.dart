@@ -35,7 +35,7 @@ void main() {
     expect(plan.nextLessonId, 'u_body_l1');
     expect(plan.todayComplete, isFalse);
     expect(plan.targetLessons, greaterThanOrEqualTo(1));
-    expect(plan.unitProgress, hasLength(8));
+    expect(plan.unitProgress, hasLength(24));
     expect(plan.unitProgress.first.unitId, 'u_body');
     expect(plan.unitProgress.first.unlocked, isTrue);
     expect(plan.unitProgress.first.isCurrent, isTrue);

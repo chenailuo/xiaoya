@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,11 +7,12 @@ import '../../core/audio/shadow_recorder.dart';
 import '../../core/audio/voice_prompt_player.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
-import '../../core/theme/app_theme.dart';
 import '../../data/models/course_pack.dart';
 import '../../widgets/big_cta.dart';
 import '../../widgets/safe_asset_image.dart';
-import '../../widgets/voice_wave.dart';
+import '../../widgets/sticker.dart';
+import '../../widgets/picture.dart';
+import '../../widgets/story.dart';
 
 class LessonRoundIcon extends StatelessWidget {
   const LessonRoundIcon({super.key, required this.icon, required this.onTap});
@@ -31,54 +33,107 @@ class LessonRoundIcon extends StatelessWidget {
   }
 }
 
-class CircleAction extends StatelessWidget {
-  const CircleAction({
-    super.key,
-    required this.color,
-    required this.icon,
-    required this.onTap,
-    this.size,
-    this.glow = false,
+/// Give the picture most of the space. Landscape phones put the controls
+/// beside it so the child never needs to scroll to reach the microphone.
+class _LessonFocus extends StatelessWidget {
+  const _LessonFocus({
+    required this.visual,
+    required this.controls,
+    this.caption,
   });
-
-  final Color color;
-  final IconData icon;
-  final VoidCallback onTap;
-  final double? size;
-  final bool glow;
-
+  final Widget visual, controls;
+  final String? caption;
   @override
-  Widget build(BuildContext context) {
-    final s = size ?? AppTouch.kidCta(context) * 0.85;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: s,
-        height: s,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: glow ? 0.45 : 0.28),
-              blurRadius: glow ? 18 : 10,
-              offset: const Offset(0, 8),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (_, b) {
+      final wide = b.maxWidth > b.maxHeight * 1.38;
+      final controlsBox = Padding(
+        padding: EdgeInsets.all(wide ? 10 : 14),
+        child: FittedBox(fit: BoxFit.scaleDown, child: controls),
+      );
+      final hero = Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: TweenAnimationBuilder<double>(
+                    curve: Curves.easeOutBack,
+                    duration: const Duration(milliseconds: 500),
+                    tween: Tween(begin: .78, end: 1),
+                    builder: (_, v, child) =>
+                        Transform.scale(scale: v, child: child),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: .75),
+                        borderRadius: BorderRadius.circular(46),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x171e6464),
+                            blurRadius: 19,
+                            offset: Offset(0, 9),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(38),
+                        child: visual,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
+            if (caption != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    caption!,
+                    style: AppFonts.display(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.ink900,
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
-        child: Icon(icon, color: Colors.white, size: s * 0.42),
-      ),
-    );
-  }
+      );
+      return wide
+          ? Row(
+              children: [
+                Expanded(flex: 6, child: hero),
+                Expanded(flex: 5, child: controlsBox),
+              ],
+            )
+          : Column(
+              children: [
+                Expanded(child: hero),
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: b.maxHeight * .39),
+                  child: controlsBox,
+                ),
+              ],
+            );
+    },
+  );
 }
 
 class IntroStageView extends StatefulWidget {
   const IntroStageView({
+    this.labels = false,
     super.key,
     required this.step,
     required this.onPlay,
     required this.onNext,
   });
+  final bool labels;
   final IntroStep step;
   final Future<void> Function() onPlay;
   final VoidCallback onNext;
@@ -89,67 +144,63 @@ class IntroStageView extends StatefulWidget {
 
 class _IntroStageViewState extends State<IntroStageView> {
   bool _didAdvance = false;
+  int _playId = 0;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) return;
-      await widget.onPlay();
-      if (!mounted || _didAdvance) return;
-      await Future<void>.delayed(const Duration(milliseconds: 400));
-      if (!mounted || _didAdvance) return;
-      _didAdvance = true;
-      widget.onNext();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) repeat();
     });
   }
 
+  Future<void> repeat() async {
+    if (_didAdvance) return;
+    final id = ++_playId;
+    await widget.onPlay();
+    if (!mounted || _didAdvance || id != _playId) return;
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    if (!mounted || _didAdvance || id != _playId) return;
+    _didAdvance = true;
+    widget.onNext();
+  }
+
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => _LessonFocus(
+    caption: widget.labels ? widget.step.voiceText ?? "Let's learn!" : null,
+    visual: GestureDetector(
+      onTap: repeat,
+      child: SafeAssetImage(
+        fit: BoxFit.contain,
+        path: widget.step.image,
+        label: '🐥',
+      ),
+    ),
+    controls: Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
-                  child: SizedBox(
-                    height: 240,
-                    width: double.infinity,
-                    child: SafeAssetImage(path: widget.step.image, label: '🐥'),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                GestureDetector(
-                  onTap: () => widget.onPlay(),
-                  child: const VoiceWave(size: 64),
-                ),
-                Text(
-                  widget.step.voiceText ?? "Let's learn!",
-                  style: AppFonts.display(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink900,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 28),
-          child: BigCTA(onPressed: widget.onNext),
+        StoryButton(Icons.volume_up_rounded, '再听一次', repeat, size: 76),
+        const SizedBox(width: 24),
+        StoryButton(
+          Icons.arrow_forward_rounded,
+          '下一步',
+          () {
+            if (!_didAdvance) {
+              _didAdvance = true;
+              widget.onNext();
+            }
+          },
+          color: AppColors.coral500,
+          size: 86,
         ),
       ],
-    );
-  }
+    ),
+  );
 }
 
 class WordStageView extends StatefulWidget {
   const WordStageView({
+    this.labels = false,
     super.key,
     required this.step,
     required this.index,
@@ -157,10 +208,12 @@ class WordStageView extends StatefulWidget {
     required this.onNextWord,
     this.playsPerWord = 3,
   });
+  final bool labels;
   final WordStep step;
   final int index;
   final Future<void> Function(String? audio) onSpeak;
   final VoidCallback onNextWord;
+
   /// Play the model audio this many times before advancing.
   final int playsPerWord;
 
@@ -170,6 +223,13 @@ class WordStageView extends StatefulWidget {
 
 class _WordStageViewState extends State<WordStageView> {
   bool _advancing = false;
+  int _ticket = 0;
+  void next() {
+    if (_advancing) return;
+    _advancing = true;
+    _ticket++;
+    widget.onNextWord();
+  }
 
   @override
   void initState() {
@@ -194,96 +254,80 @@ class _WordStageViewState extends State<WordStageView> {
       return;
     }
     final item = items[widget.index.clamp(0, items.length - 1)];
-    final times = widget.playsPerWord.clamp(1, 5);
-    for (var i = 0; i < times; i++) {
-      if (!mounted || _advancing) return;
+    final ticket = ++_ticket;
+    bool current() => mounted && !_advancing && ticket == _ticket;
+    for (int i = 0; i < widget.playsPerWord.clamp(1, 5); i++) {
+      if (!current()) return;
       await widget.onSpeak(item.audio);
-      if (!mounted || _advancing) return;
+      if (!current()) return;
+      if (item.example != null) {
+        await Future<void>.delayed(const Duration(milliseconds: 230));
+        if (!current()) return;
+        await widget.onSpeak(item.example!.audio);
+      }
       await Future<void>.delayed(const Duration(milliseconds: 450));
     }
-    if (!mounted || _advancing) return;
-    _advancing = true;
-    widget.onNextWord();
+    if (current()) next();
   }
 
   @override
   Widget build(BuildContext context) {
     final items = widget.step.displayItems;
     if (items.isEmpty) {
-      return Center(child: BigCTA(onPressed: widget.onNextWord));
+      return Center(child: BigCTA(onPressed: next));
     }
     final item = items[widget.index.clamp(0, items.length - 1)];
-    return Column(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
-                  child: SizedBox(
-                    height: 260,
-                    width: 260,
-                    child: SafeAssetImage(path: item.image, label: item.en),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  item.en,
-                  style: AppFonts.display(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink900,
-                  ),
-                ),
-              ],
-            ),
+    return _LessonFocus(
+      caption: widget.labels ? item.example?.en ?? item.en : null,
+      visual: GestureDetector(
+        onTap: _autoSpeakThenNext,
+        child: item.example == null
+            ? SafeAssetImage(path: item.image, label: item.en)
+            : Picture(item.en, example: true, exampleWord: item.example?.en),
+      ),
+      controls: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StoryButton(
+            Icons.volume_up_rounded,
+            '再听一次',
+            _autoSpeakThenNext,
+            size: 76,
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 28),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircleAction(
-                color: AppColors.sky500,
-                icon: Icons.volume_up_rounded,
-                onTap: () => widget.onSpeak(item.audio),
-              ),
-              const SizedBox(width: 24),
-              BigCTA(onPressed: widget.onNextWord),
-            ],
+          const SizedBox(width: 24),
+          StoryButton(
+            Icons.arrow_forward_rounded,
+            '下一个',
+            next,
+            color: AppColors.coral500,
+            size: 88,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-enum _ShadowUi {
-  idle,
-  recording,
-  denied,
-  softRetry,
-  celebrating,
-}
+enum _ShadowUi { idle, recording, denied, softRetry, celebrating }
 
 class ReadStageView extends StatefulWidget {
   const ReadStageView({
+    this.labels = false,
     super.key,
     required this.step,
     required this.index,
     required this.onSpeak,
     required this.onAdvance,
+    this.onTake,
     this.recorder,
     this.promptPlayer,
   });
+  final bool labels;
   final ReadAloudStep step;
   final int index;
   final Future<void> Function(String? audio) onSpeak;
   final VoidCallback onAdvance;
+  final VoidCallback? onTake;
   final ShadowRecorder? recorder;
   final VoicePromptPlayer? promptPlayer;
 
@@ -303,23 +347,22 @@ class _ReadStageViewState extends State<ReadStageView>
     duration: const Duration(milliseconds: 520),
   );
 
-  late final ShadowRecorder _recorder;
-  late final bool _ownsRecorder;
+  ShadowRecorder? _instance;
+  ShadowRecorder get _recorder =>
+      widget.recorder ?? (_instance ??= ShadowRecorder());
   late final VoicePromptPlayer _prompts;
   late final bool _ownsPrompts;
 
   _ShadowUi _ui = _ShadowUi.idle;
   int _softFails = 0;
   bool _hasClip = false;
+
   /// Short, pressure-free; prefer icons over long sentences.
   String _hint = '👉 🎤';
 
   @override
   void initState() {
     super.initState();
-    final injected = widget.recorder;
-    _ownsRecorder = injected == null;
-    _recorder = injected ?? ShadowRecorder();
     final injectedPlayer = widget.promptPlayer;
     _ownsPrompts = injectedPlayer == null;
     _prompts = injectedPlayer ?? VoicePromptPlayer();
@@ -329,23 +372,55 @@ class _ReadStageViewState extends State<ReadStageView>
     });
   }
 
+  Timer? _advance;
+  bool _leaving = false;
+  void advance() {
+    if (!mounted || _leaving) return;
+    _advance?.cancel();
+    _model++;
+    _leaving = true;
+    widget.onAdvance();
+  }
+
+  void waitForChild() {
+    _advance?.cancel();
+    if (!mounted ||
+        _leaving ||
+        _ui == _ShadowUi.recording ||
+        _ui == _ShadowUi.celebrating) {
+      return;
+    }
+    _advance = Timer(const Duration(seconds: 8), () {
+      if (!mounted) return;
+      if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
+          ModalRoute.isCurrentOf(context) != true) {
+        waitForChild();
+      } else {
+        advance();
+      }
+    });
+  }
+
+  int _model = 0;
   Future<void> _playModel() async {
+    _advance?.cancel();
+    final id = ++_model;
     final targets = widget.step.targets;
     if (targets.isEmpty) return;
     final t = targets[widget.index.clamp(0, targets.length - 1)];
     // Model the word first so kids hear the teaching pronunciation.
     await _prompts.playAsset(t.audio);
-    if (!mounted) return;
+    if (!mounted || id != _model) return;
     await _prompts.playAsset('audio/prompts/say_with_me.wav');
+    if (mounted && id == _model) waitForChild();
   }
 
   @override
   void dispose() {
+    _advance?.cancel();
     _breath.dispose();
     _praise.dispose();
-    if (_ownsRecorder) {
-      _recorder.dispose();
-    }
+    _instance?.dispose();
     if (_ownsPrompts) {
       _prompts.dispose();
     }
@@ -358,6 +433,7 @@ class _ReadStageViewState extends State<ReadStageView>
     if (oldWidget.index != widget.index) {
       setState(() {
         _ui = _ShadowUi.idle;
+        _leaving = false;
         _softFails = 0;
         _hasClip = false;
         _hint = '👉 🎤';
@@ -370,6 +446,11 @@ class _ReadStageViewState extends State<ReadStageView>
   Future<void> _onMic() async {
     if (_ui == _ShadowUi.recording || _ui == _ShadowUi.celebrating) return;
 
+    _advance?.cancel();
+    _model++;
+    setState(() => _ui = _ShadowUi.recording);
+    await _prompts.stop();
+    if (!mounted) return;
     final ok = await _recorder.ensureMicPermission();
     if (!mounted) return;
     if (!ok) {
@@ -377,6 +458,7 @@ class _ReadStageViewState extends State<ReadStageView>
         _ui = _ShadowUi.denied;
         _hint = '家长开一下麦，或点跳过～';
       });
+      waitForChild();
       return;
     }
 
@@ -394,9 +476,11 @@ class _ReadStageViewState extends State<ReadStageView>
         _hasClip = false;
         _hint = '没关系，再试或跳过';
       });
+      waitForChild();
       return;
     }
 
+    widget.onTake?.call();
     final passed = _recorder.isSoftPass(take);
     _hasClip = true;
 
@@ -413,7 +497,7 @@ class _ReadStageViewState extends State<ReadStageView>
             : 'audio/rewards/you_are_great.wav',
       );
       await Future<void>.delayed(const Duration(milliseconds: 380));
-      if (mounted) widget.onAdvance();
+      if (mounted) advance();
       return;
     }
 
@@ -423,6 +507,7 @@ class _ReadStageViewState extends State<ReadStageView>
       _hint = '再轻轻说～';
     });
     await _prompts.playAsset('audio/prompts/nice_try.wav');
+    if (mounted) waitForChild();
   }
 
   @override
@@ -434,447 +519,112 @@ class _ReadStageViewState extends State<ReadStageView>
     final t = targets[widget.index.clamp(0, targets.length - 1)];
     final recording = _ui == _ShadowUi.recording;
     final celebrating = _ui == _ShadowUi.celebrating;
-    final denied = _ui == _ShadowUi.denied;
-    final micSize = AppTouch.kidCta(context) * 1.22;
-    final sideSize = AppTouch.kidCta(context) * 0.92;
 
-    return Column(
-      children: [
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadii.xl),
-                    child: SizedBox(
-                      height: 200,
-                      width: 200,
-                      child: SafeAssetImage(path: t.image, label: t.en),
-                    ),
+    final ready = !recording && !celebrating;
+    return _LessonFocus(
+      caption: widget.labels ? t.en : null,
+      visual: GestureDetector(
+        onTap: ready ? _playModel : null,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            SafeAssetImage(path: t.image, label: t.en),
+            if (celebrating)
+              Center(
+                child: ScaleTransition(
+                  scale: CurvedAnimation(
+                    parent: _praise,
+                    curve: Curves.elasticOut,
                   ),
-                  if (celebrating)
-                    ScaleTransition(
-                      scale: CurvedAnimation(
-                        parent: _praise,
-                        curve: Curves.elasticOut,
-                      ),
-                      child: Container(
-                        width: 88,
-                        height: 88,
-                        decoration: BoxDecoration(
-                          color: AppColors.teal400.withValues(alpha: 0.92),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.teal400.withValues(alpha: 0.45),
-                              blurRadius: 24,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.favorite_rounded,
-                          color: Colors.white,
-                          size: 44,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                t.en,
-                style: AppFonts.display(
-                  fontSize: 34,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 8),
-              VoiceWave(active: recording, size: 56),
-              const SizedBox(height: 6),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 180),
-                style: AppFonts.kid(
-                  fontSize: celebrating ? 22 : 18,
-                  color: celebrating
-                      ? AppColors.teal600
-                      : recording
-                          ? AppColors.coral600
-                          : AppColors.ink700,
-                ),
-                child: Text(_hint, textAlign: TextAlign.center),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  targets.length,
-                  (i) => AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    width: i == widget.index ? 16 : 12,
-                    height: i == widget.index ? 16 : 12,
-                    decoration: BoxDecoration(
-                      color: i <= widget.index
-                          ? AppColors.teal400
-                          : AppColors.sky100,
-                      shape: BoxShape.circle,
-                    ),
+                  child: const Icon(
+                    Icons.favorite_rounded,
+                    size: 122,
+                    color: AppColors.coral500,
                   ),
                 ),
               ),
-            ],
-          ),
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 24),
-          child: Column(
+      ),
+      controls: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.labels || _ui == _ShadowUi.idle)
+            Text(_hint, style: AppFonts.kid(fontSize: 20)),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircleAction(
-                    color: AppColors.sky500,
-                    icon: Icons.volume_up_rounded,
-                    size: sideSize,
-                    onTap: recording || celebrating
-                        ? () {}
-                        : () => widget.onSpeak(t.audio),
-                  ),
-                  const SizedBox(width: 22),
-                  AnimatedBuilder(
-                    animation: _breath,
-                    builder: (context, _) {
-                      final scale = recording
-                          ? 1.08 + _breath.value * 0.06
-                          : celebrating
-                              ? 1.0
-                              : 1 + _breath.value * 0.1;
-                      return Transform.scale(
-                        scale: scale,
-                        child: CircleAction(
-                          color: recording
-                              ? AppColors.coral600
-                              : celebrating
-                                  ? AppColors.teal400
-                                  : AppColors.coral500,
-                          icon: recording
-                              ? Icons.graphic_eq_rounded
-                              : celebrating
-                                  ? Icons.favorite_rounded
-                                  : Icons.mic_rounded,
-                          size: micSize,
-                          glow: true,
-                          onTap: recording || celebrating ? () {} : _onMic,
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(width: 22),
-                  // Keep layout stable: placeholder or replay.
-                  if (_hasClip && !celebrating)
-                    CircleAction(
-                      color: AppColors.mint500,
-                      icon: Icons.play_arrow_rounded,
-                      size: sideSize,
-                      onTap: recording
-                          ? () {}
-                          : () => _recorder.playLast(),
-                    )
-                  else
-                    SizedBox(width: sideSize, height: sideSize),
-                ],
+              StoryButton(
+                Icons.volume_up_rounded,
+                '听示范',
+                () => ready ? _playModel() : null,
+                size: 70,
               ),
-              if (denied || _ui == _ShadowUi.softRetry) ...[
-                const SizedBox(height: 12),
-                Semantics(
-                  button: true,
-                  label: '跳过',
-                  child: GestureDetector(
-                    onTap: widget.onAdvance,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 22,
-                        vertical: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface.withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(AppRadii.pill),
-                        border: Border.all(
-                          color: AppColors.ink300.withValues(alpha: 0.35),
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.skip_next_rounded,
-                        size: 32,
-                        color: AppColors.ink500,
-                      ),
-                    ),
-                  ),
+              const SizedBox(width: 22),
+              AnimatedBuilder(
+                animation: _breath,
+                builder: (_, child) => Transform.scale(
+                  scale: 1 + .074 * _breath.value,
+                  child: child,
                 ),
+                child: StoryButton(
+                  recording
+                      ? Icons.graphic_eq_rounded
+                      : celebrating
+                      ? Icons.favorite_rounded
+                      : _ui == _ShadowUi.denied
+                      ? Icons.mic_off_rounded
+                      : Icons.mic_rounded,
+                  '跟着说',
+                  _onMic,
+                  size: 100,
+                  color: recording
+                      ? AppColors.coral600
+                      : const Color(0xff8662d7),
+                ),
+              ),
+              if (_hasClip && ready) ...[
+                const SizedBox(width: 22),
+                StoryButton(Icons.hearing_rounded, '听自己的声音', () async {
+                  _advance?.cancel();
+                  await _recorder.playLast();
+                  if (mounted) waitForChild();
+                }, size: 68),
               ],
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class GameStageView extends StatefulWidget {
-  const GameStageView({super.key, required this.step, required this.onDone});
-  final GameStep step;
-  final VoidCallback onDone;
-
-  @override
-  State<GameStageView> createState() => _GameStageViewState();
-}
-
-class _GameStageViewState extends State<GameStageView> {
-  String? _wrongId;
-  bool _won = false;
-  final _prompts = VoicePromptPlayer();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _speakPrompt());
-  }
-
-  @override
-  void dispose() {
-    _prompts.dispose();
-    super.dispose();
-  }
-
-  List<Map<String, dynamic>> _asMaps(dynamic raw) {
-    if (raw is! List) return const [];
-    return raw.map((e) {
-      if (e is Map<String, dynamic>) return e;
-      if (e is Map) return Map<String, dynamic>.from(e);
-      return <String, dynamic>{};
-    }).toList();
-  }
-
-  /// Curriculum uses choices / pairs / left — not a single "options" key.
-  List<Map<String, dynamic>> get _options {
-    final c = widget.step.config;
-    final fromChoices = _asMaps(c['choices']);
-    if (fromChoices.isNotEmpty) return fromChoices;
-    final fromPairs = _asMaps(c['pairs']);
-    if (fromPairs.isNotEmpty) return fromPairs;
-    final fromLeft = _asMaps(c['left']);
-    if (fromLeft.isNotEmpty) return fromLeft;
-    return _asMaps(c['options'] ?? c['cards']);
-  }
-
-  String? get _targetId {
-    final c = widget.step.config;
-    final targets = _asMaps(c['targets']);
-    if (targets.isNotEmpty) {
-      final a = targets.first['answer'] ?? targets.first['id'];
-      if (a != null) return '$a';
-    }
-    if (c['targetId'] != null) return '${c['targetId']}';
-    final opts = _options;
-    if (opts.isNotEmpty) return '${opts.first['id'] ?? opts.first['en']}';
-    return null;
-  }
-
-  Map<String, dynamic>? get _targetOption {
-    final id = _targetId;
-    if (id == null) return null;
-    for (final o in _options) {
-      if ('${o['id']}' == id || '${o['en']}' == id) return o;
-    }
-    return null;
-  }
-
-  String? get _targetWordAudio {
-    final opt = _targetOption;
-    final fromOpt = opt?['audio'] as String?;
-    if (fromOpt != null && fromOpt.isNotEmpty) return fromOpt;
-    final id = _targetId;
-    if (id == null || id.isEmpty) return null;
-    return 'audio/words/$id.mp3';
-  }
-
-  Future<void> _speakPrompt() async {
-    if (!mounted || _won) return;
-    final c = widget.step.config;
-    final prompt = c['promptAudio'] as String?;
-    final wordAudio = _targetWordAudio;
-    // Kids cannot read: always voice the target. Prefer "Find X" prompt,
-    // then speak the word itself so they know what to tap.
-    if (prompt != null && prompt.isNotEmpty) {
-      await _prompts.playAsset(prompt, fallback: wordAudio);
-      if (!mounted || _won) return;
-      // Reinforce with the bare word after a find_* prompt.
-      if (wordAudio != null && wordAudio != prompt) {
-        await Future<void>.delayed(const Duration(milliseconds: 280));
-        if (!mounted || _won) return;
-        await _prompts.playAsset(wordAudio);
-      }
-      return;
-    }
-    await _prompts.playAsset(wordAudio);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final options = _options;
-    final target = _targetId;
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Column(
-            children: [
-              Text(
-                switch (widget.step.gameType) {
-                  'flip_cards' => '🃏',
-                  'match_pairs' => '🔗',
-                  _ => '🔍',
-                },
-                style: const TextStyle(fontSize: 34),
-              ),
-              const SizedBox(height: 4),
-              // No literacy: big speaker is the prompt, not English/Chinese text.
-              Material(
-                color: AppColors.sky50,
-                borderRadius: BorderRadius.circular(AppRadii.pill),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(AppRadii.pill),
-                  onTap: _won ? null : _speakPrompt,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 10,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.volume_up_rounded,
-                          color: AppColors.sky500,
-                          size: 28,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '听一听，再点图',
-                          style: AppFonts.display(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.ink900,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: options.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '这关还在准备中',
-                        style: AppFonts.parent(color: AppColors.ink500),
-                      ),
-                      const SizedBox(height: 16),
-                      BigCTA(
-                        onPressed: widget.onDone,
-                        semanticLabel: '下一关',
-                      ),
-                    ],
-                  ),
-                )
-              : GridView.builder(
-                  padding: const EdgeInsets.all(20),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 14,
-                    crossAxisSpacing: 14,
-                  ),
-                  itemCount: options.length.clamp(0, 6),
-                  itemBuilder: (context, i) {
-                    final opt = options[i];
-                    final id = '${opt['id'] ?? opt['en'] ?? i}';
-                    final isCorrect = target != null &&
-                        (id == target ||
-                            '${opt['id']}' == target ||
-                            '${opt['en']}' == target);
-                    final selectedWrong = _wrongId == id;
-                    final selectedGood = _won && isCorrect;
-                    return GestureDetector(
-                      onTap: _won
-                          ? null
-                          : () async {
-                              if (isCorrect) {
-                                setState(() => _won = true);
-                                await _prompts.playAsset(
-                                  opt['audio'] as String?,
-                                  fallback: 'audio/words/$id.mp3',
-                                );
-                                if (!mounted) return;
-                                Future.delayed(
-                                  const Duration(milliseconds: 450),
-                                  widget.onDone,
-                                );
-                              } else {
-                                setState(() => _wrongId = id);
-                                await _prompts.playAsset(
-                                  'audio/prompts/nice_try.wav',
-                                );
-                                if (!mounted) return;
-                                Future.delayed(
-                                  const Duration(milliseconds: 450),
-                                  () {
-                                    if (mounted) {
-                                      setState(() => _wrongId = null);
-                                      _speakPrompt();
-                                    }
-                                  },
-                                );
-                              }
-                            },
-                      child: AnimatedScale(
-                        scale: selectedGood ? 1.06 : 1,
-                        duration: const Duration(milliseconds: 220),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(AppRadii.lg),
-                            border: Border.all(
-                              color: selectedGood
-                                  ? AppColors.teal400
-                                  : selectedWrong
-                                      ? AppColors.dangerSoft
-                                      : Colors.transparent,
-                              width: 4,
-                            ),
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          child: SafeAssetImage(
-                            path: opt['image'] as String?,
-                            label: '${opt['en'] ?? opt['id'] ?? '?'}',
-                          ),
-                        ),
-                      ),
-                    );
+              const SizedBox(width: 22),
+              Opacity(
+                opacity: ready ? 1 : .35,
+                child: StoryButton(
+                  Icons.arrow_forward_rounded,
+                  '下一步',
+                  () {
+                    if (ready) advance();
                   },
+                  size: 76,
+                  color: AppColors.coral500,
                 ),
-        ),
-      ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (int i = 0; i < targets.length; i++)
+                Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: CircleAvatar(
+                    radius: i == widget.index ? 8 : 6,
+                    backgroundColor: i <= widget.index
+                        ? AppColors.teal400
+                        : AppColors.sky100,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -904,55 +654,61 @@ class RewardStageView extends StatelessWidget {
         Column(
           children: [
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ScaleTransition(
-                    scale: CurvedAnimation(
-                      parent: starPop,
-                      curve: Curves.elasticOut,
-                    ),
-                    child: Text(
-                      '★' * step.stars.clamp(1, 5),
-                      style: const TextStyle(
-                        fontSize: 64,
-                        color: AppColors.star,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ScaleTransition(
+                      scale: CurvedAnimation(
+                        parent: starPop,
+                        curve: Curves.elasticOut,
+                      ),
+                      child: Text(
+                        '★' * step.stars.clamp(1, 5),
+                        style: const TextStyle(
+                          fontSize: 64,
+                          color: AppColors.star,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    step.encourageVoiceText ?? 'Great job!',
-                    style: AppFonts.display(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (step.sticker != null) ...[
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: 120,
-                      height: 120,
-                      child: SafeAssetImage(
-                        path: 'images/stickers/${step.sticker}.webp',
-                        label: '🏅',
+                    const SizedBox(height: 8),
+                    Text(
+                      step.encourageVoiceText ?? 'Great job!',
+                      style: AppFonts.display(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
+                    if (step.sticker != null) ...[
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: 120,
+                        height: 120,
+                        child: GardenSticker(step.sticker!),
+                      ),
+                    ],
+                    if (step.encourageCanPic)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 12),
+                        child: Text('✨', style: TextStyle(fontSize: 28)),
+                      ),
                   ],
-                  if (step.encourageCanPic)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: Text('✨', style: TextStyle(fontSize: 28)),
-                    ),
-                ],
+                ),
               ),
             ),
             Padding(
               padding: const EdgeInsets.only(bottom: 28),
               child: BigCTA(
-                icon: showStars ? Icons.home_rounded : Icons.star_rounded,
+                icon: showStars
+                    ? (step.sticker == null
+                          ? Icons.home_rounded
+                          : Icons.local_florist_rounded)
+                    : Icons.star_rounded,
                 onPressed: showStars ? onHome : onClaim,
-                semanticLabel: showStars ? '回首页' : '领取星星',
+                semanticLabel: showStars
+                    ? (step.sticker == null ? '回首页' : '去花园')
+                    : '领取星星',
               ),
             ),
           ],

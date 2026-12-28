@@ -1,3 +1,4 @@
+import 'usage.dart';
 import '../../core/constants.dart';
 import '../../core/date_keys.dart';
 import '../db/database.dart';
@@ -5,11 +6,7 @@ import '../models/course_pack.dart';
 
 /// Minimal pace engine: next unfinished lesson in fixed sequence.
 class PlanEngine {
-  PlanEngine({
-    required this.pack,
-    required this.order,
-    required this.db,
-  });
+  PlanEngine({required this.pack, required this.order, required this.db});
 
   final CoursePack pack;
   final LessonOrder order;
@@ -24,16 +21,25 @@ class PlanEngine {
     };
 
     final today = todayKey();
-    final log = await (db.select(db.dailyLog)
-          ..where((t) => t.date.equals(today)))
-        .getSingleOrNull();
+    final log = await (db.select(
+      db.dailyLog,
+    )..where((t) => t.date.equals(today))).getSingleOrNull();
     final lessonsDoneToday = log?.lessonsDone ?? 0;
-    final minutesSpent = log?.minutesSpent ?? 0;
+    final usage = await Usage(db).read(today);
+    final courseSeconds = usage['lesson'] ?? (log?.minutesSpent ?? 0) * 60;
+    final seconds =
+        usage.values.fold<int>(0, (a, b) => a + b) +
+        (usage.containsKey('lesson') ? 0 : courseSeconds);
+    final minutesSpent = seconds ~/ 60;
 
-    final targetLessons =
-        _targetLessons(profile.paceTier, profile.dailyMinuteLimit);
-    final remaining =
-        (targetLessons - lessonsDoneToday).clamp(0, targetLessons);
+    final targetLessons = lessonTarget(
+      profile.paceTier,
+      profile.dailyMinuteLimit,
+    );
+    final remaining = (targetLessons - lessonsDoneToday).clamp(
+      0,
+      targetLessons,
+    );
 
     LessonOrderItem? next;
     for (final item in order.sequence) {
@@ -44,7 +50,10 @@ class PlanEngine {
     }
 
     final softCapHit = minutesSpent >= profile.dailySoftCapMinutes;
-    final todayComplete = remaining == 0 || next == null;
+    final todayComplete =
+        remaining == 0 ||
+        next == null ||
+        courseSeconds >= profile.dailyMinuteLimit * 60;
 
     final unitProgress = <UnitProgress>[];
     for (final unit in pack.units) {
@@ -60,7 +69,9 @@ class PlanEngine {
         }
       }
       // Replay first lesson when unit fully done.
-      playLessonId ??= unit.lessons.isEmpty ? null : unit.lessons.first.lessonId;
+      playLessonId ??= unit.lessons.isEmpty
+          ? null
+          : unit.lessons.first.lessonId;
       final isCurrent = next?.unitId == unit.unitId;
       // Theme wall stays fully browsable so kids see (and can tap) every theme;
       // the "今日" CTA still follows the fixed lesson sequence via nextLessonId.
@@ -96,12 +107,12 @@ class PlanEngine {
     );
   }
 
-  int _targetLessons(String tier, int minuteLimit) {
+  static int lessonTarget(String tier, int minuteLimit) {
     final byMinutes = (minuteLimit / 5).floor().clamp(1, 4);
     return switch (tier) {
-      PaceTier.easy => byMinutes.clamp(1, 2),
-      PaceTier.hard => byMinutes.clamp(2, 4),
-      _ => byMinutes.clamp(1, 3),
+      PaceTier.easy => 1,
+      PaceTier.hard => 2,
+      _ => byMinutes.clamp(1, 2),
     };
   }
 }

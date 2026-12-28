@@ -2,274 +2,224 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/theme_preview.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_fonts.dart';
-import '../../core/theme/app_theme.dart';
-import '../../data/models/course_pack.dart';
+import '../../core/picture_book.dart';
 import '../../data/providers.dart';
-import '../../widgets/safe_asset_image.dart';
+import '../../widgets/story.dart';
+import '../../widgets/picture.dart';
+import 'quiz.dart';
 
-class PlayPage extends ConsumerWidget {
+class PlayPage extends ConsumerStatefulWidget {
   const PlayPage({super.key});
-
-  static const _gameEmoji = {
-    'find_object': '🔍',
-    'flip_cards': '🃏',
-    'match_pairs': '🔗',
-  };
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final packAsync = ref.watch(coursePackProvider);
-    final doneAsync = ref.watch(completedLessonIdsProvider);
-    final planAsync = ref.watch(todayPlanProvider);
-
-    return DecoratedBox(
-      decoration: const BoxDecoration(gradient: AppColors.kidGradient),
-      child: SafeArea(
-        child: packAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('$e')),
-          data: (pack) {
-            return doneAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('$e')),
-              data: (done) {
-                final plan = planAsync.valueOrNull;
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text('🎮', style: AppFonts.display(fontSize: 28)),
-                          const SizedBox(width: 8),
-                          Text(
-                            '玩玩学',
-                            style: AppFonts.display(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.ink900,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '听声音找图片；学完一课后，小游戏会出现在下面',
-                        style: AppFonts.parent(
-                          color: AppColors.ink500,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      if (plan != null && plan.unitProgress.isNotEmpty)
-                        SizedBox(
-                          height: 88,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: plan.unitProgress.length,
-                            separatorBuilder: (_, _) =>
-                                const SizedBox(width: 8),
-                            itemBuilder: (context, i) {
-                              final u = plan.unitProgress[i];
-                              final emojis =
-                                  ThemePreview.emojis[u.unitId] ?? ['🐥'];
-                              return Material(
-                                color: AppColors.surface,
-                                borderRadius:
-                                    BorderRadius.circular(AppRadii.lg),
-                                child: InkWell(
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadii.lg),
-                                  onTap: u.playLessonId == null
-                                      ? null
-                                      : () => context.push(
-                                            '/lesson/${u.playLessonId}',
-                                          ),
-                                  child: Container(
-                                    width: 120,
-                                    padding: const EdgeInsets.all(10),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          emojis.take(3).join(),
-                                          style: const TextStyle(fontSize: 16),
-                                        ),
-                                        const Spacer(),
-                                        Text(
-                                          u.title,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: AppFonts.display(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        Text(
-                                          '${u.completedLessons}/${u.totalLessons} · 点我学',
-                                          style: AppFonts.kid(
-                                            fontSize: 11,
-                                            color: AppColors.ink500,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      const SizedBox(height: 12),
-                      Expanded(
-                        child: _GameGrid(pack: pack, done: done),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-    );
-  }
+  ConsumerState<PlayPage> createState() => _PlayState();
 }
 
-class _GameGrid extends StatelessWidget {
-  const _GameGrid({required this.pack, required this.done});
-  final CoursePack pack;
-  final Set<String> done;
-
+class _PlayState extends ConsumerState<PlayPage> {
+  int request = 0;
+  final strip = ScrollController();
   @override
-  Widget build(BuildContext context) {
-    final tiles = <_PlayTileData>[];
-    for (final unit in pack.units) {
-      for (final lesson in unit.lessons) {
-        if (!done.contains(lesson.lessonId)) continue;
-        GameStep? game;
-        for (final step in lesson.steps) {
-          if (step is GameStep) {
-            game = step;
-            break;
-          }
-        }
-        if (game == null) continue;
-        tiles.add(
-          _PlayTileData(
-            lessonId: lesson.lessonId,
-            unitTitle: unit.title,
-            gameType: game.gameType,
-            iconPath: unit.icon,
-            preview:
-                (ThemePreview.emojis[unit.unitId] ?? const ['🎯']).first,
-          ),
-        );
-      }
-    }
+  void dispose() {
+    strip.dispose();
+    super.dispose();
+  }
 
-    if (tiles.isEmpty) {
-      return Center(
-        child: Container(
-          margin: const EdgeInsets.all(12),
-          padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(AppRadii.xl),
-          ),
-          child: Text(
-            '还没有解锁的游戏\n先去「今天」把一课学完\n（听词 → 跟读 → 小游戏）\n再回到这里重玩',
-            textAlign: TextAlign.center,
-            style: AppFonts.parent(color: AppColors.ink700, height: 1.5),
-          ),
+  Future<void> listen(String w) async {
+    final ticket = ++request;
+    ref.read(lastWord.notifier).state = w;
+    final voice = ref.read(bookVoice);
+    await voice.playAsset(bookAudio(w));
+    if (!mounted ||
+        ticket != request ||
+        ref.read(lastWord) != w ||
+        !TickerMode.valuesOf(context).enabled ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    ref.read(activityLogProvider).complete('word', w);
+    final example = examples[w];
+    if (example != null) await voice.playAsset(bookAudio(example));
+  }
+
+  void choose(int i) {
+    request++;
+    ref.read(bookVoice).stop();
+    ref.read(lastWord.notifier).state = null;
+    ref.read(selectedTopic.notifier).state = i;
+    if (strip.hasClients) {
+      strip.animateTo(
+        (i * 88.0 - strip.position.viewportDimension / 2 + 44).clamp(
+          0,
+          strip.position.maxScrollExtent,
         ),
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
       );
     }
-
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 200,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 0.92,
-      ),
-      itemCount: tiles.length,
-      itemBuilder: (context, i) {
-        final tile = tiles[i];
-        return _PlayTile(
-          data: tile,
-          emoji: PlayPage._gameEmoji[tile.gameType] ?? tile.preview,
-          onTap: () => context.push('/lesson/${tile.lessonId}?focus=game'),
-        );
-      },
-    );
   }
-}
 
-class _PlayTileData {
-  const _PlayTileData({
-    required this.lessonId,
-    required this.unitTitle,
-    required this.gameType,
-    required this.iconPath,
-    required this.preview,
-  });
-
-  final String lessonId;
-  final String unitTitle;
-  final String gameType;
-  final String iconPath;
-  final String preview;
-}
-
-class _PlayTile extends StatelessWidget {
-  const _PlayTile({
-    required this.data,
-    required this.emoji,
-    required this.onTap,
-  });
-
-  final _PlayTileData data;
-  final String emoji;
-  final VoidCallback onTap;
+  Future<void> menu() async {
+    final i = await showDialog<int>(
+      context: context,
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.all(12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680, maxHeight: 680),
+          child: GridView.count(
+            padding: const EdgeInsets.all(10),
+            shrinkWrap: true,
+            crossAxisCount: 4,
+            children: [
+              for (var j = 0; j < topics.length; j++)
+                Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: PictureCard(
+                    label: topics[j].name,
+                    tap: () => Navigator.pop(ctx, j),
+                    child: Picture(topics[j].icon),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (mounted && i != null) choose(i);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(AppRadii.lg),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadii.lg),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                  child: SafeAssetImage(path: data.iconPath, label: emoji),
-                ),
+    final index = ref.watch(selectedTopic);
+    final topic = topics[index];
+    final active = ref.watch(lastWord);
+    final labels =
+        ref.watch(todayPlanProvider).valueOrNull?.childTextLabels ?? false;
+    final done = ref.watch(completedLessonIdsProvider).valueOrNull ?? {};
+    final pack = ref.watch(coursePackProvider).valueOrNull;
+    final games = pack?.units
+        .where(
+          (u) =>
+              u.unitId == topic.id || (topic.letters && u.type == 'alphabet'),
+        )
+        .expand((u) => u.lessons)
+        .where((l) => done.contains(l.lessonId));
+    return ColoredBox(
+      color: const Color(0xffedf8f6),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            SizedBox(
+              height: 102,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: StoryButton(
+                      Icons.grid_view_rounded,
+                      '全部主题',
+                      menu,
+                      size: 64,
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      controller: strip,
+                      scrollDirection: Axis.horizontal,
+                      itemCount: topics.length,
+                      itemExtent: 88,
+                      itemBuilder: (_, i) => Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: 4,
+                        ),
+                        child: PictureCard(
+                          key: ValueKey('topic-${topics[i].id}'),
+                          label: topics[i].name,
+                          active: i == index,
+                          tap: () => choose(i),
+                          child: Picture(topics[i].icon),
+                        ),
+                      ),
+                    ),
+                  ),
+                  StoryButton(
+                    Icons.cloud_rounded,
+                    '擦云猜图',
+                    () {
+                      request++;
+                      ref.read(bookVoice).stop();
+                      context.push('/adventures/peek');
+                    },
+                    color: const Color(0xff518bc9),
+                    size: 62,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: StoryButton(
+                      Icons.headphones_rounded,
+                      '听音选图',
+                      () => startQuiz(context, ref),
+                      color: const Color(0xffff7646),
+                      size: 64,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(emoji, style: const TextStyle(fontSize: 22)),
-              Text(
-                data.unitTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppFonts.display(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.ink900,
-                ),
+            ),
+            Expanded(
+              child: GridView.extent(
+                key: ValueKey(topic.id),
+                maxCrossAxisExtent: 196,
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                children: [
+                  for (final word in topic.words.keys)
+                    PictureCard(
+                      key: ValueKey('word-$word'),
+                      label: word,
+                      tap: () => listen(word),
+                      active: active == word,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Picture(
+                              word,
+                              symbol: topic.colors ? null : topic.words[word],
+                              example: true,
+                            ),
+                          ),
+                          if (labels)
+                            Text(
+                              examples[word] ?? word,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  if (games != null)
+                    for (final l in games)
+                      PictureCard(
+                        label: '复习 ${l.titleEn}',
+                        tap: () {
+                          request++;
+                          ref.read(bookVoice).stop();
+                          context.push(
+                            '/lesson/${l.lessonId}?focus=${l.lessonId == 'u_body_l1' ? 'bear' : 'game'}&review=1',
+                          );
+                        },
+                        badge: Icons.sports_esports_rounded,
+                        child: l.lessonId == 'u_body_l1'
+                            ? const Friend(bear: true)
+                            : Picture(topic.icon),
+                      ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

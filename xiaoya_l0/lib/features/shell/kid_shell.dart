@@ -1,95 +1,145 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_theme.dart';
+import '../../widgets/story.dart';
+import '../../data/providers.dart';
+import '../play/quiz.dart';
 
-class KidShell extends StatelessWidget {
+class KidShell extends ConsumerWidget {
   const KidShell({super.key, required this.navigationShell});
   final StatefulNavigationShell navigationShell;
-
-  static const _tabs = <_TabSpec>[
-    _TabSpec(Icons.home_rounded, '今天'),
-    _TabSpec(Icons.sports_esports_rounded, '玩玩'),
-    _TabSpec(Icons.local_florist_rounded, '花园'),
-    _TabSpec(Icons.tv_rounded, '动画'),
-  ];
-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface.withValues(alpha: 0.98),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.sky500.withValues(alpha: 0.12),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 78,
-            child: Row(
-              children: [
-                for (var i = 0; i < _tabs.length; i++)
-                  Expanded(
-                    child: InkWell(
-                      onTap: () => navigationShell.goBranch(
-                        i,
-                        initialLocation: i == navigationShell.currentIndex,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: navigationShell.currentIndex == i
-                                  ? AppColors.sky100
-                                  : Colors.transparent,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadii.md),
-                            ),
-                            child: Icon(
-                              _tabs[i].icon,
-                              size: 26,
-                              color: navigationShell.currentIndex == i
-                                  ? AppColors.coral500
-                                  : AppColors.ink300,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            _tabs[i].label,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: navigationShell.currentIndex == i
-                                  ? AppColors.coral500
-                                  : AppColors.ink300,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final current = navigationShell.currentIndex;
+    final plan = ref.watch(todayPlanProvider).valueOrNull;
+    final labels =
+        plan?.childTextLabels == true &&
+        MediaQuery.sizeOf(context).height > 480;
+    void open(int i) {
+      ref.read(bookVoice).stop();
+      ref.read(lastWord.notifier).state = null;
+      navigationShell.goBranch(i);
+      if (i == 3) ref.read(bookVoice).playAsset('audio/studio/cinema.wav');
+      if (i == 1) ref.read(bookVoice).playAsset('audio/book/tap_a_picture.wav');
+    }
+
+    Widget tab(int i, IconData icon, String label) {
+      final selected =
+          current ==
+          (i == 5
+              ? 3
+              : i == 3
+              ? -1
+              : i);
+      final button = Semantics(
+        selected: selected,
+        child: Container(
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              width: 3,
+              color: selected ? const Color(0xff22576c) : Colors.transparent,
             ),
           ),
+          child: StoryButton(
+            icon,
+            label,
+            () {
+              if (i == 4) {
+                ref.read(bookVoice).stop();
+                ref.read(lastWord.notifier).state = null;
+                context.push('/adventures');
+                return;
+              }
+              if (i == 3) {
+                startQuiz(context, ref);
+                return;
+              }
+              if (!selected) {
+                open(i == 5 ? 3 : i);
+                return;
+              }
+              if (i == 1) {
+                ref.read(bookVoice).playAsset('audio/book/tap_a_picture.wav');
+              }
+              if (i == 2) {
+                ref.read(bookVoice).playAsset('audio/book/great_job.wav');
+              }
+              if (i == 5) {
+                ref.read(bookVoice).playAsset('audio/studio/cinema.wav');
+              }
+              if (i == 0) {
+                ref.read(bookVoice).playAsset('audio/prompts/hello.wav');
+              }
+            },
+            size: i == 4 ? 76 : 64,
+            color: const [
+              Color(0xff509ace),
+              Color(0xff16ab9c),
+              Color(0xffe97394),
+              Color(0xffff7747),
+              Color(0xff8662d7),
+              Color(0xfff05974),
+            ][i],
+          ),
         ),
+      );
+      if (!labels) return button;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          button,
+          ExcludeSemantics(
+            child: Text(
+              i == 5 ? '放映厅' : label,
+              style: TextStyle(
+                color: selected
+                    ? const Color(0xff164363)
+                    : const Color(0xff4f748b),
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(child: navigationShell),
+          if (plan?.softCapHit != true)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: MediaQuery.sizeOf(context).width
+                        .clamp(490, 750)
+                        .toDouble(),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        tab(0, Icons.home_rounded, '今天'),
+                        tab(1, Icons.menu_book_rounded, '点读'),
+                        tab(4, Icons.auto_awesome_rounded, '互动乐园'),
+                        if (plan?.localVideoEnabled != false)
+                          tab(5, Icons.smart_display_rounded, '小芽放映厅'),
+                        tab(3, Icons.headphones_rounded, '听音选图'),
+                        tab(2, Icons.local_florist_rounded, '花园'),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
-}
-
-class _TabSpec {
-  const _TabSpec(this.icon, this.label);
-  final IconData icon;
-  final String label;
 }

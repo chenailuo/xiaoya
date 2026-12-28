@@ -30,6 +30,12 @@ class _ParentGatePageState extends State<ParentGatePage> {
     _roll();
   }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   void _roll() {
     final r = Random();
     _a = 10 + r.nextInt(40);
@@ -78,8 +84,7 @@ class _ParentGatePageState extends State<ParentGatePage> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: ListView(
             children: [
               Text(
                 '请计算：$_a + $_b = ?',
@@ -110,7 +115,10 @@ class _ParentGatePageState extends State<ParentGatePage> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 12),
-                Text(_error!, style: const TextStyle(color: AppColors.coral600)),
+                Text(
+                  _error!,
+                  style: const TextStyle(color: AppColors.coral600),
+                ),
               ],
               const SizedBox(height: 24),
               FilledButton(

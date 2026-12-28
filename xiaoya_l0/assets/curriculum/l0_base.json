@@ -157,7 +157,7 @@
             {
               "type": "reward",
               "stars": 1,
-              "sticker": null,
+              "sticker": "bear",
               "encourageAudio": "audio/rewards/great_job.mp3",
               "encourageVoiceText": "Great job!",
               "encourageCanPic": false
@@ -460,6 +460,11 @@
                     "id": "leg",
                     "image": "images/words/leg.jpg",
                     "audio": "audio/words/leg.mp3"
+                  },
+                  {
+                    "id": "hand",
+                    "image": "images/words/hand.jpg",
+                    "audio": "audio/words/hand.mp3"
                   }
                 ],
                 "promptAudio": "audio/prompts/flip_match.mp3",
@@ -1180,6 +1185,11 @@
                     "id": "pink",
                     "image": "images/words/pink.jpg",
                     "audio": "audio/words/pink.mp3"
+                  },
+                  {
+                    "id": "red",
+                    "image": "images/words/red.jpg",
+                    "audio": "audio/words/red.mp3"
                   }
                 ],
                 "promptAudio": "audio/prompts/flip_match.mp3",

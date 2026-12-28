@@ -1,396 +1,182 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_fonts.dart';
-import '../../core/theme/app_theme.dart';
-import '../../data/models/course_pack.dart';
+import '../play/quiz.dart';
 import '../../data/providers.dart';
-import '../../data/repositories/progress_repository.dart';
-import '../../widgets/safe_asset_image.dart';
+import '../../widgets/sticker.dart';
+import '../../widgets/story.dart';
 import '../../widgets/star_wallet.dart';
 
 class GardenPage extends ConsumerStatefulWidget {
   const GardenPage({super.key});
-
   @override
-  ConsumerState<GardenPage> createState() => _GardenPageState();
+  ConsumerState<GardenPage> createState() => _GardenState();
 }
 
-class _GardenPageState extends ConsumerState<GardenPage> {
-  final GlobalKey _gardenKey = GlobalKey();
-  bool _recycleHighlight = false;
-
-  Sticker? _stickerMeta(CoursePack pack, String id) {
-    for (final s in pack.stickers) {
-      if (s.id == id) return s;
-    }
-    return null;
-  }
-
-  void _onDragEnd(String stickerId, Offset globalTopLeft) {
-    final box = _gardenKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize) return;
-    const size = 80.0;
-    // Draggable reports feedback top-left; garden stores center fractions.
-    final centerGlobal = globalTopLeft + const Offset(size / 2, size / 2);
-    final local = box.globalToLocal(centerGlobal);
-    final inside = local.dx >= 0 &&
-        local.dy >= 0 &&
-        local.dx <= box.size.width &&
-        local.dy <= box.size.height;
-
-    final repo = ref.read(progressRepositoryProvider);
-    if (!inside || local.dy > box.size.height * 0.88) {
-      // Dropped outside or onto the recycle strip → back to tray.
-      repo.removeStickerFromGarden(stickerId);
-      setState(() => _recycleHighlight = false);
-      return;
-    }
-
-    final x = (local.dx / box.size.width).clamp(0.08, 0.92);
-    final y = (local.dy / box.size.height).clamp(0.08, 0.82);
-    repo.updateGardenItemPosition(stickerId: stickerId, x: x, y: y);
-    setState(() => _recycleHighlight = false);
-  }
-
+class _GardenState extends ConsumerState<GardenPage> {
+  final field = GlobalKey();
   @override
   Widget build(BuildContext context) {
-    final rewards = ref.watch(rewardsProvider);
-    final packAsync = ref.watch(coursePackProvider);
+    final voice = ref.watch(bookVoice);
+    final reward = ref.watch(rewardsProvider).valueOrNull;
+    final repo = ref.watch(progressRepositoryProvider);
+    if (reward == null) return const Center(child: CircularProgressIndicator());
+    final items = repo.decodeGardenItems(reward);
+    final unlocked = repo.decodeStickers(reward).reversed.toList();
+    Widget sticker(String id, double size) =>
+        SizedBox.square(dimension: size, child: GardenSticker(id));
+    void speak(String id) => voice.playAsset(stickerSound(id));
+    double stickerSize(Size area) => min(
+      136.0,
+      area.shortestSide *
+          (items.length < 5
+              ? .32
+              : items.length < 10
+              ? .24
+              : items.length < 20
+              ? .15
+              : .125),
+    );
+    void place(String id, Offset center) {
+      final box = field.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.hasSize) return;
+      final local = box.globalToLocal(center);
+      if (!(Offset.zero & box.size).contains(local)) return;
+      final side = stickerSize(box.size);
+      final x = (local.dx - side / 2) / (box.size.width - side);
+      final y = (local.dy - side / 2) / (box.size.height - side);
+      if (items.any((e) => e.id == id)) {
+        repo.updateGardenItemPosition(stickerId: id, x: x, y: y);
+      } else {
+        repo.placeStickerInGarden(id, x: x, y: y);
+      }
+      speak(id);
+    }
 
-    return DecoratedBox(
-      decoration: const BoxDecoration(gradient: AppColors.kidGradient),
+    return Meadow(
       child: SafeArea(
-        child: packAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('$e')),
-          data: (pack) {
-            return rewards.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('$e')),
-              data: (reward) {
-                final repo = ref.read(progressRepositoryProvider);
-                final unlocked = repo.decodeStickers(reward);
-                final placed = repo.decodeGardenItems(reward);
-                final placedIds = placed.map((e) => e.id).toSet();
-                final trayHasFree = unlocked.any((id) => !placedIds.contains(id));
-
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Text('🌼', style: AppFonts.display(fontSize: 34)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              '花园',
-                              style: AppFonts.display(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.ink900,
-                              ),
-                            ),
-                          ),
-                          StarWallet(stars: reward.starsTotal),
-                        ],
-                      ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          unlocked.isEmpty
-                              ? '学完一课主题会送贴纸，点贴纸摆进花园'
-                              : '点上面贴纸放进花园，拖一拖换位置',
-                          style: AppFonts.parent(
-                            color: AppColors.ink500,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        height: 92,
-                        child: unlocked.isEmpty
-                            ? _EmptyHint(
-                                emoji: '⭐',
-                                imagePath: 'images/mascot/chick_wave.webp',
-                                showText: true,
-                                text: '先去「今天」学完一课，贴纸会出现在这里',
-                              )
-                            : ListView.separated(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: unlocked.length,
-                                separatorBuilder: (context, _) =>
-                                    const SizedBox(width: 10),
-                                itemBuilder: (context, i) {
-                                  final id = unlocked[i];
-                                  final meta = _stickerMeta(pack, id);
-                                  final already = placedIds.contains(id);
-                                  return _TraySticker(
-                                    imagePath: meta?.image ??
-                                        'images/stickers/$id.webp',
-                                    dimmed: already,
-                                    onTap: () {
-                                      if (already) {
-                                        repo.removeStickerFromGarden(id);
-                                      } else {
-                                        repo.placeStickerInGarden(id);
-                                      }
-                                    },
-                                  );
-                                },
-                              ),
-                      ),
-                      const SizedBox(height: 10),
-                      Expanded(
-                        child: Container(
-                          key: _gardenKey,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.mint300.withValues(alpha: 0.4),
-                            borderRadius: BorderRadius.circular(AppRadii.xl),
-                            border: Border.all(
-                              color: AppColors.teal400.withValues(alpha: 0.35),
-                              width: 2,
-                            ),
-                          ),
-                          child: LayoutBuilder(
-                            builder: (context, constraints) {
-                              if (placed.isEmpty) {
-                                return _EmptyHint(
-                                  emoji: trayHasFree ? '👆' : '🌱',
-                                  imagePath: 'images/mascot/chick_wave.webp',
-                                  showText: true,
-                                  text: unlocked.isEmpty
-                                      ? '先去「今天」学一课吧'
-                                      : trayHasFree
-                                          ? '点上面贴纸摆进来'
-                                          : '拖一拖换位置',
-                                );
-                              }
-                              return Stack(
-                                children: [
-                                  for (final item in placed)
-                                    _PlacedSticker(
-                                      item: item,
-                                      imagePath: _stickerMeta(pack, item.id)
-                                              ?.image ??
-                                          'images/stickers/${item.id}.webp',
-                                      area: Size(
-                                        constraints.maxWidth,
-                                        constraints.maxHeight,
-                                      ),
-                                      onDragStarted: () => setState(
-                                        () => _recycleHighlight = true,
-                                      ),
-                                      onDragEnd: (global) =>
-                                          _onDragEnd(item.id, global),
-                                      onDoubleTap: () =>
-                                          repo.removeStickerFromGarden(item.id),
-                                    ),
-                                  Positioned(
-                                    left: 12,
-                                    right: 12,
-                                    bottom: 10,
-                                    child: AnimatedOpacity(
-                                      duration:
-                                          const Duration(milliseconds: 160),
-                                      opacity: _recycleHighlight ? 1 : 0.55,
-                                      child: Container(
-                                        height: 52,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          color: _recycleHighlight
-                                              ? AppColors.coral400
-                                                  .withValues(alpha: 0.85)
-                                              : AppColors.surface
-                                                  .withValues(alpha: 0.72),
-                                          borderRadius: BorderRadius.circular(
-                                            AppRadii.pill,
-                                          ),
-                                          border: Border.all(
-                                            color: AppColors.coral500
-                                                .withValues(alpha: 0.45),
-                                            width: 2,
-                                          ),
-                                        ),
-                                        child: Icon(
-                                          Icons.keyboard_return_rounded,
-                                          size: 28,
-                                          color: _recycleHighlight
-                                              ? Colors.white
-                                              : AppColors.ink500,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  StarWallet(stars: reward.starsTotal),
+                  const Spacer(),
+                  StoryButton(
+                    Icons.play_arrow_rounded,
+                    '和小熊玩听音游戏',
+                    () => startQuiz(context, ref, topicIndex: 0),
+                    color: const Color(0xffff7246),
                   ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyHint extends StatelessWidget {
-  const _EmptyHint({
-    required this.emoji,
-    required this.imagePath,
-    required this.showText,
-    required this.text,
-  });
-
-  final String emoji;
-  final String imagePath;
-  final bool showText;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 88,
-            height: 88,
-            child: SafeAssetImage(path: imagePath, label: emoji),
-          ),
-          const SizedBox(height: 8),
-          Text(emoji, style: const TextStyle(fontSize: 28)),
-          if (showText) ...[
-            const SizedBox(height: 6),
-            Text(
-              text,
-              textAlign: TextAlign.center,
-              style: AppFonts.parent(color: AppColors.ink700, fontSize: 15),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _TraySticker extends StatelessWidget {
-  const _TraySticker({
-    required this.imagePath,
-    required this.dimmed,
-    this.onTap,
-  });
-
-  final String imagePath;
-  final bool dimmed;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: dimmed ? '收回贴纸' : '摆进花园',
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 160),
-          opacity: dimmed ? 0.4 : 1,
-          child: Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-              color: AppColors.sun300.withValues(alpha: 0.55),
-              borderRadius: BorderRadius.circular(AppRadii.md),
-              border: Border.all(
-                color: dimmed ? AppColors.ink300 : AppColors.sun500,
-                width: 3,
+                ],
               ),
             ),
-            padding: const EdgeInsets.all(6),
-            child: Stack(
-              children: [
-                SafeAssetImage(path: imagePath, label: '⭐'),
-                if (dimmed)
-                  const Align(
-                    alignment: Alignment.bottomRight,
-                    child: Icon(
-                      Icons.undo_rounded,
-                      size: 22,
-                      color: AppColors.ink700,
-                    ),
-                  ),
-              ],
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, b) {
+                  final size = stickerSize(b.biggest);
+                  return Stack(
+                    key: field,
+                    fit: StackFit.expand,
+                    children: [
+                      if (items.isEmpty)
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: GestureDetector(
+                            onTap: () {
+                              if (unlocked.isNotEmpty) {
+                                speak(unlocked.first);
+                                repo.placeStickerInGarden(unlocked.first);
+                              } else {
+                                startQuiz(context, ref, topicIndex: 0);
+                              }
+                            },
+                            child: SizedBox.square(
+                              dimension: size * 1.5,
+                              child: const Friend(),
+                            ),
+                          ),
+                        ),
+                      for (final item in items)
+                        Positioned(
+                          left: item.x * (b.maxWidth - size),
+                          top: item.y * (b.maxHeight - size),
+                          child: GestureDetector(
+                            onTap: () => speak(item.id),
+                            onDoubleTap: () =>
+                                repo.removeStickerFromGarden(item.id),
+                            child: Draggable<String>(
+                              key: ValueKey('placed-${item.id}'),
+                              data: item.id,
+                              feedback: sticker(item.id, size),
+                              childWhenDragging: SizedBox.square(
+                                dimension: size,
+                              ),
+                              onDragEnd: (d) => place(
+                                item.id,
+                                d.offset + Offset(size / 2, size / 2),
+                              ),
+                              child: sticker(item.id, size),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PlacedSticker extends StatelessWidget {
-  const _PlacedSticker({
-    required this.item,
-    required this.imagePath,
-    required this.area,
-    required this.onDragEnd,
-    required this.onDragStarted,
-    required this.onDoubleTap,
-  });
-
-  final GardenItem item;
-  final String imagePath;
-  final Size area;
-  final void Function(Offset global) onDragEnd;
-  final VoidCallback onDragStarted;
-  final VoidCallback onDoubleTap;
-
-  @override
-  Widget build(BuildContext context) {
-    const size = 80.0;
-    final left = (item.x * area.width - size / 2).clamp(0.0, area.width - size);
-    final top =
-        (item.y * area.height - size / 2).clamp(0.0, area.height - size);
-    return Positioned(
-      left: left,
-      top: top,
-      child: GestureDetector(
-        onDoubleTap: onDoubleTap,
-        child: Draggable<String>(
-          data: item.id,
-          onDragStarted: onDragStarted,
-          feedback: Material(
-            color: Colors.transparent,
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: SafeAssetImage(path: imagePath, label: '⭐'),
-            ),
-          ),
-          childWhenDragging: Opacity(
-            opacity: 0.2,
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: SafeAssetImage(path: imagePath, label: '⭐'),
-            ),
-          ),
-          onDragEnd: (details) => onDragEnd(details.offset),
-          child: SizedBox(
-            width: size,
-            height: size,
-            child: SafeAssetImage(path: imagePath, label: '⭐'),
-          ),
+            if (unlocked.isNotEmpty)
+              SizedBox(
+                height: 94,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  children: [
+                    for (final id in unlocked)
+                      Padding(
+                        padding: const EdgeInsets.all(5),
+                        child: Material(
+                          color: Colors.white,
+                          shape: const CircleBorder(),
+                          child: Draggable<String>(
+                            key: ValueKey('tray-$id'),
+                            axis: null,
+                            affinity: Axis.vertical,
+                            data: id,
+                            feedback: sticker(id, 84),
+                            onDragEnd: (d) =>
+                                place(id, d.offset + const Offset(42, 42)),
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: () {
+                                if (items.any((i) => i.id == id)) {
+                                  repo.removeStickerFromGarden(id);
+                                } else {
+                                  speak(id);
+                                  repo.placeStickerInGarden(id);
+                                }
+                              },
+                              child: Stack(
+                                children: [
+                                  sticker(id, 84),
+                                  if (items.any((i) => i.id == id))
+                                    const Icon(
+                                      Icons.check_circle,
+                                      color: Colors.teal,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
     );

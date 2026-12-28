@@ -78,7 +78,8 @@ class CourseDefaults {
       dailyMinuteHints: hints.isEmpty
           ? const {'easy': 10, 'normal': 15, 'hard': 20}
           : hints,
-      dailySoftCapMinutes: (json['dailySoftCapMinutes'] as num?)?.toInt() ?? 120,
+      dailySoftCapMinutes:
+          (json['dailySoftCapMinutes'] as num?)?.toInt() ?? 120,
       externalVideoEnabled: json['externalVideoEnabled'] as bool? ?? false,
       localVideoEnabled: json['localVideoEnabled'] as bool? ?? true,
       childTextLabels: json['childTextLabels'] as bool? ?? false,
@@ -92,9 +93,9 @@ class Videos {
   final List<dynamic> external;
 
   factory Videos.fromJson(Map<String, dynamic> json) => Videos(
-        local: json['local'] as List? ?? const [],
-        external: json['external'] as List? ?? const [],
-      );
+    local: json['local'] as List? ?? const [],
+    external: json['external'] as List? ?? const [],
+  );
 
   bool get hasAnyLocal => local.isNotEmpty;
   bool get hasAnyExternal => external.isNotEmpty;
@@ -111,10 +112,10 @@ class Sticker {
   final String unlockAfterLesson;
 
   factory Sticker.fromJson(Map<String, dynamic> json) => Sticker(
-        id: json['id'] as String,
-        image: json['image'] as String,
-        unlockAfterLesson: json['unlockAfterLesson'] as String,
-      );
+    id: json['id'] as String,
+    image: json['image'] as String,
+    unlockAfterLesson: json['unlockAfterLesson'] as String,
+  );
 }
 
 class Unit {
@@ -135,15 +136,15 @@ class Unit {
   final List<Lesson> lessons;
 
   factory Unit.fromJson(Map<String, dynamic> json) => Unit(
-        unitId: json['unitId'] as String,
-        type: json['type'] as String? ?? 'vocabulary',
-        title: json['title'] as String? ?? '',
-        titleZh: json['titleZh'] as String?,
-        icon: json['icon'] as String? ?? '',
-        lessons: (json['lessons'] as List? ?? [])
-            .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    unitId: json['unitId'] as String,
+    type: json['type'] as String? ?? 'vocabulary',
+    title: json['title'] as String? ?? '',
+    titleZh: json['titleZh'] as String?,
+    icon: json['icon'] as String? ?? '',
+    lessons: (json['lessons'] as List? ?? [])
+        .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class Lesson {
@@ -162,14 +163,14 @@ class Lesson {
   final List<LessonStep> steps;
 
   factory Lesson.fromJson(Map<String, dynamic> json) => Lesson(
-        lessonId: json['lessonId'] as String,
-        order: (json['order'] as num?)?.toInt() ?? 0,
-        kind: json['kind'] as String? ?? 'new_word',
-        titleEn: json['titleEn'] as String?,
-        steps: (json['steps'] as List? ?? [])
-            .map((e) => LessonStep.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    lessonId: json['lessonId'] as String,
+    order: (json['order'] as num?)?.toInt() ?? 0,
+    kind: json['kind'] as String? ?? 'new_word',
+    titleEn: json['titleEn'] as String?,
+    steps: (json['steps'] as List? ?? [])
+        .map((e) => LessonStep.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 sealed class LessonStep {
@@ -196,10 +197,10 @@ class IntroStep extends LessonStep {
   final String? voiceText;
 
   factory IntroStep.fromJson(Map<String, dynamic> json) => IntroStep(
-        audio: json['audio'] as String?,
-        image: json['image'] as String?,
-        voiceText: json['voiceText'] as String?,
-      );
+    audio: json['audio'] as String?,
+    image: json['image'] as String?,
+    voiceText: json['voiceText'] as String?,
+  );
 }
 
 class WordItem {
@@ -219,15 +220,19 @@ class WordItem {
   final WordItem? example;
 
   factory WordItem.fromJson(Map<String, dynamic> json) => WordItem(
-        id: json['id'] as String? ?? json['en'] as String? ?? '',
-        en: json['en'] as String? ?? '',
-        zh: json['zh'] as String?,
-        image: json['image'] as String?,
-        audio: json['audio'] as String?,
-        example: json['example'] is Map<String, dynamic>
-            ? WordItem.fromJson(json['example'] as Map<String, dynamic>)
-            : null,
-      );
+    id:
+        json['id'] as String? ??
+        json['letter'] as String? ??
+        json['en'] as String? ??
+        '',
+    en: json['en'] as String? ?? json['letter'] as String? ?? '',
+    zh: json['zh'] as String?,
+    image: json['image'] as String?,
+    audio: json['audio'] as String? ?? json['nameAudio'] as String?,
+    example: json['example'] is Map<String, dynamic>
+        ? WordItem.fromJson(json['example'] as Map<String, dynamic>)
+        : null,
+  );
 }
 
 class WordStep extends LessonStep {
@@ -237,14 +242,14 @@ class WordStep extends LessonStep {
   final List<WordItem>? letters;
 
   factory WordStep.fromJson(Map<String, dynamic> json) => WordStep(
-        words: (json['words'] as List?)
-            ?.map((e) => WordItem.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        mode: json['mode'] as String?,
-        letters: (json['letters'] as List?)
-            ?.map((e) => WordItem.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    words: (json['words'] as List?)
+        ?.map((e) => WordItem.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    mode: json['mode'] as String?,
+    letters: (json['letters'] as List?)
+        ?.map((e) => WordItem.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 
   List<WordItem> get displayItems =>
       (mode == 'alphabet' ? letters : words) ?? const [];
@@ -257,10 +262,10 @@ class ReadTarget {
   final String? audio;
 
   factory ReadTarget.fromJson(Map<String, dynamic> json) => ReadTarget(
-        en: json['en'] as String? ?? '',
-        image: json['image'] as String?,
-        audio: json['audio'] as String?,
-      );
+    en: json['en'] as String? ?? '',
+    image: json['image'] as String?,
+    audio: json['audio'] as String?,
+  );
 }
 
 class ReadAloudStep extends LessonStep {
@@ -268,10 +273,10 @@ class ReadAloudStep extends LessonStep {
   final List<ReadTarget> targets;
 
   factory ReadAloudStep.fromJson(Map<String, dynamic> json) => ReadAloudStep(
-        targets: (json['targets'] as List? ?? [])
-            .map((e) => ReadTarget.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    targets: (json['targets'] as List? ?? [])
+        .map((e) => ReadTarget.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class GameStep extends LessonStep {
@@ -280,9 +285,9 @@ class GameStep extends LessonStep {
   final Map<String, dynamic> config;
 
   factory GameStep.fromJson(Map<String, dynamic> json) => GameStep(
-        gameType: json['gameType'] as String? ?? 'find_object',
-        config: Map<String, dynamic>.from(json['config'] as Map? ?? {}),
-      );
+    gameType: json['gameType'] as String? ?? 'find_object',
+    config: Map<String, dynamic>.from(json['config'] as Map? ?? {}),
+  );
 }
 
 class RewardStep extends LessonStep {
@@ -301,12 +306,12 @@ class RewardStep extends LessonStep {
   final bool encourageCanPic;
 
   factory RewardStep.fromJson(Map<String, dynamic> json) => RewardStep(
-        stars: (json['stars'] as num?)?.toInt() ?? 1,
-        sticker: json['sticker'] as String?,
-        encourageAudio: json['encourageAudio'] as String?,
-        encourageVoiceText: json['encourageVoiceText'] as String?,
-        encourageCanPic: json['encourageCanPic'] as bool? ?? false,
-      );
+    stars: (json['stars'] as num?)?.toInt() ?? 1,
+    sticker: json['sticker'] as String?,
+    encourageAudio: json['encourageAudio'] as String?,
+    encourageVoiceText: json['encourageVoiceText'] as String?,
+    encourageCanPic: json['encourageCanPic'] as bool? ?? false,
+  );
 }
 
 class LessonOrder {
@@ -321,12 +326,12 @@ class LessonOrder {
   final List<LessonOrderItem> sequence;
 
   factory LessonOrder.fromJson(Map<String, dynamic> json) => LessonOrder(
-        packId: json['packId'] as String? ?? 'l0_base',
-        version: (json['version'] as num?)?.toInt() ?? 1,
-        sequence: (json['sequence'] as List? ?? [])
-            .map((e) => LessonOrderItem.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    packId: json['packId'] as String? ?? 'l0_base',
+    version: (json['version'] as num?)?.toInt() ?? 1,
+    sequence: (json['sequence'] as List? ?? [])
+        .map((e) => LessonOrderItem.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class LessonOrderItem {

@@ -394,6 +394,11 @@
                 "id": "pink",
                 "image": "images/words/pink.webp",
                 "audio": "audio/words/pink.mp3"
+              },
+              {
+                "id": "red",
+                "image": "images/words/red.webp",
+                "audio": "audio/words/red.mp3"
               }
             ],
             "promptAudio": "audio/prompts/flip_match.mp3",

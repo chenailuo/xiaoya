@@ -27,7 +27,7 @@ class StarWallet extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('★', style: TextStyle(color: AppColors.star, fontSize: 20)),
+          const Icon(Icons.star_rounded, color: AppColors.star, size: 26),
           const SizedBox(width: 6),
           Text(
             '$stars',

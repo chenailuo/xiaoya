@@ -53,8 +53,7 @@ class ParentRemindersPage extends ConsumerWidget {
                       selectedColor: AppColors.coral400.withValues(alpha: 0.35),
                       checkmarkColor: AppColors.coral600,
                       onSelected: (v) async {
-                        final scheduler =
-                            ref.read(reminderSchedulerProvider);
+                        final scheduler = ref.read(reminderSchedulerProvider);
                         if (v) {
                           await scheduler.requestOsPermission();
                         }
@@ -108,10 +107,7 @@ class ParentRemindersPage extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(
                   '本地通知按「星期 + 时刻」重复；无网络也可工作。',
-                  style: AppFonts.parent(
-                    color: AppColors.ink500,
-                    fontSize: 13,
-                  ),
+                  style: AppFonts.parent(color: AppColors.ink500, fontSize: 13),
                 ),
               ],
             );
