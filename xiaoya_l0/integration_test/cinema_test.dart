@@ -93,9 +93,9 @@ void main() {
         await t.tap(find.byIcon(Icons.replay_rounded));
         await t.pump(const Duration(milliseconds: 630));
         expect(controller().value.isPlaying, isTrue);
-        await t.tap(find.byIcon(Icons.closed_caption_off_rounded));
+        await t.tap(find.byIcon(Icons.closed_caption_rounded));
         await t.pump(const Duration(milliseconds: 450));
-        expect(find.byIcon(Icons.closed_caption_rounded), findsOneWidget);
+        expect(find.byIcon(Icons.closed_caption_off_rounded), findsOneWidget);
       }
       final game = find.byWidgetPredicate(
         (w) => w is Adventures && w.scene == f.game && w.practice,

@@ -41,11 +41,14 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/privacy.txt
     - assets/curriculum/
     - assets/movies/
     - assets/audio/words/
     - assets/audio/book/
     - assets/audio/adventures/
+    - assets/audio/songs/
+    - assets/audio/mia/
     - assets/audio/studio/
     - assets/audio/prompts/
     - assets/audio/rewards/

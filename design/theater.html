@@ -26,11 +26,21 @@ aside{max-width:1190px;margin:auto;padding:0 clamp(18px,4vw,56px) 30px}
 aside details{padding:5px 20px;background:#e0f5ed;border-radius:18px;border:0}
 aside video{aspect-ratio:3/4;max-height:68vh;max-width:430px;margin:12px auto;border-radius:16px;object-fit:contain}
 @media(max-width:600px){header{align-items:flex-start;gap:14px}header p{font-size:14px} .notes{padding:16px}}
+.chants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px}
+.chant{background:#fff;padding:15px;border-radius:20px}
+audio{width:100%}output{display:block;color:#14665d;font-size:19px;font-weight:700}
 </style>
 <header>
 <img alt="" src="../xiaoya_l0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png">
 <div><h1>小芽放映厅</h1><p>家庭预览 · 选择一集听听看。下方是孩子在 App 里看完后可以玩的游戏。</p></div>
 </header>
+<aside><div class="chants"><div class="chant"><h2>I Can Jump!</h2>
+    <audio controls preload="none" src="../xiaoya_l0/assets/audio/songs/jump.wav"></audio>
+    <output>♫</output></div><div class="chant"><h2>Count the Chicks</h2>
+    <audio controls preload="none" src="../xiaoya_l0/assets/audio/songs/chicks.wav"></audio>
+    <output>♫</output></div><div class="chant"><h2>Good Night</h2>
+    <audio controls preload="none" src="../xiaoya_l0/assets/audio/songs/night.wav"></audio>
+    <output>♫</output></div></div></aside>
 <aside><details><summary>看看片尾怎么玩　·　种花游戏实录</summary>
 <p>模拟器无声录屏，约 21 秒。在 App 里，孩子能听到每一步的英语提示。</p>
 <video controls playsinline preload="none" aria-label="种花游戏操作" src="shots/v21-grow.mp4" poster="shots/v21-grow-end.jpg"></video>
@@ -183,8 +193,24 @@ aside video{aspect-ratio:3/4;max-height:68vh;max-width:430px;margin:12px auto;bo
 </main>
 <footer>本页直接播放项目里的本地短片。要体验拖动和跟读，请打开小芽，点底部粉色播放图标。当前为开发版合成语音。</footer>
 <script>
+const captions = {"tidy": [[0.5, "Oh! Look at all the toys!"], [3.9, "Let's tidy up."], [6.6, "A ball!"], [9, "Put the ball in the box."], [12.4, "A car!"], [14.5, "Put the car in the box."], [18, "A robot!"], [20.2, "In it goes!"], [24.1, "All tidy!"], [27, "Thank you!"]], "train": [[0.6, "Here comes the train!"], [4.3, "Who's getting on?"], [6.6, "A rabbit!"], [9, "Hop on, rabbit!"], [12.1, "Look! A panda!"], [15, "Hop on, panda!"], [18.2, "Who's that?"], [20.6, "It's a bear!"], [23, "Hop on, bear!"], [26.2, "All aboard!"], [29, "Bye-bye!"]], "count": [[0.7, "Look! Three eggs."], [4, "What's inside?"], [6.5, "One little chick!"], [11.5, "Two little chicks!"], [16.5, "Three little chicks!"], [20.4, "Let's count."], [22.5, "One."], [24, "Two."], [25.5, "Three!"], [27.4, "Three little chicks!"]], "warm": [[0.6, "It's snowing!"], [3.5, "Brrr! I'm cold."], [6, "A hat!"], [8.4, "Put on your hat."], [11.6, "A scarf!"], [14, "Put on your scarf."], [17.7, "Boots!"], [20, "Put on your boots."], [23.8, "Now I'm warm!"], [27, "Let's play!"]], "sea": [[0.5, "Who lives in the sea?"], [3.9, "I see a fish."], [6.8, "Swim, little fish!"], [10.1, "I see a turtle."], [13.3, "Hello, turtle!"], [16.4, "Where's the crab?"], [19.7, "There it is!"], [22.1, "A little red crab."], [25.7, "Bye-bye, friends!"]], "picnic": [[0.4, "It's picnic time!"], [3.6, "I'm hungry."], [6.2, "Can I have an apple, please?"], [10, "Thank you!"], [12.3, "Can I have a banana, please?"], [16.1, "Yummy!"], [18.4, "Can I have a strawberry, please?"], [22.9, "Mmm! So sweet!"], [26.7, "My tummy is full!"]], "balloons": [[0.6, "Look up!"], [3.5, "A red balloon."], [6.3, "Red!"], [8.7, "A yellow balloon."], [11.5, "Yellow!"], [13.8, "A blue balloon."], [16.5, "Blue!"], [18.8, "Red, yellow, and blue."], [22.3, "Up, up, up!"], [25.6, "Bye-bye, balloons!"]], "move": [[0.6, "Hello! Watch me."], [3.7, "I can jump!"], [7, "Can you jump?"], [11.3, "I can wave."], [14.5, "Can you wave?"], [18.9, "I can dance!"], [22, "Can you dance?"], [26.4, "Let's dance together!"]], "shapes": [[0.7, "Let's build a house!"], [4.1, "A square."], [6.6, "A blue square."], [10, "A triangle."], [12.8, "A red triangle."], [16, "A circle."], [18.6, "A yellow circle."], [22.2, "Look! A little house!"], [26.1, "Knock, knock!"], [28.2, "Hello!"]], "where": [[0.5, "Where is my ball?"], [4.3, "It's on the table."], [8.4, "On the table."], [11.7, "Where is it now?"], [14.8, "It's under the table."], [18.6, "Under the table."], [21.7, "Where did it go?"], [25.5, "It's in the box!"], [29, "I found it!"]], "weather": [[0.5, "What's the weather like?"], [3.7, "It's sunny!"], [6.7, "Hello, sun!"], [9.5, "Here come the clouds."], [12.5, "It's raining!"], [15.7, "Drip, drop, drip!"], [18.9, "Brrr! It's cold."], [22, "It's snowing!"], [25, "Look at the snow!"], [28.2, "Let's catch a snowflake."]], "garden": [[0.4, "Let's grow a flower."], [3.6, "A little seed."], [6.3, "In it goes!"], [9.4, "Water the seed."], [13.1, "Look! A little leaf!"], [16.4, "Up, up, up!"], [19.6, "It's growing!"], [23.1, "A yellow flower!"], [26.3, "Thank you, little seed."], [29.4, "Bye-bye!"]], "feel": [[0.6, "How do you feel?"], [3.6, "I'm happy!"], [6.2, "Show me a smile!"], [9.8, "Oh, my balloon!"], [12.5, "I'm sad."], [15.7, "I need a hug."], [18.9, "Thank you."], [22.4, "I'm sleepy."], [25.5, "Time for a nap."], [28.6, "Sleep tight!"]], "lunch": [[0.5, "I'm hungry!"], [3.4, "Let's make a sandwich."], [6.8, "Bread, please."], [9.8, "Here you are!"], [12.5, "Cheese, please."], [15.9, "A tomato, please."], [19.6, "More bread on top."], [23.6, "My sandwich is ready!"], [27.3, "Let's share!"]], "pets": [[0.6, "Who's hiding?"], [3.6, "I see a tail."], [6.7, "It's a dog!"], [10, "I see whiskers."], [13.2, "It's a cat!"], [16.4, "I see long ears."], [19.8, "It's a rabbit!"], [23.1, "Hello, friends!"], [26, "Can you hide?"], [28.4, "Peekaboo!"]], "night": [[0.6, "It's bedtime."], [3.6, "Let's read a book."], [6.8, "One more page."], [10, "The end."], [13.1, "Turn off the lamp."], [16.5, "It's dark."], [19.3, "Look at the moon."], [22.7, "Good night, moon."], [25.7, "Good night, stars."], [28.7, "Good night, little one."]]}
+const songs = [{"id": "jump", "lines": [[1000, "I can wave!", "👋"], [3000, "I can wave!", "👋"], [5000, "I can jump!", "🐇"], [7000, "I can jump!", "🐇"], [9000, "I can fly!", "🐦"], [11000, "I can fly!", "🐦"], [13000, "I can spin!", "🌀"], [15000, "I can dance!", "💃"], [17000, "I can dance!", "💃"], [19000, "I can jump!", "🐇"], [21000, "I can wave!", "👋"]]}, {"id": "chicks", "lines": [[700, "Let's count the chicks!", "🥚"], [2400, "Find one chick!", "🐥"], [4800, "One!", "🐥"], [7200, "Find two chicks!", "🐥🐥"], [9600, "Two!", "🐥🐥"], [12000, "Find three chicks!", "🐥🐥🐥"], [14400, "Three!", "🐥🐥🐥"], [16800, "One!", "🐥"], [18000, "Two!", "🐥🐥"], [19200, "Three!", "🐥🐥🐥"], [20400, "You did it!", "⭐"]]}, {"id": "night", "lines": [[700, "It's bedtime.", "🌛"], [3200, "Open the book.", "📖"], [5800, "Turn off the lamp.", "💡"], [8400, "Say good night to the moon.", "🌙"], [11300, "Good night, little one.", "🐥"], [14000, "I can sleep!", "😴"], [16600, "Say good night to the moon.", "🌙"], [19600, "Good night, little one.", "💤"]]}]
+document.querySelectorAll('audio').forEach((audio,i) => {
+  const lines = songs[i].lines
+  audio.ontimeupdate = () => {
+    const row = lines.filter(line => line[0] <= audio.currentTime*1000).pop()
+    audio.nextElementSibling.textContent = row ? row[2] + ' ' + row[1] : '♫'
+  }
+})
+if(window.VTTCue) for(const card of document.querySelectorAll('article')){
+  const track = card.querySelector('video').addTextTrack('captions','English','en')
+  track.mode = 'showing'
+  captions[card.id].forEach(([at,text],i,lines) => {
+    track.addCue(new VTTCue(at,Math.min(at+2.8,lines[i+1]?.[0] ?? Infinity),text))
+  })
+}
 document.addEventListener('play', e => {
-  for(const video of document.querySelectorAll('video')) if(video !== e.target) video.pause()
+  for(const video of document.querySelectorAll('video,audio')) if(video !== e.target) video.pause()
 }, true)
 </script>
 </html>

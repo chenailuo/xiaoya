@@ -6,6 +6,9 @@ import '../db/database.dart';
 String? activityArea(String path) {
   final parts = Uri.parse(path).pathSegments;
   return switch (parts.firstOrNull) {
+    'mia' => 'mia',
+    'write' => 'write',
+    'songs' => 'songs',
     'lesson' => 'lesson',
     'adventures' => parts.length > 1 ? 'game' : 'browse',
     'videos' || 'today' => 'browse',
@@ -19,6 +22,9 @@ String? activityArea(String path) {
 }
 
 const areaNames = {
+  'mia': 'Mia 故事课',
+  'write': '学写字',
+  'songs': '儿歌',
   'lesson': '课程',
   'game': '互动乐园',
   'film': '短片',

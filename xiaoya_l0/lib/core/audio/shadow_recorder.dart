@@ -84,22 +84,12 @@ class ShadowRecorder with WidgetsBindingObserver {
 
   String? get lastRecordingPath => _lastPath;
 
+  // Only the gated parent settings may trigger a system prompt.
   Future<bool> ensureMicPermission() async {
     try {
-      var status = await Permission.microphone.status;
-      if (status.isGranted) return true;
-      if (status.isPermanentlyDenied) return false;
-      status = await Permission.microphone.request();
-      if (status.isGranted) return true;
-      // record plugin may still grant on some desktop builds
-      return await _recorder.hasPermission();
-    } catch (e) {
-      debugPrint('ShadowRecorder permission: $e');
-      try {
-        return await _recorder.hasPermission();
-      } catch (_) {
-        return false;
-      }
+      return (await Permission.microphone.status).isGranted;
+    } catch (_) {
+      return false;
     }
   }
 

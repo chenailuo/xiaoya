@@ -1,3 +1,6 @@
+import 'package:permission_handler/permission_handler.dart';
+
+import 'privacy.dart';
 import 'day_report.dart';
 
 import 'package:flutter/material.dart';
@@ -50,6 +53,7 @@ class ParentPlanPage extends ConsumerWidget {
             return ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                const PrivacyButton(),
                 const DayReport(),
                 ref
                     .watch(listeningTodayProvider)
@@ -190,9 +194,23 @@ class ParentPlanPage extends ConsumerWidget {
                 ),
                 SwitchListTile(
                   title: const Text('跟读录音和回听'),
-                  subtitle: const Text('孩子点麦克风后才申请权限。录音只在本机临时回放，关闭后仍可听示范、跟着说。'),
+                  subtitle: const Text(
+                    '请家长在这里开启并授权。孩子点麦克风才录音，仅在本机临时回放。若系统权限已关闭，请在系统设置中授权。',
+                  ),
                   value: p.readAloudEnabled,
                   onChanged: (v) async {
+                    if (v) {
+                      final granted = await Permission.microphone.request();
+                      if (!context.mounted) return;
+                      if (!granted.isGranted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('未获得麦克风权限，可在系统设置中允许小芽使用麦克风。'),
+                          ),
+                        );
+                        return;
+                      }
+                    }
                     await ref
                         .read(progressRepositoryProvider)
                         .updatePreferences(microphone: v);
@@ -200,7 +218,7 @@ class ParentPlanPage extends ConsumerWidget {
                 ),
                 SwitchListTile(
                   title: Text(
-                    '儿童端显示文字标签',
+                    '显示导航和游戏标签（点读单词和视频字幕默认显示）',
                     style: AppFonts.parent(fontWeight: FontWeight.w600),
                   ),
                   value: p.childTextLabels,
@@ -324,6 +342,27 @@ class _FamilyGuide extends ConsumerWidget {
                   ? '点海报播放，片尾自动进入同主题游戏。点海报右下角的紫色按钮，听一句、跟一句。'
                   : '先在家长设置中打开「离线放映厅」。',
               video ? '/videos' : null,
+            ),
+            row(
+              Icons.edit_rounded,
+              0xffe79a23,
+              '学写字 · 先看再描',
+              '选大写、小写或图画单词。跟着橙色圆点走，松手可以接着描。点眼睛再看示范，回转箭头重写当前字母。',
+              '/write',
+            ),
+            row(
+              Icons.music_note_rounded,
+              0xffce52a2,
+              '儿歌 · 听一听，动一动',
+              '点海报听一首英语节奏童谣，跟着字幕和图案做动作。',
+              '/songs',
+            ),
+            row(
+              Icons.auto_stories_rounded,
+              0xff15958b,
+              'Mia 故事课 · 寻找丢失的小狗',
+              '首页点小鸡优先上未完成的故事课，也能点顶部的图标选课。听提示找一找、拖一拖，再和 Mia 模拟通话。不开麦也能上完。',
+              '/mia/pet',
             ),
             row(
               Icons.record_voice_over_rounded,

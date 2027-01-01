@@ -278,7 +278,9 @@ class _WordStageViewState extends State<WordStageView> {
     }
     final item = items[widget.index.clamp(0, items.length - 1)];
     return _LessonFocus(
-      caption: widget.labels ? item.example?.en ?? item.en : null,
+      caption: item.example == null
+          ? item.en
+          : '${item.en} · ${item.example!.en}',
       visual: GestureDetector(
         onTap: _autoSpeakThenNext,
         child: item.example == null
@@ -522,7 +524,7 @@ class _ReadStageViewState extends State<ReadStageView>
 
     final ready = !recording && !celebrating;
     return _LessonFocus(
-      caption: widget.labels ? t.en : null,
+      caption: t.en,
       visual: GestureDetector(
         onTap: ready ? _playModel : null,
         child: Stack(

@@ -91,8 +91,6 @@ class _PlayState extends ConsumerState<PlayPage> {
     final index = ref.watch(selectedTopic);
     final topic = topics[index];
     final active = ref.watch(lastWord);
-    final labels =
-        ref.watch(todayPlanProvider).valueOrNull?.childTextLabels ?? false;
     final done = ref.watch(completedLessonIdsProvider).valueOrNull ?? {};
     final pack = ref.watch(coursePackProvider).valueOrNull;
     final games = pack?.units
@@ -189,14 +187,22 @@ class _PlayState extends ConsumerState<PlayPage> {
                               example: true,
                             ),
                           ),
-                          if (labels)
-                            Text(
-                              examples[word] ?? word,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
+                          SizedBox(
+                            height: 26,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                topic.letters
+                                    ? '$word${word.toLowerCase()} · ${examples[word]}'
+                                    : word,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 21,
+                                  color: Color(0xff20506a),
+                                ),
                               ),
                             ),
+                          ),
                         ],
                       ),
                     ),

@@ -122,7 +122,7 @@ void main() {
         }
 
         await advance();
-        await t.tap(find.byType(Friend));
+        await t.tap(find.byKey(const ValueKey('home-plan')));
         await advance();
         Future<void> spot(double x) async {
           await t.tap(find.byKey(ValueKey('spot-$x')));

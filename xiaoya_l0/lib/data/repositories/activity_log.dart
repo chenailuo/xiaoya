@@ -5,6 +5,8 @@ import 'package:drift/drift.dart';
 import '../../core/date_keys.dart';
 import '../db/database.dart';
 
+const storyNames = {'pet': '寻找丢失的小狗', 'sky': '消失的彩色气球', 'shop': '小熊的水果商店'};
+
 // A single log for optional play. No transcript, voice file, or personal data.
 const prizes = <String, String>{
   'feed': '🍓',
@@ -60,6 +62,14 @@ class ActivityLog {
  ''',
         [todayKey(), kind, item],
       );
+      if (kind == 'mia' && storyNames.containsKey(item)) {
+        await (db.update(db.rewards)..where((r) => r.id.equals(1))).write(
+          RewardsCompanion.custom(
+            starsTotal: db.rewards.starsTotal + const Constant(1),
+          ),
+        );
+        return true;
+      }
       if (kind != 'game' || !prizes.containsKey(item)) return false;
       final key = 'play_$item';
       final reward = await (db.select(
@@ -75,6 +85,22 @@ class ActivityLog {
       );
       return true;
     });
+  }
+
+  /// One entry per activity, even after repeats on different days.
+  Future<Map<String, Map<String, String>>> lastDates() async {
+    await db.ensureSeeded();
+    final rows = await db
+        .customSelect(
+          'SELECT kind,item,MAX(day) AS last_day FROM activities WHERE completed>0 GROUP BY kind,item',
+        )
+        .get();
+    final dates = <String, Map<String, String>>{};
+    for (final row in rows) {
+      (dates[row.read<String>('kind')] ??= {})[row.read<String>('item')] = row
+          .read<String>('last_day');
+    }
+    return dates;
   }
 
   Future<Set<String>> seen(String kind) async {

@@ -74,11 +74,11 @@ effects={
     'where':{'thump':[3.7,13.2,14.1,24.4]},
 }
 
-def episode_audio(e):
+def episode_audio(e, render=voice, destination=cache):
     track=array.array('i',[0])*(e['length']*rate)
     ends=0
     for at,text in e['lines']:
-        samples=voice(text)
+        samples=render(text)
         i=int(at*rate)
         assert i >= ends, (e['id'],text,i-ends)
         ends=i+len(samples)
@@ -87,10 +87,10 @@ def episode_audio(e):
     for name,times in effects[e['id']].items():
         for at in times:
             fx(track,at,name)
-    write(cache / (e['id']+'.wav'),track)
+    write(destination / (e['id']+'.wav'),track)
     print(e['id'],len(track)/rate,flush=True)
 
-def library():
+def studio_lines():
     prompts={
         'cinema':'Pick a story!',
         'peek':"Wipe away the clouds! What's hiding?",
@@ -144,6 +144,10 @@ def library():
         prompts[w]=w.capitalize()+'.'
     for w in ['in','on','under','jump','dance','wave','fly','sleep','spin']:
         prompts['word_'+w]=w.capitalize()+'.'
+    return prompts
+
+def library():
+    prompts = studio_lines()
     for name,text in prompts.items():
         write(extra / (name+'.wav'),voice(text))
     print(len(prompts),'interactive lines')

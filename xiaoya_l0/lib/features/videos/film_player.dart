@@ -62,7 +62,7 @@ class _MovieState extends ConsumerState<Movie> with WidgetsBindingObserver {
   late final VideoPlayerController player = VideoPlayerController.asset(
     widget.film.video,
   );
-  late bool captions = widget.labels;
+  bool captions = true;
   bool ready = false,
       broken = false,
       ended = false,

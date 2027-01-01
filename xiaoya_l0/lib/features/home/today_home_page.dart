@@ -65,6 +65,19 @@ class _HomeState extends ConsumerState<TodayHomePage> {
                   context.push('/lesson/${plan.nextLessonId}');
                 }
 
+                final done =
+                    ref.watch(finishedStories).valueOrNull ?? <String>{};
+                final next =
+                    storyNames.keys
+                        .where((id) => !done.contains(id))
+                        .firstOrNull ??
+                    storyNames.keys.elementAt(DateTime.now().day % 3);
+                void story(String id) {
+                  if (plan.softCapHit) return start();
+                  voice.stop();
+                  context.push('/mia/$id');
+                }
+
                 final films = plan.localVideoEnabled
                     ? ref.watch(filmsProvider).valueOrNull
                     : null;
@@ -142,16 +155,18 @@ class _HomeState extends ConsumerState<TodayHomePage> {
                           ),
                         ),
                         Align(
-                          alignment: const Alignment(0, -.30),
+                          alignment: const Alignment(0, -.22),
                           child: Semantics(
                             button: true,
-                            label: label,
+                            label: plan.softCapHit
+                                ? label
+                                : 'Mia 故事课 ${storyNames[next]}',
                             child: GestureDetector(
-                              onTap: start,
+                              onTap: () => story(next),
                               child: SizedBox.square(
                                 dimension: min(
                                   b.maxWidth * .82,
-                                  b.maxHeight * .55,
+                                  b.maxHeight * .49,
                                 ),
                                 child: Friend(
                                   react: plan.softCapHit ? 'sleep' : null,
@@ -160,6 +175,70 @@ class _HomeState extends ConsumerState<TodayHomePage> {
                             ),
                           ),
                         ),
+                        if (!plan.softCapHit)
+                          Positioned(
+                            top: 8,
+                            left: 82,
+                            right: 82,
+                            child: Center(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Material(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(40),
+                                  elevation: 3,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const SizedBox(width: 16),
+                                      const Text(
+                                        'Mia 故事课',
+                                        style: TextStyle(
+                                          color: Color(0xff215471),
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      for (final (i, id)
+                                          in storyNames.keys.indexed)
+                                        Semantics(
+                                          label: storyNames[id],
+                                          button: true,
+                                          child: InkWell(
+                                            key: ValueKey('story-$id'),
+                                            borderRadius: BorderRadius.circular(
+                                              36,
+                                            ),
+                                            onTap: () => story(id),
+                                            child: Container(
+                                              margin: const EdgeInsets.all(4),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 4,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: id == next
+                                                    ? const Color(0xffffe58f)
+                                                    : Colors.transparent,
+                                                borderRadius:
+                                                    BorderRadius.circular(30),
+                                              ),
+                                              child: Text(
+                                                ['🐶', '🎈', '🍎'][i],
+                                                style: const TextStyle(
+                                                  fontSize: 35,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
                         Positioned(
                           bottom: b.maxHeight * .055,
                           left: 0,
@@ -216,6 +295,7 @@ class _HomeState extends ConsumerState<TodayHomePage> {
                                     : Icons.play_arrow_rounded,
                                 label,
                                 start,
+                                key: const ValueKey('home-plan'),
                                 size: large,
                                 color: const Color(0xffff643d),
                               ),

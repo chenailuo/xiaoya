@@ -1,3 +1,5 @@
+import 'privacy.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -132,6 +134,7 @@ class _ParentGatePageState extends State<ParentGatePage> {
                 ),
                 child: const Text('进入'),
               ),
+              const PrivacyButton(),
             ],
           ),
         ),

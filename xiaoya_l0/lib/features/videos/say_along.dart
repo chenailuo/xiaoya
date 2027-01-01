@@ -36,12 +36,7 @@ class SayAlongPage extends ConsumerWidget {
                   () => context.go('/today'),
                 ),
               )
-            : SpeakAlong(
-                key: ValueKey(film.id),
-                film: film,
-                microphone: mic,
-                labels: plan.childTextLabels,
-              ),
+            : SpeakAlong(key: ValueKey(film.id), film: film, microphone: mic),
       ),
     );
   }
@@ -50,14 +45,9 @@ class SayAlongPage extends ConsumerWidget {
 /// Each example has a deliberate gap before the next line in the original
 /// movie. Stop inside that gap so the next utterance never overlaps the child.
 class SpeakAlong extends ConsumerStatefulWidget {
-  const SpeakAlong({
-    super.key,
-    required this.film,
-    required this.microphone,
-    required this.labels,
-  });
+  const SpeakAlong({super.key, required this.film, required this.microphone});
   final Film film;
-  final bool microphone, labels;
+  final bool microphone;
   @override
   ConsumerState<SpeakAlong> createState() => _SpeakAlongState();
 }
@@ -78,7 +68,7 @@ enum _Mode {
 class _SpeakAlongState extends ConsumerState<SpeakAlong>
     with WidgetsBindingObserver {
   late final player = VideoPlayerController.asset(widget.film.video);
-  late bool captions = widget.labels;
+  bool captions = true;
   final voice = VoicePromptPlayer();
   ShadowRecorder? microphone;
   int index = 0, epoch = 0;

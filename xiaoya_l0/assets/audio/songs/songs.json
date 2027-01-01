@@ -1,0 +1,167 @@
+[
+  {
+    "id": "jump",
+    "lines": [
+      [
+        1000,
+        "I can wave!",
+        "👋"
+      ],
+      [
+        3000,
+        "I can wave!",
+        "👋"
+      ],
+      [
+        5000,
+        "I can jump!",
+        "🐇"
+      ],
+      [
+        7000,
+        "I can jump!",
+        "🐇"
+      ],
+      [
+        9000,
+        "I can fly!",
+        "🐦"
+      ],
+      [
+        11000,
+        "I can fly!",
+        "🐦"
+      ],
+      [
+        13000,
+        "I can spin!",
+        "🌀"
+      ],
+      [
+        15000,
+        "I can dance!",
+        "💃"
+      ],
+      [
+        17000,
+        "I can dance!",
+        "💃"
+      ],
+      [
+        19000,
+        "I can jump!",
+        "🐇"
+      ],
+      [
+        21000,
+        "I can wave!",
+        "👋"
+      ]
+    ]
+  },
+  {
+    "id": "chicks",
+    "lines": [
+      [
+        700,
+        "Let's count the chicks!",
+        "🥚"
+      ],
+      [
+        2400,
+        "Find one chick!",
+        "🐥"
+      ],
+      [
+        4800,
+        "One!",
+        "🐥"
+      ],
+      [
+        7200,
+        "Find two chicks!",
+        "🐥🐥"
+      ],
+      [
+        9600,
+        "Two!",
+        "🐥🐥"
+      ],
+      [
+        12000,
+        "Find three chicks!",
+        "🐥🐥🐥"
+      ],
+      [
+        14400,
+        "Three!",
+        "🐥🐥🐥"
+      ],
+      [
+        16800,
+        "One!",
+        "🐥"
+      ],
+      [
+        18000,
+        "Two!",
+        "🐥🐥"
+      ],
+      [
+        19200,
+        "Three!",
+        "🐥🐥🐥"
+      ],
+      [
+        20400,
+        "You did it!",
+        "⭐"
+      ]
+    ]
+  },
+  {
+    "id": "night",
+    "lines": [
+      [
+        700,
+        "It's bedtime.",
+        "🌛"
+      ],
+      [
+        3200,
+        "Open the book.",
+        "📖"
+      ],
+      [
+        5800,
+        "Turn off the lamp.",
+        "💡"
+      ],
+      [
+        8400,
+        "Say good night to the moon.",
+        "🌙"
+      ],
+      [
+        11300,
+        "Good night, little one.",
+        "🐥"
+      ],
+      [
+        14000,
+        "I can sleep!",
+        "😴"
+      ],
+      [
+        16600,
+        "Say good night to the moon.",
+        "🌙"
+      ],
+      [
+        19600,
+        "Good night, little one.",
+        "💤"
+      ]
+    ]
+  }
+]

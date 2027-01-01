@@ -81,3 +81,7 @@ final watchedFilmsProvider = FutureProvider.autoDispose(
 final playedScenesProvider = FutureProvider.autoDispose(
   (ref) => ref.watch(activityLogProvider).seen('game'),
 );
+
+final finishedStories = FutureProvider.autoDispose(
+  (ref) => ref.watch(activityLogProvider).seen('mia'),
+);

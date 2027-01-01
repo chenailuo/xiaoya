@@ -69,6 +69,7 @@ class AppDatabase extends _$AppDatabase {
     if (profiles.isEmpty) {
       await into(this.profiles).insert(
         ProfilesCompanion.insert(
+          readAloudEnabled: const Value(false),
           paceTier: const Value(AppConstants.defaultPaceTier),
           dailyMinuteLimit: Value(
             PaceTier.minutes(AppConstants.defaultPaceTier),

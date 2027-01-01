@@ -1,3 +1,7 @@
+import '../features/mia/classroom.dart';
+import '../features/write/writing.dart';
+import '../features/videos/songs.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,6 +28,12 @@ GoRouter createAppRouter() {
     navigatorKey: _rootKey,
     initialLocation: shotRoute.isEmpty ? '/today' : shotRoute,
     routes: [
+      GoRoute(
+        path: '/mia/:id',
+        builder: (_, s) => Classroom(id: s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/write', builder: (_, state) => const WritingPage()),
+      GoRoute(path: '/songs', builder: (_, state) => const SongsPage()),
       GoRoute(
         path: '/talk/:id',
         builder: (_, state) => SayAlongPage(id: state.pathParameters['id']!),

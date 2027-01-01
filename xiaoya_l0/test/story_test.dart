@@ -188,6 +188,7 @@ void main() {
                 ),
               ),
               playedScenesProvider.overrideWith((ref) async => <String>{}),
+              finishedStories.overrideWith((ref) async => <String>{}),
               rewardsProvider.overrideWith((ref) => const Stream.empty()),
             ],
             child: MaterialApp(

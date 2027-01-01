@@ -125,7 +125,7 @@ class _EchoState extends ConsumerState<EchoScene>
   @override
   Widget build(BuildContext context) {
     final micEnabled =
-        ref.watch(profileProvider).valueOrNull?.readAloudEnabled ?? true;
+        ref.watch(profileProvider).valueOrNull?.readAloudEnabled ?? false;
     final recording = phase == _Phase.recording;
     return Meadow(
       child: SafeArea(

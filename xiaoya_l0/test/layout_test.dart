@@ -13,6 +13,8 @@ import 'package:l0learn/features/videos/videos_page.dart';
 import 'package:l0learn/features/home/today_home_page.dart';
 import 'package:l0learn/features/garden/garden_page.dart';
 import 'package:l0learn/features/play/play_page.dart';
+import 'package:l0learn/features/write/writing.dart';
+import 'package:l0learn/features/videos/songs.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -87,6 +89,11 @@ void main() {
       await show(const VideosPage(), 'videos', shell: true);
       await show(const PlayPage(), 'play', shell: true);
       await show(const GardenPage(), 'garden', shell: true);
+      await show(const SongsPage(), 'songs');
+      await show(const WritingPage(), 'write');
+      await t.tap(find.byKey(const ValueKey('write-A')));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(find.byKey(const ValueKey('trace-board')), findsOneWidget);
       await show(const Adventures(), 'park');
       for (final scene in [
         ...firstSet.keys,

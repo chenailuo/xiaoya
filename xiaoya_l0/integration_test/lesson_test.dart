@@ -12,7 +12,6 @@ import 'package:l0learn/features/lesson/lesson_stage_views.dart';
 import 'package:l0learn/features/lesson/listening_game.dart';
 import 'package:l0learn/features/play/play_page.dart';
 import 'package:l0learn/features/lesson/bear_lesson.dart';
-import 'package:l0learn/widgets/story.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +24,9 @@ void main() {
       overrides: [databaseProvider.overrideWithValue(db)],
     );
     await db.ensureSeeded();
+    await container
+        .read(progressRepositoryProvider)
+        .updatePreferences(microphone: true);
     await t.pumpWidget(
       UncontrolledProviderScope(container: container, child: const XiaoyaApp()),
     );
@@ -61,7 +63,7 @@ void main() {
     }
 
     await waitFor(find.byKey(const ValueKey('home-movie')), 'movie shortcut');
-    await tap(find.byType(Friend), 'today');
+    await tap(find.byKey(const ValueKey('home-plan')), 'today');
     final hand = find.byIcon(Icons.touch_app_rounded);
     for (int n = 0; n < 4; n++) {
       await tap(hand, 'bear round $n');

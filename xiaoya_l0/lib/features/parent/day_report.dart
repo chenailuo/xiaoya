@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
+import 'learning_map.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audio/voice_prompt_player.dart';
 import '../../core/date_keys.dart';
 import '../../core/picture_book.dart';
-import '../../data/models/course_pack.dart';
+
 import '../../data/models/film.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/activity_log.dart';
@@ -31,6 +33,9 @@ final _history = FutureProvider.autoDispose((ref) async {
       'quiz',
       'record',
       'talk',
+      'write',
+      'song',
+      'mia',
     ].map((kind) => log.today(kind)),
   );
   final names = {...activityNames, for (final t in topics) t.id: t.name};
@@ -45,6 +50,9 @@ final _history = FutureProvider.autoDispose((ref) async {
     quizzes: counts[3],
     record: counts[4],
     talk: counts[5],
+    writing: counts[6],
+    songs: counts[7],
+    stories: counts[8],
     names: names,
     titles: titles,
     review: review,
@@ -60,13 +68,6 @@ class DayReport extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(_history);
     final plan = ref.watch(todayPlanProvider).valueOrNull;
-    final pack = ref.watch(coursePackProvider).valueOrNull;
-    final completed =
-        ref.watch(completedLessonIdsProvider).valueOrNull ?? <String>{};
-    bool canOpen(String id) =>
-        plan != null &&
-        !plan.softCapHit &&
-        (!plan.todayComplete || completed.contains(id));
     final title = Theme.of(context).textTheme.titleMedium
         ?.copyWith(fontWeight: FontWeight.w700);
     return data.when(
@@ -94,6 +95,8 @@ class DayReport extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const LearningMap(),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
@@ -168,6 +171,14 @@ class DayReport extends ConsumerWidget {
                     Text('看完短片  ${detail(d.films, d.titles)}'),
                   if (d.quizzes.isNotEmpty)
                     Text('听音小测  ${detail(d.quizzes, d.names)}'),
+                  if (d.writing.isNotEmpty)
+                    Text('描写完成  ${detail(d.writing, const {})}'),
+                  if (d.stories.isNotEmpty)
+                    Text('Mia 故事课  ${detail(d.stories, storyNames)}'),
+                  if (d.songs.isNotEmpty)
+                    Text(
+                      '儿歌听完  ${detail(d.songs, const {"jump": "动作歌", "chicks": "数小鸡", "night": "晚安歌"})}',
+                    ),
                   if (d.record.isNotEmpty)
                     Text(
                       '录音练习  ${d.record.values.fold<int>(0, (a, b) => a + b)} 次',
@@ -187,62 +198,6 @@ class DayReport extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             _Together(key: ValueKey(hint), game: hint, words: review),
-            if (pack != null)
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(
-                  '课程目录  ·  已完成 ${completed.length} / ${pack.units.fold<int>(0, (a, b) => a + b.lessons.length)}',
-                  style: title,
-                ),
-                subtitle: Text(
-                  plan?.softCapHit == true
-                      ? '已到休息时间，明天再来选课。'
-                      : plan?.todayComplete == true
-                      ? '今天的新课已经完成，可以点已学课程复习。'
-                      : '展开主题，点选任意一课。学完回到点读，首页仍按顺序继续。',
-                ),
-                children: [
-                  for (final u in pack.units)
-                    ExpansionTile(
-                      key: ValueKey('unit-${u.unitId}'),
-                      title: Text(
-                        '${u.titleZh ?? u.title}   ${u.lessons.where((l) => completed.contains(l.lessonId)).length} / ${u.lessons.length}',
-                      ),
-                      children: [
-                        for (final lesson in u.lessons)
-                          ListTile(
-                            key: ValueKey('open-${lesson.lessonId}'),
-                            onTap: canOpen(lesson.lessonId)
-                                ? () => context.go(
-                                    '/lesson/${lesson.lessonId}?review=1',
-                                  )
-                                : null,
-                            trailing: canOpen(lesson.lessonId)
-                                ? const Icon(Icons.chevron_right)
-                                : null,
-                            leading: Icon(
-                              completed.contains(lesson.lessonId)
-                                  ? Icons.check_circle
-                                  : plan?.nextLessonId == lesson.lessonId
-                                  ? Icons.play_circle
-                                  : Icons.radio_button_unchecked,
-                              color: Colors.teal,
-                            ),
-                            title: Text(
-                              lesson.steps
-                                  .whereType<WordStep>()
-                                  .expand((s) => s.displayItems)
-                                  .map((w) => w.en)
-                                  .join('   '),
-                            ),
-                            subtitle: lesson.lessonId == plan?.nextLessonId
-                                ? const Text('下一课')
-                                : null,
-                          ),
-                      ],
-                    ),
-                ],
-              ),
             const SizedBox(height: 12),
           ],
         );
